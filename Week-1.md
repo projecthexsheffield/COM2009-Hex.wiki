@@ -16,7 +16,9 @@ ROS applications are organised in *packages*.  ROS packages are collections of s
 
 1. If you haven't done so already, launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu.  This should open up a *terminal application* and an *Ubuntu terminal instance*.
 1. In the terminal enter the following command to launch a simulation of a TurtleBot3 Waffle in an empty world:  
+        
         $ roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
+    
     **Note:** *A `$` symbol indicates a command that should be entered directly into a Linux Terminal.  Enter (or copy and paste) all the text after the `$` into the terminal, excluding the `$` itself!*  
 1. A Gazebo simulation window should open and within this you should see a TurtleBot3 Waffle (similar to the real robots that you will be working with later this semester) in empty space:
     ![A Gazebo Simulation of a TurtleBot3 Waffle in an empty world](figures/wk01/gazebo_tb3_emptyworld.png)
