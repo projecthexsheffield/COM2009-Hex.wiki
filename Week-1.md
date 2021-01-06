@@ -29,7 +29,8 @@ ROS applications are organised in *packages*.  ROS packages are collections of s
         
         $ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
 
-1. Follow the instructions provided in the terminal to drive the robot around in its simulated environment.
+1. Follow the instructions provided in the terminal to drive the robot around in its simulated environment
+1. When you have finished with this press `Ctrl+C` in the terminal to shutdown the teleop process.
 
 **Summary:** 
 
