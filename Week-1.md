@@ -26,7 +26,9 @@ ROS applications are organised in *packages*.  ROS packages are collections of s
 ### Exercise 1: Making the robot move
 
 1. With your Gazebo Simulation up and running, return to the terminal application and open up a new Ubuntu terminal window by pressing the [ADD BUTTON], or pressing the `Ctrl+Shift+T` keyboard shortcut.  In the new terminal instance enter the following command:
+        
         $ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
+
 1. Follow the instructions provided in the terminal to drive the robot around in its simulated environment.
 
 **Summary:** 
