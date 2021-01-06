@@ -96,49 +96,159 @@ A ROS Robot may have hundreds of individual nodes running simultaneously to carr
 
 You can use the *ROS command* `rosnode` to view all the nodes that are currently active on a ROS system.
 
-You should currently have three terminal windows active: the first in which you launched the Gazebo simulation, the second with your turtlebot3_teleop_keyboard node active, and the third where you viewed the contents of the turtlebot3_teleop_key.launch file. Your third terminal should be idle, and so the prompt should look something like this:
+You should currently have three terminal windows active: the first in which you launched the Gazebo simulation, the second with your `turtlebot3_teleop_keyboard` node active, and the third where you viewed the contents of the `turtlebot3_teleop_key.launch` file. Your third terminal should be the one that you used to explore the contents of the `turtlebot3_teleop` package previously, and so this should be idle. 
 
-user:~/catkin_ws/src/turtlebot3/turtlebot3_teleop/launch$
+1. Enter `$ cd ~` to go back to your home directory
+1. Use the following command to have a look at what nodes are currently active:
 
-Use $ cd ~ to go back to your home directory
-Use the following command to have a look at what nodes are currently active:
+        $ rosnode list
 
-$ rosnode list
+    Only a handful of nodes should be listed:
 
-You should see the following three nodes listed:
+        /gazebo
+        /gazebo_gui
+        /rosout
+        /turtlebot3_teleop_keyboard
 
- /gazebo
- /rosout
- /turtlebot3_teleop_keyboard
-We can visualise the connections between the active nodes by using the rqt_graph node within the rqt_graph package. We can use rosrun to launch this node directly.
+1. We can visualise the connections between the active nodes by using the `rqt_graph` node within the `rqt_graph` package. We can use `rosrun` to launch this node directly (you might get some error messages, but don't worry about them):
 
-Open the Tools menu and select the Graphical Tools option. Then, in the same terminal window as before, use rosrun to launch the rqt_graph node as follows:
+        $ rosrun rqt_graph rqt_graph
 
-$ rosrun rqt_graph rqt_graph
+    A new window should then open, displaying something similar to the following (hover over the diagram to enable colour highlighting):
+    ![A visualisation of all the ROS nodes active on the system and the flow of information between them](figures/wk01/rqt_graph.png)
 
-You should then see something similar to the following in your graphical window (hover over the diagram to enable colour highlighting).
-
-This tool shows us that the /turtlebot3_teleop_keyboard and /gazebo nodes are communicating with one another, where the /turtlebot3_teleop_keyboard node is a Publisher and the /gazebo node is a Subscriber. The two nodes communicate via a ROS Topic, in this case the /cmd_vel topic. We can find out more about this topic by using the rostopic command.
+    This tool shows us that the `/turtlebot3_teleop_keyboard` and `/gazebo` nodes are communicating with one another.  The direction of the arrow tells us that the `/turtlebot3_teleop_keyboard` node is a *Publisher* and the `/gazebo` node is a *Subscriber*. The two nodes communicate via a *ROS Topic*, in this case the `/cmd_vel` topic, and on this topic the `/turtlebot3_teleop_keyboard` node publishes *messages*.
 
 ### ROS Topics and Messages
 
+We can find out more about the `/cmd_vel` topic by using the `rostopic` *ROS command*.
+
+1. In a new terminal window type the following:
+
+        $ rostopic info /cmd_vel
+
+    This should provide an output similar to the following:
+    
+        Type: geometry_msgs/Twist
+
+        Publishers:
+         * /turtlebot3_teleop_keyboard (http://localhost:55047/)
+
+        Subscribers:
+         * /gazebo (http://localhost:54509/)
+ 
+    This confirms what we discovered earlier about the publisher(s) and subscriber(s) to the `/cmd_vel` topic.  In addition, this also tells us the *topic type*, or the *type of message* that is being published on this topic.
+1. We can use the *ROS command* `rosmsg` to provide further information about this message, or any other message that we may be interested in:
+
+        $ rosmsg show geometry_msgs/Twist
+
+    From this, we should obtain the following:
+
+        geometry_msgs/Vector3 linear
+          float64 x
+          float64 y
+          float64 z
+        geometry_msgs/Vector3 angular
+          float64 x
+          float64 y
+          float64 z
+
+    We'll learn more about what this means [next week (TODO)]().
+
+1. To finish, shut down any active terminal processes by entering `Ctrl+C` in any that still have processes running (Terminals 1, 2 and 3).  The associated Gazebo and rqtgraph windows should close as a result of this too.
+
+### Exercise 3: Creating a Package
+
+As we learnt earlier, ROS programs (Nodes) need to be contained within packages, and so we need to create a package in order to start creating ROS nodes. In this exercise we will create some simple publisher and subscriber nodes in Python and send messages between them.
+
+ROS provides a tool to create a new ROS package and ensure that all the essential elements are present: `catkin_create_pkg`.
+
+It is important to work in a specific file system location when we create and work on our own ROS packages, so that ROS can access and build everything appropriately.  These spaces are called *"Catkin Workspaces"*, and one has been created for you to work in for these labs, called `catkin_ws`.
+
+1. We can navigate to the `catkin_ws` folder by using the Linux `cd` command. Open a terminal window and enter the following:
+
+        $ cd ~/catkin_ws/
+
+1. Inside the catkin workspace there is a directory called `src` (use the `ls` to confirm this). All new packages need to be located in the `src` folder, so we need to be here when we use the `catkin_create_pkg` tool to create a new package. Use the `cd` command again to navigate to the `catkin_ws/src` folder:
+
+        $ cd src
+
+1. Now, use the `catkin_create_pkg` script to create a new package called `pubsub_example` which will have `std_msgs` and `rospy` as dependencies:
+
+        $ catkin_create_pkg pubsub_example std_msgs rospy
+
+    This will create a `pubsub_example` folder containing a `package.xml` and a `CMakeLists.txt` file, which have been partially filled out with the dependencies that we defined above (`catkin_create_pkg [package_name] [dependency 1] [dependency 2] ...`)
+
+1. Navigate into this new package directory and use `ls` to list the content that has been created by the `catkin_create_pkg` tool.
+
+Catkin packages are typically organised in the following way, and have a few essential features that **must** be present in order for the package to be valid.  These items are highlighted with [*]:
+
+    package_folder/      -- All packages must be self-contained within their own root folder [*]
+      |-launch/          -- A folder for launch files
+      |-src/             -- A folder for source files (python scripts etc)
+      |-CMakeLists.txt   -- Rules for compiling the package [*]
+      `-package.xml      -- Information about the package [*]
+
+You will have noticed that the `catkin_create_pkg` tool made sure that the essential features of a catkin package were created, when you asked it to build your `pubsub_example` package.
+
+### Exercise 4: Creating a Publisher node
+
+1. Within the directory of our `pubsub_example` package, navigate to the `src` folder using the `cd` command
+
+TODO from here...
 
 
 
+1. Using the linux touch command we will create an empty publisher.py file as follows:
 
+$ touch publisher.py
 
+Because we want to execute this script eventually, we will need to give the file execute permissions, which may not be set by default when the file is created. To do this, we can use the linux chmod command in the following way to give the file execute permissions: chmod +x [name of the python script]. Make sure you do this for the file you have created.
 
+$ chmod +x publisher.py
 
-ROS packages are typically organised in the following way, where the essential items are highlighted with [*]:
+At this point we can launch the IDE to edit the file that we have just created. From the Tools menu select IDE.
+In the file tree on the left hand side locate the publisher.py file within the pubsub_example package folder. If you need help locating this, remember: you can navigate to the package using the roscd command line tool, and then use the pwd command to print the full path of the current directory that roscd has just taken you to:
 
-package_folder/      -- The root folder for the package [*]
-  |-launch/          -- A folder for launch files
-  |-src/             -- A folder for source files (python scripts etc)
-  |-CMakeLists.txt   -- Rules for compiling the package [*]
-  `-package.xml      -- Information about the package [*]
+$ roscd pubsub_example
+$ pwd
+Open the publisher.py file in the IDE, copy the contents of the cell below into the empty file and save it.
 
-Using the cd linux command, navigate to the launch folder within the turtlebot3_teleop package, then use the linux cat command to view the contents of the turtlebot3_teleop_key.launch file:
+In [ ]:
+#!/usr/bin/env python
+# A simple ROS publisher node in Python
 
-$ cd launch
-$ cat turtlebot3_teleop_key.launch
-Copy the contents of the launch file into the cell below:
+import rospy
+from std_msgs.msg import String
+
+class Publisher:
+    
+    def __init__(self):
+        self.pub = rospy.Publisher('chatter', String, queue_size=10)
+        rospy.init_node('publisher_node', anonymous=True)
+        self.rate = rospy.Rate(10) # hz
+                
+        self.ctrl_c = False
+        rospy.on_shutdown(self.shutdownhook) 
+        
+        rospy.loginfo("publisher node is active...")
+
+    def shutdownhook(self):
+        self.shutdown_function()
+        self.ctrl_c = True
+
+    def shutdown_function(self):
+        print("stopping publisher node at: {}".format(rospy.get_time()))
+
+    def main_loop(self):
+        while not self.ctrl_c:
+            publisher_message = "rospy time is: {}".format(rospy.get_time())
+            self.pub.publish(publisher_message)
+            self.rate.sleep()
+
+if __name__ == '__main__':
+    publisher_instance = Publisher()
+    try:
+        publisher_instance.main_loop()
+    except rospy.ROSInterruptException:
+        pass
