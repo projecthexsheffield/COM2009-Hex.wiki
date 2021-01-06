@@ -43,19 +43,26 @@ The command takes two parameters as inputs: `[package_name]` is the name of the 
 
 `roscd` is a *ROS command* that allows us to navigate to the directory of any ROS package installed on our system, without us needing to know the path to the package beforehand.
 
-1. Open a new Ubuntu terminal instance and use the `roscd` command to navigate to the `turtlebot3_teleop` package directory on our linux filesystem:  
+1. Open a new Ubuntu terminal instance and use the `roscd` command to navigate to the `turtlebot3_teleop` package directory on our Linux filesystem:
+  
         $ roscd turtlebot3_teleop
+
 1. `pwd` is a *Linux command* which tells us where in our filesystem the current terminal is currently located (i.e. **P**rint **W**orking **D**irectory).  Use this to tell you where exactly the `roscd` command has just taken you to:
+
         $ pwd
+    
     We now know *where* the `turtlebot3_teleop` package is located on our machine, and we can then use further Linux commands to explore this further:
 1. `ls` is a Linux command which **lists** the contents of the current working directory.  Use this to list the contents of the `turtlebot3_teleop` package directory.
+
         $ ls
+    
     In the output of this command, items printed in blue will be folders (aka "directories") and items printed in white will be files (files will typically have a file extension too).  *How many items are there in the `turtlebot3_teleop` package directory?  How many of these are folders, and how many are files?*  
     
     *Launch files* for a package are typically located in a *launch* folder within the package directory.  You should have noticed a launch folder in the output from `ls` in the previous step.
 1. `cd` is a *Linux command* that allows us to **c**hange to an alternative **d**irectory from within our terminal instance.  Use this to navigate to the `turtlebot3_teleop` package launch folder and then use `ls` again to see what's in there. 
     In this folder you should see the `turtlebot3_teleop_key.launch` file that we executed with the `roslaunch` command in Exercise 1.  We will now have a look at the contents of this file...
 1. `cat` is a *Linux command* that we can use to display the contents of a file in the terminal.  Use this to print the contents of the `turtlebot3_teleop_key.launch` file.
+
         $ cat turtlebot3_teleop_key.launch
 
 **Summary:**
