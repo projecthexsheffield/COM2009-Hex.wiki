@@ -79,7 +79,7 @@ def __init__(self):
         rospy.init_node('publisher_node', anonymous=True)
 ```
 
-In the first part of this method we create a publisher *object* within our class, define the `chatter` topic on which to publish messages, and specify that we will be publishing `String` type messages. Then, we initialise our Python node, provide a name (`publisher_node`, in this case) and set `anonymous=True` to ensure that the node has a unique name by adding random numbers to the end of it.
+In the first part of this method we create a publisher *object* within our class, define the `chatter` topic on which to publish messages, and specify that we will be publishing `String` type messages. Then, we initialise our Python node and give it a name (`publisher_node`, in this case).  Finally, we set `anonymous=True` to ensure that the node has a unique name by adding random numbers to the end of it.
 
 Then, we create a `Rate` object and set the frequency to 10 Hz, so that our publisher will publish messages at this frequency.
 
