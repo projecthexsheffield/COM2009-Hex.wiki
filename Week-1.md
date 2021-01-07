@@ -1,5 +1,7 @@
 # Week 1: ROS and Linux Basics
 
+*This session should take you around 2 hours to complete*
+
 ## Introduction
 
 In this first week you will learn about the basics of ROS and some of the key tools and principals of this framework that you will need to know in order to be able to programme robots and work with ROS applications effectively.  For the most part you will interact with ROS using the *Linux command line* and so you will also become familiar with some key Linux command line functions that will help you.  Finally, you will learn how to programme some basic ROS Nodes using Python.
