@@ -193,62 +193,18 @@ You will have noticed that the `catkin_create_pkg` tool made sure that the essen
 
 ### Exercise 4: Creating a Publisher node
 
-1. Within the directory of our `pubsub_example` package, navigate to the `src` folder using the `cd` command
+1. Within the `pubsub_example` package directory, navigate to the `src` folder using the `cd` command
+1. `touch` is a *Linux command* that we can use to create an empty file.  Use this to create an empty file called `publisher.py`, which we will add content to shortly:
 
-TODO from here...
+        $ touch publisher.py
 
+1. Because we want to execute this script eventually, we will need to give the file execute permissions, which may not have been set by default when the file was created in the previous step. To do this, we can use the Linux `chmod` command in the following way: `chmod +x [name of the python script]`. Make sure you do this for the file you created in the step above:
 
+        $ chmod +x publisher.py
 
-1. Using the linux touch command we will create an empty publisher.py file as follows:
+1. We can now open this file in a text editor. In this case, we will use *gedit*.  We can launch this from the command line and tell it to open the empty `publisher.py` file that we have just created:
 
-$ touch publisher.py
+        $ gedit publisher.py
 
-Because we want to execute this script eventually, we will need to give the file execute permissions, which may not be set by default when the file is created. To do this, we can use the linux chmod command in the following way to give the file execute permissions: chmod +x [name of the python script]. Make sure you do this for the file you have created.
-
-$ chmod +x publisher.py
-
-At this point we can launch the IDE to edit the file that we have just created. From the Tools menu select IDE.
-In the file tree on the left hand side locate the publisher.py file within the pubsub_example package folder. If you need help locating this, remember: you can navigate to the package using the roscd command line tool, and then use the pwd command to print the full path of the current directory that roscd has just taken you to:
-
-$ roscd pubsub_example
-$ pwd
-Open the publisher.py file in the IDE, copy the contents of the cell below into the empty file and save it.
-
-In [ ]:
-#!/usr/bin/env python
-# A simple ROS publisher node in Python
-
-import rospy
-from std_msgs.msg import String
-
-class Publisher:
-    
-    def __init__(self):
-        self.pub = rospy.Publisher('chatter', String, queue_size=10)
-        rospy.init_node('publisher_node', anonymous=True)
-        self.rate = rospy.Rate(10) # hz
-                
-        self.ctrl_c = False
-        rospy.on_shutdown(self.shutdownhook) 
-        
-        rospy.loginfo("publisher node is active...")
-
-    def shutdownhook(self):
-        self.shutdown_function()
-        self.ctrl_c = True
-
-    def shutdown_function(self):
-        print("stopping publisher node at: {}".format(rospy.get_time()))
-
-    def main_loop(self):
-        while not self.ctrl_c:
-            publisher_message = "rospy time is: {}".format(rospy.get_time())
-            self.pub.publish(publisher_message)
-            self.rate.sleep()
-
-if __name__ == '__main__':
-    publisher_instance = Publisher()
-    try:
-        publisher_instance.main_loop()
-    except rospy.ROSInterruptException:
-        pass
+1. Once opened, copy the code provided [here](support_matls/Week-1-Publisher-Node) into the empty file and save it.
+    **Note:** *It is important that you understand how this code works, so you should have a look at the explainer provided on the same page linked above.*
