@@ -3,7 +3,7 @@
 <a name="code" />
 #### The Code
 
-Copy this code into your `publisher.py` file.  Then, review the [explainer (below)](explainer) to understand how this all works.
+Copy this code into your `publisher.py` file.  Then, review the [explainer (below)](#explainer) to understand how this all works.
 
 ```python
 #!/usr/bin/env python
