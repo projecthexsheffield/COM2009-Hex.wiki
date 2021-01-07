@@ -1,6 +1,7 @@
 ## Week 1 Publisher Node
 
 <a name="code" />
+
 #### The Code
 
 Copy this code into your `publisher.py` file.  Then, review the [explainer (below)](#explainer) to understand how this all works.
@@ -46,6 +47,7 @@ if __name__ == '__main__':
 ```
 
 <a name="explainer" />
+
 #### The Code Explained:
 
 First things first, the very first line in this file looks like a comment, but it is actually a very crucial part of the script:
