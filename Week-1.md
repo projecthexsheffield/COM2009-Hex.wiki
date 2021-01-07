@@ -22,13 +22,18 @@ ROS applications are organised in *packages*.  ROS packages are collections of s
         
         [TERMINAL 1] $ roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
     
-    > **Note:** *A `$` symbol indicates a command that should be entered directly into a Linux Terminal.  Enter (or copy and paste) all the text after the `$` into the terminal, excluding the `$` itself!*  
+    > **Note:** *A `$` symbol indicates a command that should be entered directly into a Linux Terminal.  Enter (or copy and paste) all the text after the `$` into the terminal, excluding the `$` itself!* 
+ 
 1. A Gazebo simulation window should open and within this you should see a TurtleBot3 Waffle (similar to the real robots that you will be working with later this semester) in empty space:
+
     ![A Gazebo Simulation of a TurtleBot3 Waffle in an empty world](figures/wk01/gazebo_tb3_emptyworld.png)
 
 #### Exercise 1: Making the robot move
 
-1. With your Gazebo Simulation up and running, return to the terminal application and open up a new Ubuntu terminal window (**TERMINAL 2**) by pressing the *New Tab* button: ![](figures/wk01/wt_new_tab.png)
+1. With your Gazebo Simulation up and running, return to the terminal application and open up a new Ubuntu terminal window (**TERMINAL 2**) by pressing the *New Tab* button: 
+
+    ![](figures/wk01/wt_new_tab.png)
+    
     or pressing the `Ctrl+Shift+T` keyboard shortcut.  In the new terminal instance enter the following command:
         
         [TERMINAL 2] $ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
@@ -52,6 +57,7 @@ The command takes two parameters as inputs: `[package_name]` is the name of the 
 
     The terminal prompt should have changed to illustrate where on the filesystem the `roscd` command has just taken you:
     ![](figures/wk01/tb3_teleop_dir.png)
+
 1. `pwd` is a *Linux command* which tells us where the terminal is currently located in the filesystem (i.e. **P**rint **W**orking **D**irectory).  Use this to confirm what the terminal prompt is telling you:
 
         [TERMINAL 3] $ pwd
