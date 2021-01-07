@@ -206,5 +206,5 @@ You will have noticed that the `catkin_create_pkg` tool made sure that the essen
 
         $ gedit publisher.py
 
-1. Once opened, copy the code provided [here](support_matls/Week-1-Publisher-Node) into the empty file and save it.
+1. Once opened, copy the code provided [here](Week-1-Publisher-Node) into the empty file and save it.
     **Note:** *It is important that you understand how this code works, so you should have a look at the explainer provided on the same page linked above.*
