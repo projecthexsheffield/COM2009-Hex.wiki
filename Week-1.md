@@ -22,7 +22,7 @@ ROS applications are organised in *packages*.  ROS packages are collections of s
         
         [TERMINAL 1] $ roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
     
-    **Note:** *A `$` symbol indicates a command that should be entered directly into a Linux Terminal.  Enter (or copy and paste) all the text after the `$` into the terminal, excluding the `$` itself!*  
+    > **Note:** *A `$` symbol indicates a command that should be entered directly into a Linux Terminal.  Enter (or copy and paste) all the text after the `$` into the terminal, excluding the `$` itself!*  
 1. A Gazebo simulation window should open and within this you should see a TurtleBot3 Waffle (similar to the real robots that you will be working with later this semester) in empty space:
     ![A Gazebo Simulation of a TurtleBot3 Waffle in an empty world](figures/wk01/gazebo_tb3_emptyworld.png)
 
@@ -122,6 +122,7 @@ You should currently have three terminal windows active: the first in which you 
         [TERMINAL 3] $ rosrun rqt_graph rqt_graph
 
     A new window should then open, displaying something similar to the following (hover over the diagram to enable colour highlighting):
+
     ![A visualisation of all the ROS nodes active on the system and the flow of information between them](figures/wk01/rqt_graph.png)
 
     This tool shows us that the `/turtlebot3_teleop_keyboard` and `/gazebo` nodes are communicating with one another.  The direction of the arrow tells us that the `/turtlebot3_teleop_keyboard` node is a *Publisher* and the `/gazebo` node is a *Subscriber*. The two nodes communicate via a *ROS Topic*, in this case the `/cmd_vel` topic, and on this topic the `/turtlebot3_teleop_keyboard` node publishes *messages*.
