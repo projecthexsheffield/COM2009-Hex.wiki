@@ -19,7 +19,7 @@ By the end of this week's lab session, you will be able to:
 
 ROS applications are organised in *packages*.  ROS packages are collections of scripts, parameters and configurations relating to some common robot functionality, and ROS uses packages as a way to organise all the programs running on a robot.  **The package system is a fundamental concept of ROS, and all ROS programs are organised in this way**. 
 
-1. If you haven't done so already, launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu.  This should open up a *terminal application* and an *Ubuntu terminal instance*.  We'll refer to this terminal instance as **[TERMINAL 1]**
+1. If you haven't done so already, launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu.  This should open up a *terminal application* and an *Ubuntu terminal instance*.  We'll refer to this terminal instance as **TERMINAL 1**
 1. In the terminal enter the following command to launch a simulation of a TurtleBot3 Waffle in an empty world:  
         
         [TERMINAL 1] $ roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
@@ -154,6 +154,9 @@ We can find out more about the `/cmd_vel` topic by using the `rostopic` *ROS com
          * /gazebo (http://localhost:54509/)
  
     This confirms what we discovered earlier about the publisher(s) and subscriber(s) to the `/cmd_vel` topic.  In addition, this also tells us the *topic type*, or the *type of message* that is being published on this topic.
+
+<a name="rosmsg" />
+
 1. We can use the *ROS command* `rosmsg` to provide further information about this message, or any other message that we may be interested in:
 
         [TERMINAL 4] $ rosmsg show geometry_msgs/Twist
@@ -238,6 +241,8 @@ You will have noticed that the `catkin_create_pkg` tool made sure that the essen
 
 1. `$ rosnode list`: This will provide a list of all the nodes that are currently active on the system. Verify that the `/publisher_node` is visible in this list.
 1. `$ rostopic list:` This will provide a list of the topics that are currently being used by nodes on the system. Verify that the `/chatter` topic is present within this list.
+
+<a name="rostopic" />
 
 ### Using the rostopic command
 
