@@ -1,5 +1,10 @@
-**Contents**  
-1. [Welcome](Home)
-2. [Getting Started](Getting-Started)
-3. [Week 1: ROS and Linux Basics](Week-1)
-1. [Week 2: Odometry-based Navigation](Week-2)
+**Contents**   
+
+1. [Welcome](Home) 
+1. [Getting Started](Getting-Started) 
+1. [Week 1: ROS and Linux Basics](Week-1) 
+1. [Week 2: Odometry and Basic Navigation](Week-2) 
+1. [Week 3: Odometry-Based Navigation and SLAM](Week-3)  
+1. [Week 4: ROS Services](Week-4) 
+1. [Week 5: ]()  
+1. [Week 6: ]()

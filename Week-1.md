@@ -30,6 +30,8 @@ ROS applications are organised in *packages*.  ROS packages are collections of s
 
     ![A Gazebo Simulation of a TurtleBot3 Waffle in an empty world](figures/wk01/gazebo_tb3_emptyworld.png)
 
+<a name="teleop" />
+
 #### Exercise 1: Making the robot move
 
 1. With your Gazebo Simulation up and running, return to the terminal application and open up a new Ubuntu terminal window (**TERMINAL 2**) by pressing the *New Tab* button: 
@@ -176,6 +178,8 @@ We can find out more about the `/cmd_vel` topic by using the `rostopic` *ROS com
 
 1. To finish, shut down any active terminal processes by entering `Ctrl+C` in any that still have processes running (Terminals 1, 2 and 3).  The associated Gazebo and rqtgraph windows should close as a result of this too.
 
+<a name="ex_catkin_create_pkg" />
+
 #### Exercise 5: Creating a Package
 
 As we learnt earlier, ROS programs (Nodes) need to be contained within packages, and so we need to create a package in order to start creating ROS nodes. In the following exercises we will create some simple publisher and subscriber nodes in Python and send messages between them.
@@ -251,6 +255,8 @@ So far we have used the `rostopic` ROS command with two additional arguments:
 * `list` to provide us with a *list* of all the topics that are active on our ROS system, and
 * `info` to provide us with *information* on a particular topic of interest.
 
+<a name="autocomplete" />
+
 We can use the *autocomplete* functionality of the Linux terminal to provide us with a list of *all* the available options that we can use with the `rostopic` command.  To do this you can type `rostopic` followed by a space and then press the `Tab` key twice (note, this will not work if you copy and paste):
 
         rostopic[SPACE][TAB][TAB]
@@ -296,6 +302,8 @@ You will now create another node to *subscribe* to the `/chatter` topic and acce
 ## Launch Files
 
 At the beginning of this lab session we launched our Gazebo Simulation and the `turtlebot3_teleop_keyboard` node using *launch files* and the `roslaunch` command. This provides a means to launch multiple ROS nodes simultaneously, and we will demonstrate this by building a launch file for the publisher and subscriber nodes that we have just created.
+
+<a name="ex_launch_file" />
 
 #### Exercise 8: Creating a launch file
 
@@ -355,5 +363,5 @@ Remember, the work you have done in the WSL/Ubuntu session today **will not be p
 
 <p align="center">
   <a href="">&#8592; [prev]</a> |
-  <a href="Week-2">Week 2: Odometry-based Navigation &#8594;</a>
+  <a href="Week-2">Week 2: Odometry and Basic Navigation &#8594;</a>
 </p>
