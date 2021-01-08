@@ -155,7 +155,7 @@ We can find out more about the `/cmd_vel` topic by using the `rostopic` *ROS com
  
     This confirms what we discovered earlier about the publisher(s) and subscriber(s) to the `/cmd_vel` topic.  In addition, this also tells us the *topic type*, or the *type of message* that is being published on this topic.
 
-<a name="rosmsg" />
+    <a name="rosmsg" />
 
 1. We can use the *ROS command* `rosmsg` to provide further information about this message, or any other message that we may be interested in:
 
