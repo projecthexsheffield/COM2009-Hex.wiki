@@ -63,7 +63,7 @@ As we learnt above, the TurtleBot3 can only generate **linear velocity** in the 
 
 #### Exercise 1: Exploring Odometry Data
 
-Another topic that should have appeared when you ran the `rostopic list` command above is `/odom`. This topic contains *Odometry data*, which is also essential for robot navigation and is a basic feedback signal, allowing a robot to approximate its located.
+Another topic that should have appeared when you ran the `rostopic list` command above is `/odom`. This topic contains *Odometry data*, which is also essential for robot navigation and is a basic feedback signal, allowing a robot to approximate its location.
 
 1. In **TERMINAL 2** use the `rostopic echo` command to display the odometry data currently being published by our simulated robot:
         
@@ -75,10 +75,10 @@ Another topic that should have appeared when you ran the `rostopic list` command
 
         [TERMINAL 3] $ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
 
-1. In **TERMINAL 3** enter `a` a couple of times to make the robot rotate on the spot.  Observe how the odometry data changes (in **TERMINAL 2**).  Is there anything in the `twist` part of the `/odom` message that corresponds to the `angular vel` that you are setting in **TERMINAL 3**? 
-1. Now press the `s` key to halt the robot, then press `w` a couple of times to make the robot drive forwards.  How does the `twist` part of the message now correspond to the `linear vel` setting in **TERMINAL 3**?
-1. Now press `d` a couple of times and your robot should start to move in a circle.  What linear and angular velocities are you requesting in **TERMINAL 3** and how are these represented in the `twist` part of the `/odom` message?  What about the `pose` part of the message?  How is this data changing as your robot moves in a circular path, what do you think this tells you? 
-1. Press `s` in **TERMINAL 3** to halt the robot and press `Ctrl+C` in **TERMINAL 2** to stop the `rostopic echo` node (leave the keyboard teleop node running). 
+1. In **TERMINAL 3** enter `A` a couple of times to make the robot rotate on the spot.  Observe how the odometry data changes (in **TERMINAL 2**).  Is there anything in the `twist` part of the `/odom` message that corresponds to the `angular vel` that you are setting in **TERMINAL 3**? 
+1. Now press the `S` key to halt the robot, then press `W` a couple of times to make the robot drive forwards.  How does the `twist` part of the message now correspond to the `linear vel` setting in **TERMINAL 3**?
+1. Now press `D` a couple of times and your robot should start to move in a circle.  What linear and angular velocities are you requesting in **TERMINAL 3** and how are these represented in the `twist` part of the `/odom` message?  What about the `pose` part of the message?  How is this data changing as your robot moves in a circular path, what do you think this tells you? 
+1. Press `S` in **TERMINAL 3** to halt the robot (but leave the keyboard teleop node running).  Then, press `Ctrl+C` in **TERMINAL 2** to shutdown the `rostopic echo` node. 
 1. Next, with the robot stationary, run a command to read a *single message* from the `/odom` topic (you learnt how to do this [last week](Week-1#rostopic)). Find the section of the odometry message that contains the information about the robot's *position* and *orientation*.  Make a note of these.
 1. Now (using the keyboard teleop node in **TERMINAL 3**), drive your robot back to the origin of its world (where the blue, green and red lines meet).
 1. Obtain a *single message* from the `/odom` topic again.  Make a note of the *position* and *orientation* of the robot again.  How have these changed?
