@@ -55,7 +55,7 @@ Last week you learnt how to [list all the topics that are currently active on a 
 
 **Which topic in the list do you think could be used to control the velocity of the robot?  Use the `rostopic info` command on the topic to find out more about it.**
 
-The topic you have identified should use a message of type `geometry_msgs/Twist`. You will have to send messages in this format to this topic in order to make the robot move. In the following cell, use the `rosmsg` command to find out more about the message format (see [here](Week-1#rosmsg) if you need a reminder).
+The topic you have identified should use a message of type `geometry_msgs/Twist`. You will have to send messages of this type to this topic in order to make the robot move. In the following cell, use the `rosmsg` command to find out more about the message format (see [here](Week-1#rosmsg) if you need a reminder).
 
 As we learnt above, the TurtleBot3 can only generate **linear velocity** in the **x axis** and **angular velocity** in the **z axis**. As a result, only velocity commands issued to the `linear.x` or `angular.z` sections of this message will have any effect.
 
