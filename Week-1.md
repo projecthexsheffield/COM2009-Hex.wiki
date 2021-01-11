@@ -1,6 +1,6 @@
 # Week 1: ROS and Linux Basics
 
-*You should be able to complete this week's work within the allocated 2-hour lab session.*
+*You should be able to complete this week's work within the allotted 2-hour lab session.*
 
 ## Introduction
 
