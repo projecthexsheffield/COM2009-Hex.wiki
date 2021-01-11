@@ -73,7 +73,7 @@ The command takes two parameters as inputs: `[package name]` is the name of the 
 
         [TERMINAL 3] $ ls
     
-    In the output of this command, [items printed in blue will be folders (aka "directories") and items printed in white will be files (files will typically have a file extension too)](AMEND).  **How many items are there in the `turtlebot3_teleop` package directory?  How many of these are folders, and how many are files?**  
+    In the output of this command, [items printed in blue will be folders (aka "directories") and items printed in white will be files (files will typically have a file extension too)(AMEND)].  **How many items are there in the `turtlebot3_teleop` package directory?  How many of these are folders, and how many are files?**  
     
     *Launch files* for a package are typically located in a *launch* folder within the package directory.  You should have noticed a launch folder in the output from `ls` in the previous step.
 1. `cd` is a *Linux command* that allows us to **C**hange the **D**irectory that the terminal is currently located in.  Use this to navigate to the `turtlebot3_teleop` package launch folder and then use `ls` again to see what's in there. 
