@@ -238,7 +238,7 @@ You will have noticed that the `catkin_create_pkg` tool made sure that the essen
 
         [TERMINAL 1] $ roscore
         
-1. Then, in **TERMINAL 2**, use `rosrun` to execute the `publisher.py` script that you have just created by providing the relevant information to the `rosrun` command as follows: `rosrun [package_name] [script_name]`
+1. Then, in **TERMINAL 2**, use `rosrun` to execute the `publisher.py` script that you have just created by providing the relevant information to the `rosrun` command as follows: `rosrun [package name] [script name]`
     If you see a message in the terminal similar to the following then the node has been launched successfully:
         
         publisher node is active...
@@ -294,7 +294,7 @@ You will now create another node to *subscribe* to the `/chatter` topic and acce
 1. Use the same procedure as before to create a new empty Python file called `subscriber.py` and make it executable.
 1. Then, open the newly created `subscriber.py` file in `gedit`, paste in the code provided [here](Week-1-Subscriber-Node), save the file and close gedit again.  *Once again, it's important that you understand how this code works, so we have provided an [explainer](Week-1-Subscriber-Node#explainer) for this too.*
 
-1. Use `rosrun` (remember: `rosrun [package_name] [script_name]`) to run your newly created `subscriber.py` node. If your publisher and subscriber nodes are working correctly you should see an output similar to the following:
+1. Use `rosrun` (remember: `rosrun [package name] [script name]`) to run your newly created `subscriber.py` node. If your publisher and subscriber nodes are working correctly you should see an output similar to the following:
     ![](figures/wk01/subscriber_output.png)
 
 1. As before, we can find out what nodes are running on our system by using the `$ rosnode list` command. Open a new terminal window (**TERMINAL 4**), run this and see if you can identify the nodes that you have just launched.
@@ -324,7 +324,7 @@ At the beginning of this lab session we launched our Gazebo Simulation and the `
 
 1. This is only partially complete.  The content that you have just added to the launch file will launch the publisher node, but not the subscriber.  Add another `<node>` tag to launch the subscriber node as well.
 1. Once you have done this, save the file and close gedit.
-1. The publisher and subscriber nodes *and* `roscore` can now be launched with a single `roslaunch` command. Issue a correctly formatted command in **TERMINAL 1**, using `roslaunch` to do this (remember `roslaunch [package_name] [launch_file]`)
+1. The publisher and subscriber nodes *and* `roscore` can now be launched with a single `roslaunch` command. Issue a correctly formatted command in **TERMINAL 1**, using `roslaunch` to do this (remember: `roslaunch [package name] [launch file]`)
 1. In **TERMINAL 2** use `$ rosnode list` to check if your publisher and subscriber nodes have both been launched successfully.
 
 **Summary:**
