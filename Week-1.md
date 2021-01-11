@@ -48,8 +48,8 @@ ROS applications are organised in *packages*.  ROS packages are collections of s
 
 You have so far launched two separate ROS applications using the `roslaunch` command.  `roslaunch` is one way to launch ROS programs.  As you should have observed from the above examples, we use this command in the following way:
 
-    roslaunch [package_name] [launch_file]
-The command takes two parameters as inputs: `[package_name]` is the name of the *ROS package* containing the functionality that we want to execute and `[launch_file]` is a file within that package that tells ROS exactly what functionality within the package we want to launch.
+    roslaunch [package name] [launch file]
+The command takes two parameters as inputs: `[package name]` is the name of the *ROS package* containing the functionality that we want to execute and `[launch file]` is a file within that package that tells ROS exactly what functionality within the package we want to launch.
 
 #### Exercise 2: Exploring a Package
 
