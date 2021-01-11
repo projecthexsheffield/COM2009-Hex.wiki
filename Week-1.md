@@ -1,6 +1,6 @@
 # Week 1: ROS and Linux Basics
 
-*This session should take you around 2 hours to complete.*
+*You should be able to complete this work within a 2-hour lab session.*
 
 ## Introduction
 
