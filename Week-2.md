@@ -1,6 +1,6 @@
 # Week 2: Odometry and Basic Navigation
 
-*This session should take you around [2 hours??] to complete.*
+*You should be able to complete this week's work within the allotted 2-hour lab session.*
 
 ## Introduction
 
