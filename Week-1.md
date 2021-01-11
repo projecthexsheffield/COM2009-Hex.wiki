@@ -4,7 +4,7 @@
 
 ## Introduction
 
-In this first week you will learn about the basics of ROS and some of the key tools and principals of this framework that you will need to know in order to be able to programme robots and work with ROS applications effectively.  For the most part you will interact with ROS using the *Linux command line* and so you will also become familiar with some key Linux command line functions that will help you.  Finally, you will learn how to programme some basic ROS Nodes using Python.
+In this first week you will learn the basics of ROS and become familiar with some of the key tools and principles of this framework, allowing you to programme robots and work with ROS applications effectively.  For the most part, you will interact with ROS using the *Linux command line* and so you will also become familiar with some key Linux command line functions that will help you.  Finally, you will learn how to programme some basic ROS Nodes using Python.
 
 ### Intended Learning Outcomes
 
