@@ -223,6 +223,8 @@ You will have noticed that the `catkin_create_pkg` tool made sure that the essen
 
         [TERMINAL 1] $ touch publisher.py
 
+    <a name="chmod" />
+
 1. Because we want to execute this script eventually, we will need to give the file execute permissions, which may not have been set by default when the file was created in the previous step. To do this, we can use the Linux `chmod` command in the following way: `chmod +x [name of the python script]`. Make sure you do this for the file you created in the step above:
 
         [TERMINAL 1] $ chmod +x publisher.py
