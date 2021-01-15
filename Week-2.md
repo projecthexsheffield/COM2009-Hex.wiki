@@ -4,12 +4,15 @@
 
 ## Introduction
 
-TODO...
+This week you will learn the basic principles that allow us to control a robot's *position* and *velocity* using ROS.  You will also learn how to interpret data that allows us to monitor a robot's position in its physical environment.  These methods form the basis for all robot navigation in ROS, from simple open-loop methods to more advanced closed-loop control (which you will learn more about next week).
 
 ### Intended Learning Outcomes
 
 By the end of this week's lab session, you will be able to:
-1. TODO...
+1. Interpret the Odometry data published by a ROS Robot and identify the parts of these messages that are relevant to a 2-wheeled differential drive robot such as the TurtleBot3.
+1. Develop Python nodes that can obtain Odometry messages on an active ROS system, and translate them, to provide useful information about a robot's *pose* in a convenient, human-readable way.
+1. Implement open-loop velocity control of a robot using ROS command line tools.
+1. Develop Python nodes that can use open-loop velocity control methods to make a robot follow a pre-defined motion path.
 
 ## Getting Started
 
@@ -32,7 +35,7 @@ A Gazebo simulation window should open and within this you should see a TurtleBo
 
 ![A Gazebo Simulation of a TurtleBot3 Waffle in an empty world](figures/wk01/gazebo_tb3_emptyworld.png)
 
-## Basic Navigation
+## Odometry
 
 You should already know from the [TurtleBot3 Waffle (TODO)]() page that the robot has the following sensors and actuators on-board which allow it to navigate:
 
@@ -57,13 +60,13 @@ Last week you learnt how to [list all the topics that are currently active on a 
 
 **Which topic in the list do you think could be used to control the velocity of the robot?  Use the `rostopic info` command on the topic to find out more about it.**
 
-The topic you have identified should use a message of type `geometry_msgs/Twist`. You will have to send messages of this type to this topic in order to make the robot move. Use the `rosmsg` command (as you did [last week](Week-1#rosmsg))to find out more about the format of this message.
+The topic you have identified should use a message of type `geometry_msgs/Twist`. You will have to send messages of this type to this topic in order to make the robot move. Use the `rosmsg` command (as you did [last week](Week-1#rosmsg)) to find out more about the format of this message.
 
 As we learnt above, the TurtleBot3 can only generate **linear velocity** in the **x axis** and **angular velocity** in the **z axis**. As a result, only velocity commands issued to the `linear.x` or `angular.z` sections of this message will have any effect.
 
-<a name="ex_odom_data" />
-
 #### Exercise 1: Exploring Odometry Data
+
+<a name="ex_odom_data" />
 
 Another topic that should have appeared when you ran the `rostopic list` command above is `/odom`. This topic contains *Odometry data*, which is also essential for robot navigation and is a basic feedback signal, allowing a robot to approximate its location.
 
@@ -94,7 +97,7 @@ Another topic that should have appeared when you ran the `rostopic list` command
     The output of this node should provide you with a summary of how the robot's odometry has just changed in between running the two `com2009_odometry_example` nodes.  The `start` and `end` columns provide a summary of the odometry data that was obtained before and after the robot was moved and the `delta` column shows the difference between the two.  **Which odometry parameters *haven't* changed, and is this as you would expect (considering the robot's principal axes [as illustrated above](#fig_principal_axes))?**
 1. Press `Ctrl+C` in **TERMINAL 2**, **3** and **2a**, to stop the `robot_start_pose`, `robot_end_pose` and `turtlebot3_teleop` nodes.  Then, in **TERMINAL 2** (the one currently in *Split View* mode), press the "Close tab" button to close **TERMINAL 2** and **2a**, so only **TERMINAL 1** and **3** remain open.
 
-### Odometry
+### What is Odometry?
 
 We can learn more about Odometry data by using the `rostopic info` command:
 
@@ -139,30 +142,11 @@ Our TurtleBot3 robot can only move in a 2D plane and so, actually, its pose can 
 
 All this data is defined in terms of the principal axes illustrated in [the figure above](#fig_principal_axes).
 
-#### Exercise 2: Moving a Robot with `rostopic` in the Terminal
-
-> **Note:** *Make sure you followed the steps in the previous exercise to stop the `turtlebot3_teleop` node and close down its the terminal window before starting this exercise.*
-
-We can use the `rostopic pub` command to *publish* data to a topic from within a terminal by using the command in the following way:
-
-    rostopic pub [topic_name] [message_type] [data]
-
-As we discovered earlier, the `/cmd_vel` topic is expecting *linear* and *angular* data, each with an `x`, `y` and `z` component. We can get further help with formatting this message by using the autocomplete functionality within the terminal ([as you discovered last week](Week-1#autocomplete)). *Type* the following into **TERMINAL 3** (copying and pasting won't work):
-
-    [TERMINAL 3] rostopic pub /cmd_vel geometry_msgs/Twist[SPACE][TAB][TAB]
-
-1. Use this to help you enter velocity commands in the terminal. Enter values to make the robot *rotate on the spot*.  **Make a note of the command that you used**.
-1. Enter `Ctrl+C` in **TERMINAL 3** to stop the message from being published.
-1. Next, enter a command in **TERMINAL 3** to make the robot *move in a circle*.  **Again, make a note of the command that you used**.
-1. Enter `Ctrl+C` in **TERMINAL 3** to again stop the message from being published.
-1. Finally, enter a command to *stop* the TurtleBot **and make a note of this too**.
-1. Enter `Ctrl+C` in **TERMINAL 3** to stop this final message from being published.
-
-#### Exercise 3: Creating a Python node to process Odometry data
+#### Exercise 2: Creating a Python node to process Odometry data
 
 Last week you learnt how to create a package and build simple nodes in Python to publish and subscribe to messages on a topic.
 
-1. [In the same way as last week](Week-1#ex_catkin_create_pkg), you will need to create a package, this time called `nav_exercise`, which depends on the `rospy`, `nav_msgs` and `geometry_msgs` libraries. Use the `catkin_create_pkg` tool as you did last week. Remember to ensure that you are located in the `~/catkin_ws/src/` directory before you do:
+1. Create a package [in the same way as last week](Week-1#ex_catkin_create_pkg), this time called `nav_exercise`, which depends on the `rospy`, `nav_msgs` and `geometry_msgs` libraries. Use the `catkin_create_pkg` tool as you did last week. Remember to ensure that you are located in the `~/catkin_ws/src/` directory before you do:
 
         [TERMINAL 3] $ cd ~/catkin_ws/src/
 
@@ -175,17 +159,35 @@ Last week you learnt how to create a package and build simple nodes in Python to
 1. Open the file in gedit and copy the [subscriber code from last week](Week-1-Subscriber-Node).
 1. Now, edit the code to *subscribe to* and *print out* odometry data to the terminal:
     * You will need to make sure that you are importing the correct message type at the start of your code so that you can work with the Odometry data (be aware that the `Odometry` message is part of the `nav_msgs` library. If you need help, have a look at [this explainer](Week-2-Odometry-Explained)). 
-    * Your Python node should convert the raw odometry data to a <code>(x,y,&#952;<sub>z</sub>)</code> format using the `euler_from_quaternion` function from the `tf.transformations` library (remember that <code>&#952;<sub>z</sub></code> is the same as *Yaw*).  If you aren't sure how to do this, why not have a look at the source code for the `com2009_odometry_example` nodes that you used in the [earlier exercise](#ex_odom_data).  Remember, that you can navigate to this package (and then locate the source code contained with it) using the `roscd` command.
-1. Launch your node using `rosrun`.  Observe how the output of your node (the formatted odometry data) changes whilst you move the robot around again using the `keyboard_teleop node` in a new terminal instance (**TERMINAL 4**).
+    * Your Python node should convert the raw odometry data to a <code>(x,y,&#952;<sub>z</sub>)</code> format using the `euler_from_quaternion` function from the `tf.transformations` library (remember that <code>&#952;<sub>z</sub></code> is the same as *Yaw*).  If you aren't sure how to do this, why not have a look at the source code for the `com2009_odometry_example` nodes that you used in the [previous exercise](#ex_odom_data).  Remember that you can navigate to this package using the `roscd` command, and then locate the source code contained with it.
+1. Launch your node using `rosrun`.  Observe how the output of your node (the formatted odometry data) changes whilst you move the robot around again using the `turtlebot3_teleop` node in a new terminal instance (**TERMINAL 4**).
+1. Stop your `subscriber.py` node in **TERMINAL 3** and the `turtlebot3_teleop` node in **TERMINAL 4** by entering `Ctrl+C` in each of the terminals.
 
-### Velocity Control
+## Basic Navigation: Open-loop Velocity Control
+
+#### Exercise 3: Moving a Robot with `rostopic` in the Terminal
+
+> **Note:** *Make sure that you have stopped the `turtlebot3_teleop` node running in **TERMINAL 4** (by entering `Ctrl+C`) before starting this exercise.*
+
+We can use the `rostopic pub` command to *publish* data to a topic from within a terminal by using the command in the following way:
+
+    rostopic pub [topic_name] [message_type] [data]
+
+As we discovered earlier, the `/cmd_vel` topic is expecting *linear* and *angular* data, each with an `x`, `y` and `z` component. We can get further help with formatting this message by using the autocomplete functionality within the terminal. *Type* the following into **TERMINAL 4** (copying and pasting won't work):
+
+    [TERMINAL 4] rostopic pub /cmd_vel geometry_msgs/Twist[SPACE][TAB][TAB]
+
+1. Use this to help you enter velocity commands in the terminal. Enter values to make the robot *rotate on the spot*.  **Make a note of the command that you used**.
+1. Enter `Ctrl+C` in **TERMINAL 4** to stop the message from being published.
+1. Next, enter a command in **TERMINAL 4** to make the robot *move in a circle*.  **Again, make a note of the command that you used**.
+1. Enter `Ctrl+C` in **TERMINAL 4** to again stop the message from being published.
+1. Finally, enter a command to *stop* the TurtleBot **and make a note of this too**.
+1. Enter `Ctrl+C` in **TERMINAL 4** to stop this final message from being published.
 
 #### Exercise 4: Creating a Python node to make the Robot move
 
 You will now create another node to control the motion of your TurtleBot3 by publishing messages to the `/cmd_vel` topic. You created a publisher node last week, and you can use this as a starting point.
 
-1. First, close down the `turtlebot3_teleop` node by entering `Ctrl+C` in **TERMINAL 4**.
-1. Shutdown your `odom_subscriber.py` node in the same way.
 1. In **TERMINAL 3**, ensure that you are still located within the `src` folder of your `nav_exercise` package. You could use `pwd` to check your current working directory, where the output should look like this:
 
         /home/student/catkin_ws/src/nav_exercise/src  
@@ -199,16 +201,15 @@ You will now create another node to control the motion of your TurtleBot3 by pub
 1. Open up this file with gedit to edit it. Copy and paste the contents of [the publisher node from last week](Week-1-Publisher-Node) into the new `move_circle.py` file to get you started, if you want to. Then edit the code to achieve the following:
     * Make your TurtleBot3 move in a circle with a path radius of approximately 0.5m.
     * The Python node needs to publish `Twist` messages to the `/cmd_vel` topic in order to make the TurtleBot move. Have a look at a usage example [here](Week-2-Twist-Example).
-    * Bear in mind that, for our robot, the maximum linear velocity (`linear.x`) is 0.26m/s, and the maximum angular velocity (`angular.z`) is 1.82rad/s. 
+    * Bear in mind that, for our robot, the maximum linear velocity (`linear.x`) is 0.26 m/s, and the maximum angular velocity (`angular.z`) is 1.82 rad/s. 
     * Make sure that you code your `shutdown_function()` correctly so that the robot stops moving when the node is shutdown (via `Ctrl+C` in the terminal that launched it).
-1. Create a launch file to launch this and your `odom_subscriber.py` node simultaneously with a single `roslaunch` command. See [last week's launch file exercise](Week-1#ex_launch_file) for a reminder on how to do this.
+1. Create a launch file to launch this *and* your `odom_subscriber.py` node simultaneously with a single `roslaunch` command. See [last week's launch file exercise](Week-1#ex_launch_file) for a reminder on how to do this.
 
 ## Wrapping Up
 
- 
+In this session you have learnt how to control the velocity and position of a robot from both the command line (using ROS command line tools) and from ROS Nodes by publishing correctly formatted messages to the `/cmd_vel` topic.  
 
-
-
+You have also learnt about *Odometry*, which is published by our robot to the `/odom` topic.  The odometry data tells us the current linear and angular velocities of our robot in relation to its 3 principal axes.  In addition to this though, it also tells us where in physical space our robot is located and oriented, which is determined based on *dead-reckoning*.  You will learn/have learnt (TODO) a bit about dead-reckoning in your lectures.  **How is dead-reckoning implemented, and what information is needed to do this?**  **What might the implications be for a robot whose navigation algorithms are based on odometry data alone as the feedback signal?** **Is this a true closed-loop control method?** We'll explore this a little more next week, but you might want to consider reading Chapter 11.1.3 in the *free* ROS Robot Programming eBook available [here](https://community.robotsource.org/t/download-the-ros-robot-programming-book-for-free/51).
 
 ### Saving your work
 
