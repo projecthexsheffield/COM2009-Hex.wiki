@@ -16,7 +16,7 @@ By the end of this week's lab session, you will be able to:
 
 ## Getting Started
 
-If you haven't done so already, launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu.  As you will now know, this may take a couple of minutes, but once it's ready this will open up a *terminal application* and an *Ubuntu terminal instance* (which we'll refer to as **TERMINAL 1**)
+If you haven't done so already, launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu.  As you will now know, this may take a couple of minutes, but once it's ready this will open up a *terminal application* and an *Ubuntu terminal instance* (which we'll refer to as **TERMINAL 1**).
 
 ### Restoring your Environment
 
@@ -33,9 +33,9 @@ Remember that any work that you do within this WSL/Ubuntu environment will not b
  
 A Gazebo simulation window should open and within this you should see a TurtleBot3 Waffle in empty space:
 
-![A Gazebo Simulation of a TurtleBot3 Waffle in an empty world](figures/wk01/gazebo_tb3_emptyworld.png)
+![A Gazebo Simulation of a TurtleBot3 Waffle in an empty world](figures/common/gazebo_tb3_emptyworld.png)
 
-## Odometry
+## Robot Velocity and Position
 
 You should already know from the [TurtleBot3 Waffle (TODO)]() page that the robot has the following sensors and actuators on-board which allow it to navigate:
 
@@ -86,16 +86,18 @@ Another topic that should have appeared when you ran the `rostopic list` command
 1. Press `S` in **TERMINAL 2b** to halt the robot (but leave the keyboard teleop node running).  Then, press `Ctrl+C` in **TERMINAL 2** to shutdown the `rostopic echo` node. 
 1. Next, with the robot stationary, use `rosrun` to run a Python node that we have created for you, which takes snapshot of the robot's current odometry data: 
 
-        [TERMINAL 2] $ rosrun com2009_odometry_example robot_start_pose
+        [TERMINAL 2] $ rosrun com2009_odometry_example robot_start_pose.py
         
     Consider the output of this node and what this tells you about what the node is actually doing.
 1. Now (using the keyboard teleop node in **TERMINAL 2b**), drive your robot back to the origin of its world (where the blue, green and red lines meet).
 1. Now, open a new terminal window (**TERMINAL 3**), to run another Python node, again located within the `com2009_odometry_example` package and which will again take a snapshot of the robot's current odometry data, but will now compare this to the data obtained by the `robot_start_pose` node that was launched earlier:
 
-        [TERMINAL 3] $ rosrun com2009_odometry_example robot_end_pose
+        [TERMINAL 3] $ rosrun com2009_odometry_example robot_end_pose.py
 
     The output of this node should provide you with a summary of how the robot's odometry has just changed in between running the two `com2009_odometry_example` nodes.  The `start` and `end` columns provide a summary of the odometry data that was obtained before and after the robot was moved and the `delta` column shows the difference between the two.  **Which odometry parameters *haven't* changed, and is this as you would expect (considering the robot's principal axes [as illustrated above](#fig_principal_axes))?**
 1. Press `Ctrl+C` in **TERMINAL 2**, **3** and **2a**, to stop the `robot_start_pose`, `robot_end_pose` and `turtlebot3_teleop` nodes.  Then, in **TERMINAL 2** (the one currently in *Split View* mode), press the "Close tab" button to close **TERMINAL 2** and **2a**, so only **TERMINAL 1** and **3** remain open.
+
+<a name="odometry" />
 
 ### What is Odometry?
 
@@ -142,6 +144,8 @@ Our TurtleBot3 robot can only move in a 2D plane and so, actually, its pose can 
 
 All this data is defined in terms of the principal axes illustrated in [the figure above](#fig_principal_axes).
 
+<a name="ex_odom_sub" />
+
 #### Exercise 2: Creating a Python node to process Odometry data
 
 Last week you learnt how to create a package and build simple nodes in Python to publish and subscribe to messages on a topic.
@@ -183,6 +187,8 @@ As we discovered earlier, the `/cmd_vel` topic is expecting *linear* and *angula
 1. Enter `Ctrl+C` in **TERMINAL 4** to again stop the message from being published.
 1. Finally, enter a command to *stop* the TurtleBot **and make a note of this too**.
 1. Enter `Ctrl+C` in **TERMINAL 4** to stop this final message from being published.
+
+<a name="ex_move_circle" />
 
 #### Exercise 4: Creating a Python node to make the Robot move
 
