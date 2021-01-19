@@ -22,11 +22,11 @@ Remember that any work that you do within this WSL/Ubuntu environment will not b
 
 ### Launching the Robot Simulation
 
-1. You should know exactly how to do this now, but to launch a simulation of a TurtleBot3 Waffle in an empty world, enter the following into **TERMINAL 1**:
+You should know exactly how to do this now, but to launch a simulation of a TurtleBot3 Waffle in an empty world, enter the following into **TERMINAL 1**:
         
-        [TERMINAL 1] $ roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
+    [TERMINAL 1] $ roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
     
-Which will launch a Gazebo simulation of a TurtleBot3 Waffle in empty space:
+...which will launch a Gazebo simulation of a TurtleBot3 Waffle in empty space:
 
 ![A Gazebo Simulation of a TurtleBot3 Waffle in an empty world](figures/common/gazebo_tb3_emptyworld.png)
 
