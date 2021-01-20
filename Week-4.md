@@ -112,7 +112,7 @@ To start with, let's set up a service and learn how to make a call to it from th
     **Type** tells us the *type of message* this service uses and we'll look at this in more detail later
     **Args** tells us what *input arguments* we need to supply to the service in order to make a valid *service call* (or ***Request***)
 
-<a name="cl_call" />
+    <a name="cl_call" />
 
 1. We can now call this service from the command line using the `rosservice` command again.  The autocomplete functionality in the terminal can help us format this message correctly.  Type the following text followed by a space and two tabs as illustrated:
 
@@ -203,7 +203,7 @@ As well as calling a service *from the command line* we can also build Python no
 
 1. Close Gedit, return to **TERMINAL 3** and launch the node using `rosrun`:
 
-        $ rosrun service_exercises move_client.py
+        [TERMINAL 3] $ rosrun service_exercises move_client.py
         
     The response should be exactly the same as observed in Exercise 1.
 
