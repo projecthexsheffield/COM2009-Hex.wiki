@@ -330,7 +330,7 @@ Remember, the work you have done in the WSL/Ubuntu session today **will not be p
 
 
 <p align="center">
-  <strong>Navigating This Wiki:</strong></br>
+  <strong>Navigating This Wiki:</strong><br />
   <a href="Week-3">&#8592; Week 3: Odometry-Based Navigation and SLAM</a> |
   <a href="">Week 5: TODO... &#8594;</a>
 </p>
