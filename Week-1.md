@@ -366,6 +366,7 @@ Finally, we have learnt how to create basic ROS nodes in Python to both publish 
 Remember, the work you have done in the WSL/Ubuntu session today **will not be preserved** for future sessions and across different University machines automatically!  You need to export your environment to your University U: Drive now, so that you can restore it again for future lab sessions.  To do this... (TODO)
 
 <p align="center">
+  <strong>Navigating This Wiki:</strong></br>
   <a href="Getting-Started">&#8592; Getting Started</a> |
   <a href="Week-2">Week 2: Odometry and Basic Navigation &#8594;</a>
 </p>

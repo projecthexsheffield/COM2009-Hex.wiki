@@ -9,9 +9,11 @@ This week you will learn about another method to transfer data between nodes and
 ### Intended Learning Outcomes
 
 By the end of this week's lab session, you will be able to:
-1. Recognise how ROS Services differ to the standard the standard publisher-subscriber approach and identify appropriate use-cases for this type of messaging system
-1. Implement Python node pairs to observe how services work
-1. Develop Python Service nodes of your own to implement some basic obstacle avoidance using data from the LiDAR sensor as the feedback signal
+1. Recognise how ROS Services differ from the standard publisher-subscriber approach and identify appropriate use-cases for this type of messaging system
+1. Implement Python node pairs to execute services and observe how they work
+1. Apply the same principles to a number of different service message types 
+1. Develop Python Service nodes of your own to perform specific robotic *tasks*
+1. Demonstrate your understanding of ROS so far by developing a Python node which incorporates elements from this and previous weeks of this lab course
 
 ## Getting Started
 
@@ -30,7 +32,9 @@ From **TERMINAL 1**, launch the TurtleBot3 Waffle *"Empty World"* simulation:
     
 ...and wait for the Gazebo window to open:
 
-![A Gazebo Simulation of a TurtleBot3 Waffle in an empty world](figures/common/gazebo_tb3_emptyworld.png)
+<p align="center">
+  <img src="figures/common/gazebo_tb3_emptyworld.png">
+</p>
 
 ## Services
 
@@ -40,14 +44,26 @@ Another way to pass data between ROS Nodes is by using **Services**.  These are 
 1. One node (a Service *Client*) sends a ***Request*** to another node
 1. Another node (a Service *Server*) processes that request, performs an action and then sends back a ***Response***
 
-![](figures/wk04/topic_vs_service.png)
+<p align="center">
+  <img src="figures/wk04/topic_vs_service.png">
+</p>
 
 Services are therefore *Synchronous*: When a ROS node sends a request to a service (as a Service *Client*) it can't continue until it receives a response.  This can be useful for a range of different scenarios, for example:
-* A robot might need to do something before it can move on to something else, i.e. it needs to see something before it can move towards it
-* High definition cameras generate large amounts of data and consume battery power, so you may wish to turn a camera on for a specific amount of time, or until an image has been captured, and then turn it off again
-* Remember that ROS is *network-based* so you might want to offload some computations to a remote computer when a certain piece of data is available, and then get the remote computer to send back a result once it's done all the hard work
+* **Discrete, short-duration actions:**
+    * A robot might need to do something before it can move on to something else, i.e. it needs to see something before it can move towards it
+    * High definition cameras generate large amounts of data and consume battery power, so you may wish to turn a camera on for a specific amount of time (e.g. until an image has been captured) and then turn it off again
+* **Computations**: Remember that ROS is *network-based* so you might want to offload some computations to a remote computer or a different device on a robot, e.g.:
+    * A client might send some data and then wait for another process (the server) to process it and send back the result
 
-You will observe how all this works in the next two exercises, where you will create service *Server* and *Client* nodes in Python, launch them from the command line and observe the outcomes.
+It is also worth noting that any number of ROS Client nodes are able to call a single service, but you can only have *a single Server node* node for a given service.
+
+<p align="center">
+  <img src="figures/wk04/service_clients.png">
+</p>
+
+**Think about some other Robotics scenarios where it might be useful to use the ROS Service architecture.** 
+
+You will explore how all this works in the next two exercises, where you will create service *Server* and *Client* nodes in Python, launch them from the command line and observe the outcomes.
 
 #### Exercise 1: Creating a Service *Server* in Python and Calling it from the Command Line
 
@@ -131,7 +147,7 @@ To start with, let's set up a service and learn how to make a call to it from th
     
 1. In **TERMINAL 3** enter the `rosservice call` command again, but this time setting the input argument to `true`.  Observe the response to the simulated robot in Gazebo.  Switch back to **TERMINAL 2** and observe the terminal output here too.
     
-    **What happens??**
+**What happens??**
     
 **Summary:**
 
@@ -223,13 +239,14 @@ The service should respond to four different movement commands to invoke four di
 
 The Server should make the robot perform the desired action for a duration that is also specified within the service message.
 
-1. Add your node to the `service_exercises` package that you have been working in for the previous exercises. Navigate to the `service_exercises/src` folder using `roscd`:
+1. Close down the Service Server that is currently running in **TERMINAL 2**.
+1. Create a new node in the `service_exercises` package that you have been working in so far. Navigate to the `service_exercises/src` folder using `roscd`:
 
-        [TERMINAL 3] $ roscd service_exercises/src
+        [TERMINAL 2] $ roscd service_exercises/src
         
 1. You can use the `move_server.py` node that you created earlier as a starting point if you want to. Copy the file and rename it `timed_move_server.py` using the `cp` command:
 
-        [TERMINAL 3] $ cp move_server.py timed_move_server.py
+        [TERMINAL 2] $ cp move_server.py timed_move_server.py
 
 1. Launch this new file in Gedit and modify it as follows:
     1. Change the imports to utilise the correct service message type (`com2009_srv_examples/TimedMovement`)
@@ -238,37 +255,82 @@ The Server should make the robot perform the desired action for a duration that 
         1. Process the two data types that will be provided to it via the `service_request` input argument (see the ***Request*** portion of the `TimedMovement` service message)
         1. Make the robot perform the correct action
         1. Return a correctly formatted service response message to the service caller
-    1. Launch your server node using `rosrun` and call the service from the command line using the `rosservice call` command as you did [earlier](#cl_call).
+1. Launch your server node using `rosrun` from **TERMINAL 2** and *call* the service from the command line using the `rosservice call` command in **TERMINAL 3** (as you did [earlier](#cl_call)).
 
+## What You Have Learnt So Far
 
+You should now understand how to use the ROS Service architecture, and understand why, and in what context, it might be useful to use this type of communication method in a robot application.
 
+> **Remember:** *Services are **Synchronous** and are useful for one-off, quick actions; or for offloading jobs or computations that might need to be done before something else can happen.  (Think of it as a transaction that you might make in a shop: You hand over some money, and in return you get a chocolate bar, for example!)*
 
+Over the last four weeks you have learnt how to use a range of key ROS tools, and should now understand some of the ways that ROS works and how you might approach a Robot Programming task using this framework.  In the final exercise for this session we will consolidate some of the things that you should now know...
+* How to publish and subscribe to topics
+* How to make a robot move
+* How to interpret Laser Displacement Data from the LiDAR sensor
+* How to implement an action using a ROS Service
+* How to develop ROS Nodes in Python, and how to use the Python Class Structure
 
+### Manipulating the Simulated Environment in Gazebo
 
+In order to carry out the last exercise you will also need to be able to manipulate the robot's simulated environment using some basic tools in Gazebo.  First, make sure that there are no active processes running in **TERMINALS 2** or **3**, but leave the Gazebo simulation in **TERMINAL 1** running.
 
+In the Gazebo simulation window, use the "Box" tool in the top toolbar to place a box in front of the robot:
 
+<p align="center">
+  <img src="figures/wk04/gazebo_box.png">
+</p>
 
+Use the "Scale Mode" button to resize the box and use the "Translation Mode" button to reposition it.
 
+<p align="center">
+  <img src="figures/wk04/gazebo_toolbar_buttons.png">
+</p>
 
+Once you are happy with this, right click on the object and select "Delete" to remove it from the world. 
 
+<p align="center">
+  <img src="figures/wk04/gazebo_delete_object.png">
+</p>
 
+#### Exercise 4: Approaching an Object using Closed-Loop Control
 
+For this exercise you will build another Python *Server* node which must perform the following tasks:
 
+1. Set the robot moving forward towards an object placed in front of it in its simulated world. This should be achieved by publishing a velocity command to the `/cmd_vel` topic.
+1. The server node must then *stop* the robot before it hits the obstacle that you have placed in front of it by subscribing to the `/scan` topic and monitoring distance information from the LiDAR measurements telling us how far away the object is. 
+1. The server must do this by considering *two inputs* received from a *Service Request*:
+    1. The speed (in m/s) at which to approach the object
+    1. The distance (in meters) at which the robot must stop in front of the object
+1. A service message called `com2009_srv_examples/Approach` is available for you to use for this exercise. Use this to build your service server. Remember, you can find out more about this message using `rossrv show`.
 
+> **Note:** *You should use a class structure in your Python code here.  Consider the design of the [subscriber node from Week 1](Week-1-Subscriber-Node) or the [odometry-based navigation (`move_square`) node from Week 3](Week-3-Move-Square-Template) to give you an idea of how to approach this.*
 
+## Wrapping Up
 
+In this week's session you have learnt about ROS Services and why they might be useful for a Robot:
 
+* Services differ from standard topic-based communication methods in ROS in that they are a direct form of communication between one node and another.  
+* The communication between the two nodes is sequential or *synchronous*: once a service *Caller* has *called* a service, it cannot continue until it has received a *response*.
+*  This is useful for controlling *quick, short-duration tasks* or for *offloading computations* (which could perhaps also be considered *decision making*)
 
+Having completed this week's exercises, you should now be able to:
+* Create and execute Python Service *Servers*
+* Create and execute Python Service *Callers*, as well as call services from the command line
+* Implement these principles with a range of different service message types to perform a number of different robot tasks 
+* Use LiDAR data effectively for basic closed-loop robot control
+* Develop Python nodes which *also* incorporate principles from the previous three weeks of this course:
+    * Publishing and subscribing to topics
+    * Controlling the velocity and position of a robot
+    * Using the Python Class architecture
+    * Harnessing ROS and Linux command line tools 
+    
+### Saving your work
 
-
-
-
-
-
-
+Remember, the work you have done in the WSL/Ubuntu session today **will not be preserved** for future sessions and across different University machines automatically!  You need to export your environment to your University U: Drive now, so that you can restore it again for future lab sessions.  To do this... (TODO)
 
 
 <p align="center">
+  <strong>Navigating This Wiki:</strong></br>
   <a href="Week-3">&#8592; Week 3: Odometry-Based Navigation and SLAM</a> |
   <a href="">Week 5: TODO... &#8594;</a>
 </p>
