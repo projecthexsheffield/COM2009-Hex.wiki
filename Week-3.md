@@ -222,7 +222,7 @@ And now for a bit of fun...
 Remember, the work you have done in the WSL/Ubuntu session today **will not be preserved** for future sessions and across different University machines automatically!  You need to export your environment to your University U: Drive now, so that you can restore it again for future lab sessions.  To do this... (TODO)
 
 <p align="center">
-  <strong>Navigating This Wiki:</strong></br>
+  <strong>Navigating This Wiki:</strong><br />
   <a href="Week-2">&#8592; Week 2: Odometry and Basic Navigation</a> |
   <a href="Week-4">Week 4: ROS Services &#8594;</a>
 </p>
