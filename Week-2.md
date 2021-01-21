@@ -222,7 +222,7 @@ You have also learnt about *Odometry*, which is published by our robot to the `/
 Remember, the work you have done in the WSL/Ubuntu session today **will not be preserved** for future sessions and across different University machines automatically!  You need to export your environment to your University U: Drive now, so that you can restore it again for future lab sessions.  To do this... (TODO)
 
 <p align="center">
-  <strong>Navigating This Wiki:</strong></br>
+  <strong>Navigating This Wiki:</strong><br />
   <a href="Week-1">&#8592; Week 1: ROS and Linux Basics</a> |
   <a href="Week-3">Week 3: Odometry-Based Navigation and SLAM &#8594;</a>
 </p>
