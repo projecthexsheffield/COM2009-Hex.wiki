@@ -20,7 +20,7 @@ If you haven't done so already, launch your WSL-ROS environment by running the W
 
 ### Restoring your Environment
 
-Remember that any work that you do within this WSL/Ubuntu environment will not be preserved between sessions and across different University computers.  To restore your work from [the previous lab session](Week-1) then follow these steps:
+Remember that any work that you do within this WSL/Ubuntu environment will not be preserved between sessions or across different University computers.  To restore your work from [the previous lab session](Week-1) then follow these steps:
 1. TODO...
 
 ### Launching the Robot Simulation
@@ -215,7 +215,7 @@ You will now create another node to control the motion of your TurtleBot3 by pub
 
 In this session you have learnt how to control the velocity and position of a robot from both the command line (using ROS command line tools) and from ROS Nodes by publishing correctly formatted messages to the `/cmd_vel` topic.  
 
-You have also learnt about *Odometry*, which is published by our robot to the `/odom` topic.  The odometry data tells us the current linear and angular velocities of our robot in relation to its 3 principal axes.  In addition to this though, it also tells us where in physical space our robot is located and oriented, which is determined based on *dead-reckoning*.  You will learn/have learnt (TODO) a bit about dead-reckoning in your lectures.  **How is dead-reckoning implemented, and what information is needed to do this?**  **What might the implications be for a robot that implements odometry-based navigation?** **Can a control method that uses this as a feedback signal be considered an implementation of closed-loop control?** We'll explore this a little more next week, but you might want to consider reading Chapter 11.1.3 in the *free* ROS Robot Programming eBook available [here](https://community.robotsource.org/t/download-the-ros-robot-programming-book-for-free/51).
+You have also learnt about *Odometry*, which is published by our robot to the `/odom` topic.  The odometry data tells us the current linear and angular velocities of our robot in relation to its 3 principal axes.  In addition to this though, it also tells us where in physical space our robot is located and oriented, which is determined based on *dead-reckoning*.  You will learn/have learnt (TODO) a bit about dead-reckoning in your lectures.  **How is dead-reckoning implemented, and what information is needed to do this?**  **What might the implications be for a robot that implements odometry-based navigation?** **Can a control method that uses this as a feedback signal be considered an implementation of closed-loop control?** We'll explore this a little more next week, but you might want to consider reading Chapter 11.1.3 ("Pose of Robot") in the *free* ROS Robot Programming eBook available [here](https://community.robotsource.org/t/download-the-ros-robot-programming-book-for-free/51).
 
 ### Saving your work
 

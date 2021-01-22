@@ -21,7 +21,7 @@ Once again, launch your WSL-ROS environment by running the WSL-ROS shortcut in t
 
 ### Restoring your Environment
 
-Remember that any work that you do within this WSL/Ubuntu environment will not be preserved between sessions and across different University computers.  Follow these steps to restore the work that you have done so far in these lab sessions:
+Remember that any work that you do within this WSL/Ubuntu environment will not be preserved between sessions or across different University computers.  Follow these steps to restore the work that you have done so far in these lab sessions:
 1. TODO...
 
 ### Launching the Robot Simulation
