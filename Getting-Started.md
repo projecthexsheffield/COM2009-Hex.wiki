@@ -1,8 +1,10 @@
 # Getting Started
 
-Every version of ROS is tied to a particular version of the Ubuntu Operating System.  While it *is* possible to run ROS on other operating systems (including Windows), we have opted for Ubuntu for stability and reliability.  Throughout this course you will be working with "ROS Melodic Morenia" (or *ROS Melodic* for short) and Ubuntu 18.04 (Bionic Beaver).
+*You should complete the tasks on this page **before you attend your first online practical session**.*
 
 ## Pre-requisites
+
+Every version of ROS is tied to a particular version of the Ubuntu Operating System.  While it *is* possible to run ROS on other operating systems (including Windows), we have opted for Ubuntu for stability and reliability.  Throughout this course you will be working with "ROS Melodic Morenia" (or *ROS Melodic* for short) and Ubuntu 18.04 (Bionic Beaver).
 
 You will therefore interact with ROS via the Linux Operating System and so a basic level of understanding on how to use Linux would be useful.  We will also be programming robots using Python, and so a bit of background on how to use this programming language would also help too.
 
