@@ -9,7 +9,11 @@ TODO...
 ### Intended Learning Outcomes
 
 By the end of this week's lab session, you will be able to:
-1. TODO...
+1. Implement closed-loop (odometry-based) control of a robot through development of a Python publisher-subscriber node.
+1. Explain the limitations of Odometry-based motion control methods, and identify additional feedback signals that can be used to enhance this. 
+1. Interpret the data that is published to the `/scan` topic and use existing ROS tools to visualise this.
+1. Use existing ROS tools to implement SLAM and make a robot navigate an environment *autonomously*.
+1. Explain how these tools are implemented and what information is required in order to make them work.
 
 ## Getting Started
 
@@ -81,7 +85,7 @@ We're going to place the robot in a more interesting environment now, so you'll 
 
         [TERMINAL 2] $ roslaunch turtlebot3_bringup turtlebot3_remote.launch
 
-    ***What does this launch file actually do?  Navigate to the `turtlebot3_bringup` package using `roscd` and locate the file that you have just executed.  See if you can work out what nodes this launch file actually launches, and what they might do.***
+    ***What does this launch file actually do?  Navigate to the `turtlebot3_bringup` package using `roscd` and locate the file that you have just executed.  See if you can work out what nodes this launch file actually executes, and what they might do.***
 
 1. In a new terminal instance (**TERMINAL 3**), enter the following:
 
@@ -284,7 +288,13 @@ Once again, there is a lot more information about what you have just observed he
 
 ## Wrapping Up
 
+This week you have learnt how to develop an odometry-based controller to make your robot follow a square motion path.  You will likely have observed some degree of error in this which, as you already know, could be due to the fact that Odometry data is determined by dead-reckoning and is therefore subject to drift and error.  Consider how other factors may impact the accuracy on control too: ***How might the rate at which the odometry data is sampled play a role?  How quickly can your robot receive new velocity commands, and how quickly can it respond?***  Think about how this might impact the accuracy of control too.
 
+Be aware that we did all this in simulation here too. In fact, in a real world environment, this type of navigation might be *even less effective*, since things such as measurement noise and calibration errors can also have considerable impact.  You will have the opportunity to experience this first hand later in this course.
+
+Ultimately then, we have seen a requirement here for additional information to provide more confidence of a robot's location in its environment so as to enhance its ability to navigation effectively and avoid crashing into things!
+
+You therefore also learnt about the LiDAR sensor today, and the information that can be obtained from it.  We explored where this data is published, how we access it, and what it tells us about a robot's immediate environment.  We then looked at some of the ways odometery and laser data can be combined to perform advanced robotic functions such as the mapping of an environment and the subsequent navigation around it.  This is all complicated stuff but, using ROS, we can leverage these tools with relative ease, which illustrates just how powerful this framework can be for developing robotic applications quickly and effectively without having to re-invent the wheel!
     
 ### Saving your work
 

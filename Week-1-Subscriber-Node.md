@@ -20,7 +20,7 @@ class Subscriber:
 
     def __init__(self):
         rospy.init_node('subscriber_node', anonymous=True)
-        self.sub = rospy.Subscriber("chatter", String, self.callback)
+        self.sub = rospy.Subscriber("natter", String, self.callback)
         rospy.loginfo("subscriber node is active...")
 
     def main_loop(self):
@@ -58,7 +58,7 @@ Within our class, we firstly create a *callback function*, for the `rospy.Subscr
 
 ```python
 def callback(self, data):
-        print("Subscriber obtained the following message: \"{}\"".format(data.data))
+    print("Subscriber obtained the following message: \"{}\"".format(data.data))
 ```
 
 In this case, we simply want to format the `String` message and print it out to the terminal.
@@ -67,11 +67,11 @@ Next, we define our initialisation operations for the class:
 
 ```python
 def __init__(self):
-        rospy.init_node('subscriber_node', anonymous=True)
-        self.sub = rospy.Subscriber("chatter", String, self.callback)
+    rospy.init_node('subscriber_node', anonymous=True)
+    self.sub = rospy.Subscriber("natter", String, self.callback)
 ```
 
-Here, we firstly initialise a rospy node with a custom name (in the same way as we initialised the publisher node earlier). Then, we create a `rospy.Subscriber` object, set this to listen on the `chatter` topic, specify that this topic uses the `String` message type, and then define the function which will be called when a message is received. The received message will automatically be set as the first input to this function, so we need to make sure that the `self.callback` function is configured to accept the message (or "data") as its first input (after `self`).
+Here, we firstly initialise a rospy node with a custom name (in the same way as we initialised the publisher node earlier). Then, we create a `rospy.Subscriber` object, set this to listen to the topic that we want to receive messages from, specify that this topic uses the `String` message type, and then define the function which will be called when a message is received. The received message will automatically be set as the first input to this function, so we need to make sure that the `self.callback` function is configured to accept the message (or "data") as its first input (after `self`).
 
 Then, we send a message to the terminal to indicate that our node is active:
 
@@ -83,7 +83,7 @@ Then, we define the functionality of the main loop, which will run continuously 
 
 ```python
 def main_loop(self):
-        rospy.spin()
+    rospy.spin()
 ```
 
 `rospy.spin()` simply keeps the node running until it is shutdown externally (i.e. by a user entering `Ctrl + C`).

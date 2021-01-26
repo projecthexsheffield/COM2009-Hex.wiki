@@ -9,11 +9,12 @@ This week you will learn about another method to transfer data between nodes and
 ### Intended Learning Outcomes
 
 By the end of this week's lab session, you will be able to:
-1. Recognise how ROS Services differ from the standard publisher-subscriber approach and identify appropriate use-cases for this type of messaging system
-1. Implement Python node pairs to execute services and observe how they work
-1. Apply the same principles to a number of different service message types 
-1. Develop Python Service nodes of your own to perform specific robotic *tasks*
-1. Demonstrate your understanding of ROS so far by developing a Python node which incorporates elements from this and previous weeks of this lab course
+1. Recognise how ROS Services differ from the standard publisher-subscriber approach and identify appropriate use-cases for this type of messaging system.
+1. Implement Python node pairs to execute services and observe how they work.
+1. Apply the same principles to a number of different service message types .
+1. Develop Python Service nodes of your own to perform specific robotic *tasks*.
+1. Harness LiDAR data for basic obstacle-avoidance.
+1. Demonstrate your understanding of ROS so far by developing a Python node which incorporates elements from this and previous weeks of this lab course.
 
 ## Getting Started
 

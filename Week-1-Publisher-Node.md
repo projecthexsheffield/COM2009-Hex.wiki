@@ -75,8 +75,8 @@ The `__init__` method is called as soon as an instance of the Publisher class is
 
 ```python
 def __init__(self):
-        self.pub = rospy.Publisher('chatter', String, queue_size=10)
-        rospy.init_node('publisher_node', anonymous=True)
+    self.pub = rospy.Publisher('chatter', String, queue_size=10)
+    rospy.init_node('publisher_node', anonymous=True)
 ```
 
 In the first part of this method we create a publisher *object* within our class, define the `chatter` topic on which to publish messages, and specify that we will be publishing `String` type messages. Then, we initialise our Python node and give it a name (`publisher_node`, in this case).  Finally, we set `anonymous=True` to ensure that the node has a unique name by adding random numbers to the end of it.
@@ -91,7 +91,7 @@ The next section of the initialisation block illustrates a nice way to shutdown 
 
 ```python
 self.ctrl_c = False
-        rospy.on_shutdown(self.shutdownhook)
+rospy.on_shutdown(self.shutdownhook)
 ```
 
 First, we create a `ctrl_c` variable within the parent class and initialise it to `False`. Then, we use the `rospy.on_shutdown()` method to register a `shutdownhook` function, which will be called when rospy begins shutdown (i.e. the user has entered `Ctrl + C` in the terminal, or rospy has stopped for another reason). **The function must take no arguments.**
@@ -106,8 +106,8 @@ Next, we define the `shutdownhook` function:
 
 ```python
 def shutdownhook(self):
-        self.shutdown_function()
-        self.ctrl_c = True
+    self.shutdown_function()
+    self.ctrl_c = True
 ```
 
 Here, we call the actual shutdown process (defined later in the code) and set the `ctrl_c` variable to `True` to stop the `main_loop()` method (also defined later).
@@ -116,17 +116,17 @@ Then, we define the actual shutdown process, which *can* take arguments (but doe
 
 ```python
 def shutdown_function(self):
-        print("stopping publisher node at: {}".format(rospy.get_time()))
+    print("stopping publisher node at: {}".format(rospy.get_time()))
 ```
 
 Then, we define the functionality of the main loop, which will run continuously until the node is shut down:
 
 ```python
 def main_loop(self):
-        while not self.ctrl_c:
-            publisher_message = "rospy time is: {}".format(rospy.get_time())
-            self.pub.publish(publisher_message)
-            self.rate.sleep()
+    while not self.ctrl_c:
+        publisher_message = "rospy time is: {}".format(rospy.get_time())
+        self.pub.publish(publisher_message)
+        self.rate.sleep()
 ```
 
 Here, we create a publisher message (a simple string in this case), publish it using the `pub` object we created in the initialisation stage, and then use the `rate` object (also created earlier) to make the node "sleep" for as long as required to satisfy the frequency setpoint that we defined earlier.

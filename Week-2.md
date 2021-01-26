@@ -16,12 +16,13 @@ By the end of this week's lab session, you will be able to:
 
 ## Getting Started
 
-If you haven't done so already, launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu.  As you will now know, this may take a couple of minutes, but once it's ready this will open up a *terminal application* and an *Ubuntu terminal instance* (which we'll refer to as **TERMINAL 1**).
+If you haven't done so already, launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu.  As you will now know, this may take a couple of minutes, but once it's ready this will open up the Windows Terminal and an *Ubuntu terminal instance* (which we'll refer to as **TERMINAL 1**).
 
 ### Restoring your Environment
 
-Remember that any work that you do within this WSL/Ubuntu environment will not be preserved between sessions or across different University computers.  To restore your work from [the previous lab session](Week-1) then follow these steps:
-1. TODO...
+Remember that any work that you do within this WSL-ROS Environment will not be preserved between sessions or across different University computers.  At the end of [the previous practical session](Week-1#save_and_exit) you should have run the `rosbackup.sh` tool to backup your home directory to your University U: Drive.  Restore this now before you start on this week's work by running the following command in **TERMINAL 1**:
+
+    [TERMINAL 1] $ rosrestore.sh
 
 ### Launching the Robot Simulation
 
@@ -37,7 +38,7 @@ A Gazebo simulation window should open and within this you should see a TurtleBo
 
 ## Robot Velocity and Position
 
-You should already know from the [TurtleBot3 Waffle (TODO)]() page that the robot has the following sensors and actuators on-board which allow it to navigate:
+You should already know from the [Introducing the Robots](Home#tb3) page that the TurtleBot3 Waffles that we are working with have the following sensors and actuators on-board which allow it to navigate:
 
 * Two independently controlled wheel motors (*differential drive*)
 * An Inertial Measurement Unit (IMU) to detect motion & orientation
@@ -160,7 +161,7 @@ Last week you learnt how to create a package and build simple nodes in Python to
         [TERMINAL 3] $ touch odom_subscriber.py
 
 1. [In the same way as last week](Week-1#chmod), make this file executable using the Linux `chmod` command.
-1. Open the file in gedit and copy the [subscriber code from last week](Week-1-Subscriber-Node).
+1. Open the file in Gedit and copy the [subscriber code from last week](Week-1-Subscriber-Node).
 1. Now, edit the code to *subscribe to* and *print out* odometry data to the terminal:
     * You will need to make sure that you are importing the correct message type at the start of your code so that you can work with the Odometry data (be aware that the `Odometry` message is part of the `nav_msgs` library. If you need help, have a look at [this explainer](Week-2-Odometry-Explained)). 
     * Your Python node should convert the raw odometry data to a <code>(x,y,&#952;<sub>z</sub>)</code> format using the `euler_from_quaternion` function from the `tf.transformations` library (remember that <code>&#952;<sub>z</sub></code> is the same as *Yaw*).  If you aren't sure how to do this, why not have a look at the source code for the `com2009_odometry_example` nodes that you used in the [previous exercise](#ex_odom_data).  Remember that you can navigate to this package using the `roscd` command, and then locate the source code contained with it.
@@ -204,7 +205,7 @@ You will now create another node to control the motion of your TurtleBot3 by pub
         [TERMINAL 3] $ touch move_circle.py
 
     And make this file executable using the `chmod` command.
-1. Open up this file with gedit to edit it. Copy and paste the contents of [the publisher node from last week](Week-1-Publisher-Node) into the new `move_circle.py` file to get you started, if you want to. Then edit the code to achieve the following:
+1. Open up this file with Gedit to edit it. Copy and paste the contents of [the publisher node from last week](Week-1-Publisher-Node) into the new `move_circle.py` file to get you started, if you want to. Then edit the code to achieve the following:
     * Make your TurtleBot3 move in a circle with a path radius of approximately 0.5m.
     * The Python node needs to publish `Twist` messages to the `/cmd_vel` topic in order to make the TurtleBot move. Have a look at a usage example [here](Week-2-Twist-Example).
     * Bear in mind that, for our robot, the maximum linear velocity (`linear.x`) is 0.26 m/s, and the maximum angular velocity (`angular.z`) is 1.82 rad/s. 
@@ -219,7 +220,10 @@ You have also learnt about *Odometry*, which is published by our robot to the `/
 
 ### Saving your work
 
-Remember, the work you have done in the WSL/Ubuntu session today **will not be preserved** for future sessions and across different University machines automatically!  You need to export your environment to your University U: Drive now, so that you can restore it again for future lab sessions.  To do this... (TODO)
+Remember, the work you have done in this WSL-ROS environment today **will not be preserved** for future sessions or across different University machines automatically!  To save the work you have done here today you should now run the following script in any idle WSL-ROS Terminal Instance:
+
+    $ rosbackup.sh
+
 
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
