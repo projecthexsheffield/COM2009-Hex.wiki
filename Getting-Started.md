@@ -80,7 +80,7 @@ The tab that is opened when the terminal launches is an *Ubuntu Terminal Instanc
 
 #### Returning to or Re-Launching this Environment
 
-Be aware that the WSL-ROS installation that you have just created will only be preserved for a limited time-frame on the machine that you created it on!  **In general, any work that you do within this environment *will not be preserved* between sessions or across different University machines automatically**.  You will therefore have to re-build the installation at the beginning of every practical session, or whenever else you want to work with it.  You must therefore make sure that you follow the steps in [the section below](#backup_restore) to backup your work to your U: drive every time you finish working in the environment, and then restore it the next time you return.  
+Be aware that the WSL-ROS installation that you have just created will only be preserved for a limited time-frame on the machine that you created it on!  **In general, any work that you do within this environment *will not be preserved* between sessions or across different University machines automatically**.  You will therefore have to re-build the installation at the beginning of every practical session, or whenever else you want to work with it.  You must therefore make sure that you follow the steps in [the section below](#backup_restore) to backup your work to your University U: Drive every time you finish working in the environment, and then restore it the next time you return.  
 
 **Re-Launching WSL-ROS:**
 
