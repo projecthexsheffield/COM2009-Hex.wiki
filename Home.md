@@ -36,7 +36,7 @@ As discussed above, you will work with ROS *in simulation* over the next six wee
 
 ## Introducing the Robots
 
-Throughout this lab course you will work with a simulated version of the [TurtleBot3 Waffle](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/) made by Robotis.  This is the 3rd Generation Robot of the [TurtleBot platform](http://wiki.ros.org/Robots/TurtleBot), which has been the reference hardware platform for ROS since 2010: providing accessible and relatively low-cost hardware and open-source software on a robot platform to help people to get into robotics and ROS with minimal entry barriers.  
+Throughout Lab Assignment 1 you will work with a simulated version of the [TurtleBot3 Waffle](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/) made by Robotis.  This is the 3rd Generation Robot of the [TurtleBot platform](http://wiki.ros.org/Robots/TurtleBot), which has been the reference hardware platform for ROS since 2010: providing accessible and relatively low-cost hardware and open-source software on a robot platform to help people to get into robotics and ROS with minimal entry barriers.  
 
 At the University of Sheffield we have a number of these robots, and so this course has been developed with this robot in mind, so that the things that you learn and develop here will be directly transferable to the real robot hardware later on in the course. 
 
