@@ -2,7 +2,7 @@
 
 *Welcome to the COM2009/3009 Wiki!*
 
-This Wiki contains all the material for the first six weeks of the COM2009/3009 Robotics Lab Course.  You should follow the week-by-week content provided here, which will guide you though everything you need to know to complete Lab Assignment 1.  You will complete this work and Lab Assignment 1 *individually*.
+This Wiki contains all the material for the first six weeks of the COM2009/3009 Robotics Lab Course.  You should follow the week-by-week content provided here, which will guide you through everything you need to know to complete Lab Assignment 1.  You will complete this work and Lab Assignment 1 *individually*.
 
 You can navigate the Wiki via the contents page to the right, but there are also links at the bottom of each page to direct you to the next page (or the previous one, if you want to go back).
 
