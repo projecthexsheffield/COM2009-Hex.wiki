@@ -6,7 +6,7 @@ This Wiki contains all the material for the first six weeks of the COM2009/3009 
 
 You can navigate the Wiki via the contents page to the right, but there are also links at the bottom of each page to direct you to the next page (or the previous one, if you want to go back).
 
-Through these lab sessions you will learn how to use ROS (the *Robot Operating System*) to program robots.  You will be working in simulation here, but the things you will learn will be directly applicable to real robots, which you will experience later in the course when you will apply the ROS knowledge that you have gained here to some *TurtleBot3 Waffles* (introduced [below](#tb3)).
+Through these lab sessions you will learn how to use ROS (the *Robot Operating System*) to program robots.  You will be working in simulation here, but the things you will learn will be directly applicable to real robots, which you will experience later in the course when you will apply the ROS knowledge that you have gained here to some *real TurtleBot3 Waffle Robots* (introduced [below](#tb3)).
 
 ## Intended Learning Outcomes
 
