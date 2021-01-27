@@ -36,35 +36,45 @@ As discussed above, you will work with ROS *in simulation* over the next six wee
 
 ## Introducing the Robots
 
-Throughout Lab Assignment 1 you will work with a simulated version of the [TurtleBot3 Waffle](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/) made by Robotis.  This is the 3rd Generation Robot of the [TurtleBot platform](http://wiki.ros.org/Robots/TurtleBot), which has been the reference hardware platform for ROS since 2010: providing accessible and relatively low-cost hardware and open-source software on a robot platform to help people to get into robotics and ROS with minimal entry barriers.  
+Throughout Lab Assignment 1 you will work with a simulated version of the [TurtleBot3 Waffle](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/) made by Robotis.  This is the 3rd Generation Robot in the [TurtleBot family](http://wiki.ros.org/Robots/TurtleBot), which has been the reference hardware platform for ROS since 2010.  This family of robots exists to provide accessible and relatively low-cost hardware and open-source software on a robot platform to encourage people to learn robotics and ROS and make it as easy as possible to do so.  
 
-At the University of Sheffield we have a number of these robots, and so this course has been developed with this robot in mind, so that the things that you learn and develop here will be directly transferable to the real robot hardware later on in the course. 
-
-We have in fact made a few adjustments to the standard *Turtlebot3 WafflePi* model of the robot, as shown below:
-
-<p align="center" >
-  <img src="figures/common/tuos_waffle.png">
+At the University of Sheffield we have a number of TurtleBot3 Waffle Robots specifically for teaching this course:
+<p align="center">
+  <img width="300" height="400" src="figures/home/tuos_waffles.jpg">
 </p>
 
-The robot has the following core hardware elements:
-* Independent left and right wheel motors (DYNAMIXEL XM430’s) to drive the robot using a *differential drive* configuration
-* An OpenCR Micro-Controller Board to power and control the wheel motors, distribute power to other hardware elements, and provide an interface for additional sensors
-* An *UP Squared* Single-Board Computer (SBC) with an Intel Processor and 32GB on-board eMMC storage. This acts as the "brain" of the robot
+As such, these practicals have been developed with this robot in mind, so that the things that you learn and develop here will be directly transferable to the real robot hardware later on. 
 
-In addition to this, the robot is equipped with the following sensors:
-* A Light Detection and Ranging (or *LiDAR*) sensor, which spins continuously when the robot is in operation. This uses light in the form of laser pulses to allow the robot to measure the distance to surrounding objects, and provides the robot with a 360&deg; view of its environment.
-* An Intel RealSense D435 Camera with left and right imaging sensors, allowing depth sensing as well as standard image capture
+The robots that we have are in fact slightly different to the standard *TurtleBot3 WafflePi* that you can buy directly from Robotis.  We have made a few adjustments, as shown in the image below:
+
+<p align="center">
+  <img src="figures/home/tuos_waffle.png">
+</p>
+
+The robots have the following core hardware elements:
+* Independent left and right wheel motors (DYNAMIXEL XM430’s) to drive the robot using a *differential drive* configuration.
+* An OpenCR Micro-Controller Board to power and control the wheel motors, distribute power to other hardware elements and provide an interface for additional sensors.
+* An [UP Squared Single-Board Computer (SBC)](https://up-board.org/upsquared/specifications/) with an Intel Processor and 32GB on-board eMMC storage. This acts as the "brain" of the robot.
+
+In addition to this, the robots are equipped with the following sensors:
+* A Light Detection and Ranging (or *LiDAR*) sensor, which spins continuously when the robot is in operation. This uses light in the form of laser pulses to allow the robot to measure the distance to surrounding objects and provides the robot with a 360&deg; view of its environment.
+* An [Intel RealSense D435 Camera](https://www.intelrealsense.com/depth-camera-d435/) with left and right imaging sensors, allowing depth sensing as well as standard image capture
 * A 9-Axis Inertial Measurement Unit (or *IMU*) on-board the OpenCR Micro Controller board, which uses an accelerometer, gyroscope and magnetometer to measure the robot’s specific force, acceleration, and orientation. 
 * Encoders in each of the DYNAMIXEL wheel motors, allowing measurement of speed and rotation count for each of the wheels
 
-[TB3 eBook]
+Not bad eh?!  You will meet these robots in person later in the course!
 
+### Useful Resources
 
-Not bad eh?!  You will meet these robots later in the course!
+The developers of the TurtleBot3 Waffle robots have written a book on programming robots with ROS.  This is available as a *free eBook*, which you can download [here](https://community.robotsource.org/t/download-the-ros-robot-programming-book-for-free/51) and we recommend that you do so!  This is a great resource which provides a detailed introduction to what ROS is and how it works, as well as a comprehensive "Beginners Guide" to ROS programming.  The other great thing about this is that it is tailored to the TurtleBot3 Robot specifically, providing examples of how to use a range of TurtleBot3 packages along with a detailed description of how they work.
 
-### Acknowledgements
+We will refer to this book at various points throughout this course and will point you to particular sections in the book that we recommend that you read to learn more about the concepts that you are exploring in the practical sessions.   
 
-
+In addition to the book mentioned above, this course material has been informed by a range of other (typically free and open-access) resources too.  We recommend you check out some of these as well, if you would like to dig a little deeper:
+* [The Official ROS Tutorials](http://wiki.ros.org/ROS/Tutorials)
+* What Is ROS? and other blogs from the [Robotics Back-End](https://roboticsbackend.com/what-is-ros/)
+* Another excellent (and free) eBook: [A Gentle Introduction to ROS](https://www.cse.sc.edu/~jokane/agitr/) by Jason M. O'Kane
+* The huge range of online ROS courses provided by [The Construct](https://www.theconstructsim.com/for-individuals/)
 
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />

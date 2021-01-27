@@ -269,7 +269,7 @@ You will have noticed that the `catkin_create_pkg` tool made sure that the essen
     We can further verify that our publisher node is running using a number of different tools. Try the following in **TERMINAL 3**:
 
 1. `$ rosnode list`: This will provide a list of all the nodes that are currently active on the system. Verify that the `/publisher_node` is visible in this list.
-1. `$ rostopic list:` This will provide a list of the topics that are currently being used by nodes on the system. Verify that the `/chatter` topic is present within this list.
+1. `$ rostopic list`: This will provide a list of the topics that are currently being used by nodes on the system. Verify that the `/chatter` topic is present within this list.
 
 <a name="rostopic" />
 
