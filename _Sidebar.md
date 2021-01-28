@@ -1,4 +1,4 @@
-**Contents**   
+# Contents  
 
 1. [Welcome](Home) 
 1. [Getting Started](Getting-Started) 
