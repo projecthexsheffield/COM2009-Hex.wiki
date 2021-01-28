@@ -1,4 +1,4 @@
-## The COM2009/3009 Wiki 
+## Contents 
 ### Introduction
 1. [Welcome](Home) 
 1. [Getting Started](Getting-Started)
