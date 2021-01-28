@@ -1,6 +1,6 @@
 # Getting Started
 
-***Please read this page and ensure that you can access the University Computers remotely before you attend your first online practical session.***
+***Please read this page in full before you attend your first online practical session.***
 
 ## Pre-requisites
 
@@ -20,7 +20,7 @@ We will be working with Linux (Ubuntu 18.04) and ROS on the University Managed D
 
 WSL and the Ubuntu/ROS OS image have been installed on some (but not all) University computers, and you can access these remotely via the [University Remote Desktop Service](https://www.sheffield.ac.uk/it-services/remote/remote-desktop).
 
-> **Note:** *You will need to use your university account credentials to access this service and will also need to have multi-factor authentication (MFA) set up on your account. See [here](https://sites.google.com/sheffield.ac.uk/mfa/setting-up-mfa?pli=1) for more information on MFA.  **Make sure that you have done this before you attend the first lab session**.*
+> **Pre-lab exercise:** *You will need to use your university account credentials to access this service and will also need to have multi-factor authentication (MFA) set up on your account. See [here](https://sites.google.com/sheffield.ac.uk/mfa/setting-up-mfa?pli=1) for more information on MFA.  **Make sure that you have done this before you attend the first practical session**.*
 
 ### Accessing a University Computer
 
@@ -44,7 +44,9 @@ The University Computers are also available for remote access outside of schedul
 
 >**Note:** *Only the computers in this Virtual Classroom have been configured with WSL and the Ubuntu/ROS OS Image, so make sure you use this computer room only.*
 
-Refer to the [Launching WSL](#run_wsl) Section below to get the WSL-ROS environment up and running.
+> **Pre-lab exercise:** *Make sure that you can access a computer in Virtual Classroom 1 before you attend the first practical session.*
+
+Once you are logged in to a remote machine, refer to the [Launching WSL](#run_wsl) Section below to get the WSL-ROS environment up and running.
 
 <a name="support" />
 
@@ -60,7 +62,7 @@ If you are having issues related to the WSL-ROS Installation on the University C
 
 ### Launching WSL and the ROS Environment 
 
->**Note:** *There is currently a bit of a bug with this! If you are logging into a machine for the first time, please launch the Windows Terminal manually from the Windows Start Menu, then close it again before proceeding with the steps below.*
+>**Note:** *There is currently a bit of a bug with this! If you are logging into a machine for the first time, please launch the **Windows Terminal** manually from the Windows Start Menu, then close it again before proceeding with the steps below.*
 
 Click the Windows Start Menu button ![](figures/gs/win_start_button.png) and navigate to the WSL-ROS application shortcut in the application list, or just start typing "wsl-ros" and the shortcut should appear:
 
@@ -76,7 +78,7 @@ You will then be presented with the following prompt:
   <img width="700" height="366" src="figures/gs/wt_overwrite.png">
 </p>
 
-To interact with the Ubuntu and ROS you will be using the *Windows Terminal* application.  We have created a custom settings file to configure this appropriately for the WSL-ROS Environment, so enter `Y` and then `Enter` to use it (and overwrite what was already there).
+To interact with Ubuntu and ROS you will be using the *Windows Terminal* application.  We have created a custom settings file to configure this appropriately for the WSL-ROS Environment, so enter `Y` and then `Enter` to use it (and overwrite the default app settings).
 
 In most cases you will then be presented with the following screen:
 
@@ -92,11 +94,13 @@ The Ubuntu/ROS OS image is now being installed to your user profile, which may t
 
 The tab that is opened when the terminal launches is an *Ubuntu Terminal Instance*, giving us access to the Linux operating system that we have just installed.  This is the *WSL-ROS Environment* that we have created for you to work with for Lab Assignment 1.  The Ubuntu installation that you are now accessing already has ROS Melodic installed along with all the additional ROS & Linux packages that you may need to complete the COM2009/3009 practical work over the next six weeks.
 
+<a name="wsl_return" />
+
 #### Returning to or Re-Launching this Environment
 
 Be aware that the WSL-ROS Environment that you have just created will only be preserved for a limited time-frame on the machine that you created it on!  **In general, any work that you do within this environment *will not be preserved* between sessions or across different University machines automatically**.  You will therefore have to re-build the installation at the beginning of every practical session, or whenever else you want to work with it.  You must therefore make sure that you follow the steps in [the section below](#backup_restore) to backup your work to your University U: Drive every time you finish working in the environment, and then restore it the next time you return.  
 
-The WSL-ROS Environment *will* be preserved for a limited time-frame if you happen to log on to the same University machine.  If this is the case, then ([on launching the WSL-ROS shortcut](#wsl_ros_shortcut) and allowing the Windows Terminal Settings file to be overwritten) you will be presented with the following message:
+The WSL-ROS Environment *will* be preserved for a limited time-frame if you happen to log on to the same University machine within a few hours.  If this is the case, then ([on launching the WSL-ROS shortcut](#wsl_ros_shortcut) and allowing the Windows Terminal Settings file to be overwritten) you will be presented with the following message:
 
 <p align="center" >
   <img width="700" height="366" src="figures/gs/wsl_resume.png">
@@ -110,12 +114,32 @@ Enter `Y` to continue where you left off earlier, or `N` to start from a fresh i
 
 #### Backing up and Restoring Your Work
 
+Every time you do any work in the WSL-ROS Environment it is *really important* that you run a backup script before you close it down and log out of the University Machine that you are working on.  To do so is very easy, simply run the command below from any WSL-ROS Terminal Instance:
 
+    $ rosbackup.sh
 
-### A Quick Introduction to the Linux Shell
+This will create an archive of your [Linux Home Directory](#home_dir) and save it to your University U: Drive.  Remember, that [your work will not be preserved within the WSL-ROS Environment between sessions](#wsl_return) (unless you happen to log back in to the same computer again within a couple of hours).  As such, *whenever you launch the WSL-ROS Environment again*, simply run the following command to copy your work back again:
 
+    $ rosrestore.sh
 
+We'll remind you about this at the start and end of every practical session!    
 
+### A Quick Introduction to the Linux Terminal
+
+As explained earlier, you will be working extensively with the Linux Terminal for this work.  An idle terminal will look like this:
+
+<p align="center" >
+  <img src="figures/gs/linux_terminal.png">
+</p>
+
+Here, the presence of the `$` symbol indicates that the terminal is ready to accept a command. Text before the `$` symbol has two parts separated by `:` symbol:
+* Text to the left of the `:` tells us the name of the current user ("student" in this case) followed by the name of the computer that we are currently working on (also known as the "hostname").  The hostname will vary based on which University machine you happen to be logged into.
+
+    <a name="home_dir" />
+    
+* Text to the right of the `:` tells us where in the Linux Filesystem we are currently located (`~` means *'The Home Directory'*, which is shorthand for the path: `/home/student/`).
+
+If you don't see the `$` symbol, then this means that the terminal is actively running a command or process.  To stop any running process enter `Ctrl+C` simultaneously on your keyboard.
 
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />

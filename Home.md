@@ -10,9 +10,9 @@ Through these lab sessions you will learn how to use ROS (the *Robot Operating S
 
 ## Intended Learning Outcomes
 
-1. 
-1. 
-1. 
+On completion of COM2009/3009 Lab Assignment 1 you will be able to:
+1. Demonstrate your understanding of the Robot operating System (ROS) and how to work with it to develop robotic applications.
+1. Apply this understanding by using ROS (in simulation) to make a robot perform a range of common robotic behaviours.
 
 <a name="labs" />
 
@@ -65,6 +65,8 @@ In addition to this, the robots are equipped with the following sensors:
 Not bad eh?!  You will meet these robots in person later in the course!
 
 ### Useful Resources
+
+<a name="tb3_ebook" />
 
 The developers of the TurtleBot3 Waffle robots have written a book on programming robots with ROS.  This is available as a *free eBook*, which you can download [here](https://community.robotsource.org/t/download-the-ros-robot-programming-book-for-free/51) and we recommend that you do so!  This is a great resource which provides a detailed introduction to what ROS is and how it works, as well as a comprehensive "Beginners Guide" to ROS programming.  The other great thing about this is that it is tailored to the TurtleBot3 Robot specifically, providing examples of how to use a range of TurtleBot3 packages along with a detailed description of how they work.
 

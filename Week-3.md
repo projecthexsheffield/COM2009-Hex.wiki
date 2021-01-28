@@ -4,7 +4,7 @@
 
 ## Introduction
 
-TODO...
+This week you will have a go at implementing an odometry-based navigation node to control your robot and, through this, you will observe the limitations of this type of control method.  You will then explore another data-stream that is available on the TurtleBot3 robot that can also be used to aid navigation.  You will then leverage some existing ROS libraries and TurtleBot3 packages to observe more advanced navigation methods in action.
 
 ### Intended Learning Outcomes
 
@@ -21,8 +21,9 @@ Launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows S
 
 ### Restoring your Environment
 
-Remember that any work that you do within this WSL/Ubuntu environment will not be preserved between sessions or across different University computers.  Follow these steps to restore the work that you have done so far in these lab sessions:
-1. TODO...
+Remember that any work that you do within this WSL-ROS Environment will not be preserved between sessions or across different University computers.  You should have run the `rosbackup.sh` tool at the end of last week's session to backup your home directory to your University U: Drive.  Restore this now before you start on this week's work by running the following command in **TERMINAL 1**:
+
+    [TERMINAL 1] $ rosrestore.sh
 
 ### Launching the Robot Simulation
 
@@ -50,13 +51,13 @@ Last week you also learnt about [Robot Odometry](Week-2#odometry), which is publ
     
         $ cp move_circle.py move_square.py
 
-1. Launch the newly created file in Gedit:
+1. Launch the newly created file in Atom:
 
-        $ gedit move_square.py
+        $ atom move_square.py
 
 1. Now adapt the code to make your robot follow a **square motion path of 0.3m x 0.3m dimensions**:
     * The robot's odometry will tell you how much the robot has moved and/or rotated, and so you should use this information to achieve the desired motion path. 
-    * Your Python node will therefore need to *subscribe* to the `/odom` topic as well as publishing to `/cmd_vel`.
+    * Your Python node will therefore need to *subscribe* to the `/odom` topic as well as *publishing* to `/cmd_vel`.
     * If you are unsure how to approach this, have a look at a template that we have put together to help you [here](Week-3-Move-Square-Template).
 1. Adapt the node further to make the robot automatically stop once it has performed two complete loops.
 1. Make a launch file for this node, launch it using `roslaunch` and observe the outcome!
@@ -65,7 +66,7 @@ After following a square motion path twice, your robot should now have stopped i
 
 ## Laser Displacement Data and The LiDAR Sensor
 
-Odometry is really important for robot navigation, but it can be subject to drift and accumulated error over time, as you may have observed in the previous exercises.  Fortunately, we have another sensor on-board our robot which provides even richer information about its environment and we can use this to supplement the odometry information to enhance its navigation capabilities.
+Odometry is really important for robot navigation, but it can be subject to drift and accumulated error over time, as you will likely have observed in the previous exercise.  Fortunately, we have another sensor on-board our robot which provides even richer information about its environment and we can use this to supplement the odometry information to enhance its navigation capabilities.
 
 #### Exercise 2: Using *RViz* to *Visualise* Robot Data
 
@@ -75,7 +76,7 @@ We're going to place the robot in a more interesting environment now, so you'll 
 
         [TERMINAL 1] $ roslaunch turtlebot3_gazebo turtlebot3_world.launch
     
-    A new Gazebo simulation should now be launched with a Turtlebot3 Waffle in a *new* arena:
+    A new Gazebo simulation should now be launched with a Turtlebot3 Waffle in a new arena:
 
     <p align="center">
       <img src="figures/wk03/gazebo_tb3_world.png">
@@ -91,13 +92,13 @@ We're going to place the robot in a more interesting environment now, so you'll 
 
         [TERMINAL 3] $ rosrun rviz rviz -d `rospack find turtlebot3_description`/rviz/model.rviz
     
-    A new window should now be launched:
+    A new window should now open:
 
     <p align="center">
       <img src="figures/wk03/rviz_tb3.png".
     </p>
 
-    This is *RViz*, which is a ROS tool that allows us to *visualise* the data being measured by a robot in real-time.  The red dots scattered around the robot represent *laser displacement data* which is measured by the LiDAR sensor located on the top of the robot (as you discovered in the [robot overview (TODO)]() previously).  This data allows the robot to *see* any obstacles in its immediate surroundings. The LiDAR sensor spins continuously, sending out laser pulses as it does so, which are reflected back to the sensor from nearby objects.  The time taken for the pulses to return can be used to determine how far away the object that reflected it is.  Because the LiDAR sensor spins and performs this process continuously, a full 360&deg; scan of the environment can be made.  In this case (because we are working in simulation here) the data represents the objects surrounding the robot in its *simulated environment*, so you should notice that the red dots produce an outline that resembles the objects in the world that is being simulated in Gazebo (or partially at least).
+    This is *RViz*, which is a ROS tool that allows us to *visualise* the data being measured by a robot in real-time.  The red dots scattered around the robot represent *laser displacement data* which is measured by the LiDAR sensor located on the top of the robot (as you discovered in [The Robot Overview](Home#tb3) Section).  This data allows the robot to *see* any obstacles in its immediate surroundings. The LiDAR sensor spins continuously, sending out laser pulses as it does so, which are reflected back to the sensor from nearby objects.  The time taken for the pulses to return can be used to determine how far away the object that reflected it is.  Because the LiDAR sensor spins and performs this process continuously, a full 360&deg; scan of the environment can be made.  In this case (because we are working in simulation here) the data represents the objects surrounding the robot in its *simulated environment*, so you should notice that the red dots produce an outline that resembles the objects in the world that is being simulated in Gazebo (or partially at least).
     
 1. Next, open up a new terminal instance (**TERMINAL 4**).  Laser displacement data from the LiDAR sensor is published by the robot to the `/scan` topic. We can use the `rostopic info` command to find out more about the nodes that are publishing and subscribing to this topic, as well as the *type* of message that is being published to the `/scan` topic:
 
@@ -165,7 +166,7 @@ The `ranges` array contains 360 values in total: a distance measurement at every
 
 The `LaserScan` message also contains the parameters `range_min` and `range_max`, which represent the *minimum* and *maximum* distances (in meters) that the LiDAR sensor can detect, respectively. You can use the `rostopic echo` command to report these directly too.  
 
-**Review what we just did [above](#echo_scan_variables) to find out what these values are yourself and be aware of the limitations of the LiDAR sensor by considering these upper and lower limits.**
+**Review what we did with `rostopic echo` [above](#echo_scan_variables) to find out what these values are yourself and be aware of the limitations of the LiDAR sensor by considering these upper and lower limits.**
 
 Finally, use the `rostopic echo` command again to display the `ranges` portion of the `LaserScan` topic message.  Don't use the `-n1` option now, so that you can see the data changing, from the terminal, in real-time, but use the `-c` option to clear the screen after every message to make things a bit clearer.  You might also need to maximise the terminal window so that you can see the full content of the array: with 360 values, the array is quite big, but is bound by square brackets `[]` to illustrate where it starts and ends, and there should be a `---` at the end of each message too, to help you confirm that you are viewing the entire thing.
 
@@ -212,7 +213,7 @@ In combination, the data from the LiDAR sensor and the robot's odometry (the rob
 
     Replacing `[map name]` with a name of your choosing. 
     
-    This will create two files: a `[map name].pgm` and a `[map name].yaml` file, both of which contain data related to the map that you have just created.  The `.pgm` file contains an *Occupancy Grid Map (OGM)*, which is used for *autonomous navigation* in ROS.  Have a look at the map by navigating to the directory where you have just saved it on the Linux filesystem (using `cd`) and launching it in the Linux Image Viewer Application *"eog"*:
+    This will create two files: a `[map name].pgm` and a `[map name].yaml` file, both of which contain data related to the map that you have just created.  The `.pgm` file contains an *Occupancy Grid Map (OGM)*, which is used for *autonomous navigation* in ROS.  Have a look at the map by navigating to the directory where you have just saved it on the Linux filesystem (using `cd`) and launching it in an *Image Viewer Application* called *eog*:
     
         [TERMINAL 3] $ cd ~/myrosdata/
         [TERMINAL 3] $ eog [map name].pgm
@@ -232,9 +233,9 @@ In combination, the data from the LiDAR sensor and the robot's odometry (the rob
 
 See how easy it was to map an environment in the previous exercise?  This works just as well on a real robot in a real environment too, and you will see how the same principles can be applied to a real robot later in this course. 
 
-This illustrates the power of ROS: having access to tools such as SLAM, which are build into the ROS framework, makes it really quick and easy for a robotics engineer to start developing robotic applications on top of this. Our job was made even easier here since we used some packages that had been pre-made by the manufacturers of our TurtleBot3 Robots to help us launch SLAM with the right configurations for our exact robot.  If you were developing a robot yourself, or working with a different type of robot, then you might need to do a bit more work in setting up and tuning the SLAM tools to make it work for your own application.
+This illustrates the power of ROS: having access to tools such as SLAM, which are built into the ROS framework, makes it really quick and easy for a robotics engineer to start developing robotic applications on top of this. Our job was made even easier here since we used some packages that had been pre-made by the manufacturers of our TurtleBot3 Robots to help us launch SLAM with the right configurations for our exact robot.  If you were developing a robot yourself, or working with a different type of robot, then you might need to do a bit more work in setting up and tuning the SLAM tools to make it work for your own application.
 
-The free ROS Robot Programming eBook that we have mentioned previously goes into more detail on how SLAM works, and how the `turtlebot3_slam` package that we used had been configured for our robot.  You should read through Chapters 11.3 ("SLAM Application") and 11.4 ("SLAM Theory") of this book to understand a bit more about how all this works.  Pay particular attention to the following:
+The ROS Robot Programming eBook that we have mentioned previously goes into more detail on how SLAM works, and how the `turtlebot3_slam` package that we used had been configured for our robot.  You should read through Chapters 11.3 ("SLAM Application") and 11.4 ("SLAM Theory") of this book to understand a bit more about how all this works.  Pay particular attention to the following:
 * What information is required for SLAM? One of these bits of information may be new to you: how does this relate to *Odometry*, which you *do* know about? (See Section 11.3.4)
 * Which nodes are active in the SLAM process and what do they do?  What topics are published and what type of messages do they use?  How does the information flow between the node network?
 * Which SLAM method did we use? What parameters had to be configured for our TurtleBot3 Waffle specifically, and what do all these parameters actually do?
@@ -244,7 +245,7 @@ The free ROS Robot Programming eBook that we have mentioned previously goes into
 
 And now for a bit of fun... 
 
-As mentioned above, the map that you created in the previous exercise can now be used by ROS to achieve autonomous navigation of the mapped area.  We'll explore this now.
+As mentioned above, the map that you created in the previous exercise can now be used by ROS to autonomously navigate the mapped area.  We'll explore this now.
 
 #### Exercise 4: Navigating an Environment Autonomously
 
@@ -282,7 +283,7 @@ As mentioned above, the map that you created in the previous exercise can now be
 
 **Summary of Navigation:**
 
-Once again, there is a lot more information about what you have just observed here in the free Robot Programming eBook. Have a read through Chapter 11.7 ("Navigation Theory") in particular, which should allow you to then answer the following:
+Once again, there is a lot more information about what you have just observed here in the ROS Robot Programming eBook. Have a read through Chapter 11.7 ("Navigation Theory") in particular, which should allow you to then answer the following:
 * In the previous exercise there was a big coloured box (or "heat map") that seemed to follow our robot around... What was this and what did the colours represent?
 * What is the algorithm that is used to perform pose estimation and how does it work?
 
@@ -292,13 +293,15 @@ This week you have learnt how to develop an odometry-based controller to make yo
 
 Be aware that we did all this in simulation here too. In fact, in a real world environment, this type of navigation might be *even less effective*, since things such as measurement noise and calibration errors can also have considerable impact.  You will have the opportunity to experience this first hand later in this course.
 
-Ultimately then, we have seen a requirement here for additional information to provide more confidence of a robot's location in its environment so as to enhance its ability to navigation effectively and avoid crashing into things!
+Ultimately then, we have seen a requirement here for additional information to provide more confidence of a robot's location in its environment so as to enhance its ability to navigate effectively and avoid crashing into things!
 
 You therefore also learnt about the LiDAR sensor today, and the information that can be obtained from it.  We explored where this data is published, how we access it, and what it tells us about a robot's immediate environment.  We then looked at some of the ways odometery and laser data can be combined to perform advanced robotic functions such as the mapping of an environment and the subsequent navigation around it.  This is all complicated stuff but, using ROS, we can leverage these tools with relative ease, which illustrates just how powerful this framework can be for developing robotic applications quickly and effectively without having to re-invent the wheel!
     
 ### Saving your work
 
-Remember, the work you have done in the WSL/Ubuntu session today **will not be preserved** for future sessions and across different University machines automatically!  You need to export your environment to your University U: Drive now, so that you can restore it again for future lab sessions.  To do this... (TODO)
+Remember, the work you have done in this WSL-ROS environment today **will not be preserved** for future sessions or across different University machines automatically!  To save the work you have done here today you should now run the following script in any idle WSL-ROS Terminal Instance:
+
+    $ rosbackup.sh
 
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />

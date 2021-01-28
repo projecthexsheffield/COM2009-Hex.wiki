@@ -8,7 +8,7 @@ In this first week you will learn the basics of ROS and become familiar with som
 
 ### Intended Learning Outcomes
 
-By the end of this week's lab session, you will be able to:
+By the end of this week's lab session you will be able to:
 1. Control a TurtleBot3 Robot, in simulation, using ROS
 1. Launch ROS applications using `roslaunch` and `rosrun`
 1. Interrogate running ROS applications using key ROS command line tools
@@ -65,7 +65,10 @@ The command takes two parameters as inputs: `[package name]` is the name of the 
         [TERMINAL 3] $ roscd turtlebot3_teleop
 
     The terminal prompt should have changed to illustrate where on the filesystem the `roscd` command has just taken you:
-    ![](figures/wk01/tb3_teleop_dir.png)
+    
+    <p align="center" >
+      <img src="figures/wk01/tb3_teleop_dir.png">
+    </p>
     
 1. `pwd` is a *Linux command* which tells us where the terminal is currently located in the filesystem (i.e. **P**rint **W**orking **D**irectory).  Use this to confirm what the terminal prompt is telling you:
 
@@ -82,8 +85,8 @@ The command takes two parameters as inputs: `[package name]` is the name of the 
     
     You will notice that the output has now changed slightly: items followed by a `/` are folders (aka *"directories"*) and items without the `/` are files (files will often have a file extension too).  ***How many items are there in the `turtlebot3_teleop` package directory?  How many of these are directories and how many are files?***  
     
-    *Launch files* for a package are typically located in a *launch* folder within the package directory.  You should have noticed a launch folder in the output of the `ls` command above.
-1. `cd` is a *Linux command* that allows us to **C**hange the **D**irectory that the terminal is currently located in.  Use this to navigate to the `turtlebot3_teleop` package launch folder and then use `ls` again to see what's in there. 
+    *Launch files* for a package are typically located in a *launch* folder within the package directory.  You should have noticed a `launch` folder in the output of the `ls` command above.
+1. `cd` is a *Linux command* that allows us to **C**hange the **D**irectory that the terminal is currently located in.  Use this to navigate to the `turtlebot3_teleop` package `launch` folder and then use `ls` again to see what's in there. 
     In this folder you should see the `turtlebot3_teleop_key.launch` file that we executed with the `roslaunch` command in Exercise 1.  We will now have a look at the contents of this file...
 1. `cat` is a *Linux command* that we can use to display the contents of a file in the terminal.  Use this to display the contents of the `turtlebot3_teleop_key.launch` file.
 
@@ -104,7 +107,7 @@ Within that, we also have (amongst other things) a <node> tag which tells ROS ex
     
 The attributes here have the following meaning:
 * __pkg__: The name of the *ROS package* containing the functionality that we want to launch
-* __type__: The name of the script (or *ROS Node*) that we want to execute within that package
+* __type__: The name of the script (or *ROS Node*) that we want to execute within that package (when we create our own Python scripts we need to make sure that we include the `.py` file extension here too)
 * __name__: A descriptive name that we want to give to the ROS node
 * __output__: The place where any output from the node will be printed (either *screen* where the output will be printed to our terminal window, or *log* where the output will be printed to a log file)
 
@@ -120,11 +123,11 @@ A ROS Robot may have hundreds of individual nodes running simultaneously to carr
 
 You can use the *ROS command* `rosnode` to view all the nodes that are currently active on a ROS system.
 
-You should currently have three terminal windows active: the first in which you launched the Gazebo simulation (**TERMINAL 1**), the second with your `turtlebot3_teleop` node active (**TERMINAL 2**), and the third where you explored the contents of the `turtlebot3_teleop` package directory (**TERMINAL 3**) and which should now be idle.
+You should currently have three terminal windows active: the first in which you launched the Gazebo simulation (**TERMINAL 1**), the second with your `turtlebot3_teleop` node active (**TERMINAL 2**), and the third where you explored the contents of the `turtlebot3_teleop` package directory (**TERMINAL 3**).  **TERMINAL 3** should now be idle.
 
 #### Exercise 3: Visualising the ROS Network
 
-1. In **TERMINAL 3** enter `$ cd ~` to go back to your home directory (`~` is an alias for this)
+1. In **TERMINAL 3** enter `$ cd ~` to go back to your home directory (remember that `~` is an alias for this)
 1. Use the following command to have a look at what nodes are currently active:
 
         [TERMINAL 3] $ rosnode list
@@ -234,10 +237,13 @@ You will have noticed that the `catkin_create_pkg` tool made sure that the essen
 
 1. Because we want to execute this script eventually, we will need to give the file execute permissions, which may not have been set by default when the file was created in the previous step. To do this, we can use the Linux `chmod` command in the following way: `chmod +x [name of the python script]`. First though have a look at the file as it is using `ls` again, but this time with an additional option:
 
-        [TERMINAL 1] $ ls -lF        
+        [TERMINAL 1] $ ls -lF  
+    
+    Which should provide the following output: 
+    
         -rw-r--r-- 1 student student 0 Jan 01 12:00 publisher.py
 
-    The first bit of the output here tells us the *file permissions*: `-rw-r--r--`.  This tells us who has permission to do what with this file, and currently, the first bit `-rw-` tells us that we have permission to **R**ead or **W**rite to it.
+    The first bit of the output here tells us the *file permissions*: `-rw-r--r--`.  This tells us *who* has permission to do *what* with this file and currently, the first bit: `-rw-`, tells us that we have permission to **R**ead or **W**rite to it.
     
     Now run the `chmod` command:
 
@@ -245,19 +251,20 @@ You will have noticed that the `catkin_create_pkg` tool made sure that the essen
         
     And then run the `ls -lF` command again to see what has changed:
     
-        [TERMINAL 1] $ ls -lF        
+        [TERMINAL 1] $ ls -lF
+        
         -rwxr-xr-x 1 student student 0 Jan 01 12:00 publisher.py*
     
     We can now see that we have granted everyone (including ourselves) permission to e**X**ecute the file too.  Job done.
     
-1. We can now open this file in a text editor. In this case, we will use *Gedit*.  We can launch this from the command line and tell it to open the empty `publisher.py` file that we have just created:
+1. We can now open this file in a text editor. In this case we will use *[Atom](https://atom.io/)*.  We can launch this from the command line and tell it to open the empty `publisher.py` file that we have just created:
 
-        [TERMINAL 1] $ gedit publisher.py
+        [TERMINAL 1] $ atom publisher.py
 
-1. Once opened, copy the code provided [here](Week-1-Publisher-Node) into the empty file, save it and close Gedit.
+1. Once opened, copy the code provided [here](Week-1-Publisher-Node) into the empty file, save it and close Atom.
     **Note:** *It is important that you understand how this code works, so you should have a look at the [explainer](Week-1-Publisher-Node#explainer), provided below the code.*
     
-1. We can now run this node using the *ROS command* `rosrun`. However, we closed everything down earlier on, so the `ROS Master` is no longer active.  First then, we need to re-launch it manually using `roscore`:
+1. We can now run this node using the *ROS command* `rosrun`. However, we closed everything down earlier on, so the *ROS Master* is no longer active.  First then, we need to re-launch it manually using `roscore`:
 
         [TERMINAL 1] $ roscore
         
@@ -282,7 +289,7 @@ So far we have used the `rostopic` ROS command with two additional arguments:
 
 <a name="autocomplete" />
 
-We can use the *autocomplete* functionality of the Linux terminal to provide us with a list of *all* the available options that we can use with the `rostopic` command.  To do this you can type `rostopic` followed by a space and then press the `Tab` key twice:
+We can use the *autocomplete functionality* of the Linux terminal to provide us with a list of *all* the available options that we can use with the `rostopic` command.  To do this you can type `rostopic` followed by a space and then press the `Tab` key twice:
 
     rostopic[SPACE][TAB][TAB]
 
@@ -292,13 +299,13 @@ You should then be presented with a list of the available arguments for the `ros
   <img src="figures/wk01/rostopic_autocomplete.png">
 </p>
     
-* `rostopic hz [topic_name]` provides information on the frequency (in Hz) at which messages are being published to a topic:
+* `rostopic hz [topic name]` provides information on the frequency (in Hz) at which messages are being published to a topic:
 
         [TERMINAL 3] $ rostopic hz /chatter
 
     This should tell us that our publisher node is publishing messages to the `/chatter` topic at (or close to) 10 Hz, which is exactly what we ask for in the `publisher.py` file (in the `__init__` part of our `Publisher` class). Press `Ctrl+C` to stop this command.
 
-* `rostopic echo [topic_name]` shows the messages being published to a topic:
+* `rostopic echo [topic name]` shows the messages being published to a topic:
 
         [TERMINAL 3] $ rostopic echo /chatter
 
@@ -318,7 +325,7 @@ You will now create another node to *subscribe* to the `/chatter` topic and acce
 
 1. In **TERMINAL 3** use the filesystem commands that were introduced earlier (`cd`, `ls` and `roscd`) to navigate to the `src` folder of the `pubsub_example` package that we created earlier.
 1. Use the same procedure as before to create a new empty Python file called `subscriber.py` and make it executable.
-1. Then, open the newly created `subscriber.py` file in Gedit, paste in the code provided [here](Week-1-Subscriber-Node), save the file and close Gedit again.  *Once again, it's important that you understand how this code works, so we have provided an [explainer](Week-1-Subscriber-Node#explainer) for this too.*
+1. Then, open the newly created `subscriber.py` file in Atom, paste in the code provided [here](Week-1-Subscriber-Node), save the file and close Atom again.  *Once again, it's important that you understand how this code works, so we have provided an [explainer](Week-1-Subscriber-Node#explainer) for this too.*
 
 1. Use `rosrun` (remember: `rosrun [package name] [script name]`) to run your newly created `subscriber.py` node. If your publisher and subscriber nodes are working correctly you should see an output like this:
     
@@ -344,7 +351,7 @@ At the beginning of this lab session we launched our Gazebo Simulation and the `
         [TERMINAL 1] $ mkdir launch
 
 1. Use the `cd` command to enter the launch folder that you have just created, then use the `touch` command (in the same way as before) to create a new, empty file called `pub_sub.launch`.
-1. Open this launch file in Gedit and enter the following text:
+1. Open this launch file in Atom and enter the following text:
 
         <launch>
           <node pkg="pubsub_example" type="publisher" name="pub_node"  output="screen">
@@ -353,7 +360,7 @@ At the beginning of this lab session we launched our Gazebo Simulation and the `
 
 1. Use `roslaunch` to launch this file and test it out as it is (remember: `roslaunch [package name] [launch file]`).  If everything looks OK then carry on to the next step.
 1. The launch file that you have just created should launch the `publisher.py` node, but not the `subscriber.py` node.  Add another `<node>` tag to launch the subscriber node as well.
-1. Once you have done this, save the file and close Gedit.
+1. Once you have done this, save the file and close Atom.
 1. The publisher and subscriber nodes and the *ROS Master* can now all be launched with the `roslaunch` command and the `pub_sub.launch` file that you have now created.  
 1. Launch this in **TERMINAL 1** and then use `$ rosnode list` in **TERMINAL 2** to check that it all works correctly.
 
@@ -366,12 +373,12 @@ At the beginning of this lab session we launched our Gazebo Simulation and the `
 
 ## Wrapping Up
 
-In this session we've learnt about some of the key principles of ROS such as: Packages, Launch files, Nodes and the *Publisher-Subscriber Communication Method* using Topics and Messages.
+In this session we've learnt about some of the key principles of ROS such as Packages, Launch files, Nodes and the *Publisher-Subscriber Communication Method* using Topics and Messages.
 
 We have learnt how to use some key ROS commands:
 * `roslaunch`: to launch multiple ROS Nodes via launch files
 * `roscd`: to navigate to installed ROS packages using a package name alone
-* `rosnode`: to display information about ROS Nodes
+* `rosnode`: to display information about active ROS Nodes
 * `rosrun`: to run executables within a ROS package
 * `rostopic`: to display information about *active* ROS topics
 * `rosmsg`: to display information about *all* ROS messages that are available to use in a ROS application
@@ -398,7 +405,7 @@ Remember, the work you have done in this WSL-ROS environment today **will not be
 
     $ rosbackup.sh
     
-This will export your home directory to your University U: Drive.  We will explain how to restore this at the start of next week's session.  
+This will export your home directory to your University U: Drive, allowing you to restore it at the start of next week's session.  
 
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />

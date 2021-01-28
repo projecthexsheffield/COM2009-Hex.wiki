@@ -22,8 +22,9 @@ Once again, launch your WSL-ROS environment by running the WSL-ROS shortcut in t
 
 ### Restoring your Environment
 
-Remember that any work that you do within this WSL/Ubuntu environment will not be preserved between sessions or across different University computers.  Follow these steps to restore the work that you have done so far in these lab sessions:
-1. TODO...
+Remember to restore your work from last week by running the restore script in **TERMINAL 1** now:
+
+    [TERMINAL 1] $ rosrestore.sh
 
 ### Launching the Robot Simulation
 
@@ -49,7 +50,7 @@ Another way to pass data between ROS Nodes is by using **Services**.  These are 
   <img src="figures/wk04/topic_vs_service.png">
 </p>
 
-Services are therefore *Synchronous*: When a ROS node sends a request to a service (as a Service *Client*) it can't continue until it receives a response.  This can be useful for a range of different scenarios, for example:
+Services are therefore *Synchronous*: When a ROS node sends a request to a service (as a Service *Client*) it can't continue until it receives a response.  This can be useful for a number of different scenarios:
 * **Discrete, short-duration actions:**
     * A robot might need to do something before it can move on to something else, i.e. it needs to see something before it can move towards it
     * High definition cameras generate large amounts of data and consume battery power, so you may wish to turn a camera on for a specific amount of time (e.g. until an image has been captured) and then turn it off again
@@ -91,7 +92,7 @@ To start with, let's set up a service and learn how to make a call to it from th
 
         [TERMINAL 2] $ chmod +x move_server.py
         
-1. Open the file in Gedit, copy and paste the code provided [here](Week-4-Move-Server) and then save it.
+1. Open the file in Atom, copy and paste the code provided [here](Week-4-Move-Server) and then save it.
     > **Note:** *It is important that you understand how the code above works so that you know how to build your own service *Servers* in Python.  For more information have a look at the [Explainer](Week-4-Move-Server#explainer) below the code.*
 
 1. Return to the terminal window and launch the node using `rosrun`:
@@ -215,10 +216,10 @@ As well as calling a service *from the command line* we can also build Python no
 
         [TERMINAL 3] $ chmod +x move_client.py
 
-1. Launch the file in Gedit, copy and paste the code from [here](Week-4-Move-Service-Client) and then save the file.
+1. Launch the file in Atom, copy and paste the code from [here](Week-4-Move-Service-Client) and then save the file.
     > **Note:** *Once again, be sure to read the [explainer](Week-4-Move-Service-Client#explainer) below the code, and make sure that you understand how this Python Service Client Node works too!*
 
-1. Close Gedit, return to **TERMINAL 3** and launch the node using `rosrun`:
+1. Close Atom, return to **TERMINAL 3** and launch the node using `rosrun`:
 
         [TERMINAL 3] $ rosrun service_exercises move_client.py
         
@@ -249,7 +250,7 @@ The Server should make the robot perform the desired action for a duration that 
 
         [TERMINAL 2] $ cp move_server.py timed_move_server.py
 
-1. Launch this new file in Gedit and modify it as follows:
+1. Launch this new file in Atom and modify it as follows:
     1. Change the imports to utilise the correct service message type (`com2009_srv_examples/TimedMovement`)
     1. Modify the `rospy.Service` call to use the `TimedMovement` service message type
     1. Develop the `callback_function` to:
@@ -268,7 +269,7 @@ Over the last four weeks you have learnt how to use a range of key ROS tools, an
 * How to publish and subscribe to topics
 * How to make a robot move
 * How to interpret Laser Displacement Data from the LiDAR sensor
-* How to implement an action using a ROS Service
+* How to invoke an action using a ROS Service
 * How to develop ROS Nodes in Python, and how to use the Python Class Structure
 
 ### Manipulating the Simulated Environment in Gazebo
@@ -298,7 +299,7 @@ Once you are happy with this, right click on the object and select "Delete" to r
 For this exercise you will build another Python *Server* node which must perform the following tasks:
 
 1. Set the robot moving forward towards an object placed in front of it in its simulated world. This should be achieved by publishing a velocity command to the `/cmd_vel` topic.
-1. The server node must then *stop* the robot before it hits the obstacle that you have placed in front of it by subscribing to the `/scan` topic and monitoring distance information from the LiDAR measurements telling us how far away the object is. 
+1. The server node must then *stop* the robot before it hits the obstacle that you have placed in front of it by subscribing to the `/scan` topic and monitoring distance information from the LiDAR sensor telling us how far away the object is. 
 1. The server must do this by considering *two inputs* received from a *Service Request*:
     1. The speed (in m/s) at which to approach the object
     1. The distance (in meters) at which the robot must stop in front of the object
@@ -327,11 +328,13 @@ Having completed this week's exercises, you should now be able to:
     
 ### Saving your work
 
-Remember, the work you have done in the WSL/Ubuntu session today **will not be preserved** for future sessions and across different University machines automatically!  You need to export your environment to your University U: Drive now, so that you can restore it again for future lab sessions.  To do this... (TODO)
+Remember, the work you have done in this WSL-ROS environment today **will not be preserved** for future sessions or across different University machines automatically!  To save the work you have done here today you should now run the following script in any idle WSL-ROS Terminal Instance:
+
+    $ rosbackup.sh
 
 
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
   <a href="Week-3">&#8592; Week 3: Odometry-Based Navigation and SLAM</a> |
-  <a href="">Week 5: TODO... &#8594;</a>
+  <a href="">Week 5: &#8594;</a>
 </p>

@@ -8,7 +8,7 @@ This week you will learn the basic principles that allow us to control a robot's
 
 ### Intended Learning Outcomes
 
-By the end of this week's lab session, you will be able to:
+By the end of this week's lab session you will be able to:
 1. Interpret the Odometry data published by a ROS Robot and identify the parts of these messages that are relevant to a 2-wheeled differential drive robot such as the TurtleBot3.
 1. Develop Python nodes that can obtain Odometry messages on an active ROS system, and translate them, to provide useful information about a robot's *pose* in a convenient, human-readable way.
 1. Implement open-loop velocity control of a robot using ROS command line tools.
@@ -30,7 +30,7 @@ Remember that any work that you do within this WSL-ROS Environment will not be p
         
         [TERMINAL 1] $ roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
     
-> **Remember:** *A `$` symbol indicates a command that can be entered directly into the Linux Terminal.  Enter (or copy and paste) all the text after the `$` into the terminal, excluding the `$`* 
+> **Remember:** *A `$` symbol indicates a command that can be entered directly into the Linux Terminal.  Enter (or copy and paste) all the text after the `$` into the terminal, excluding the `$`.* 
  
 A Gazebo simulation window should open and within this you should see a TurtleBot3 Waffle in empty space:
 
@@ -38,22 +38,24 @@ A Gazebo simulation window should open and within this you should see a TurtleBo
 
 ## Robot Velocity and Position
 
-You should already know from the [Introducing the Robots](Home#tb3) page that the TurtleBot3 Waffles that we are working with have the following sensors and actuators on-board which allow it to navigate:
+You should already know from the [Introducing the Robots](Home#tb3) Section of this Wiki that the TurtleBot3 Waffles that we are working with have the following sensors and actuators on-board to allow it to navigate:
 
-* Two independently controlled wheel motors (*differential drive*)
+* Two independently controlled wheel motors (a *differential drive* configuration)
 * An Inertial Measurement Unit (IMU) to detect motion & orientation
 * A 360&deg; laser displacement sensor (LiDAR) to detect its environment
 
 Two types of *Velocity Command* can be issued to any ROS Robot to make it move:
 
-* **Linear Velocity**: The velocity at which the robot moves *forwards* or *backwards* in one of its axes
-* **Angular Velocity**: The velocity at which the robot *rotates* about one of its axes
+* ***Linear* Velocity**: The velocity at which the robot moves *forwards* or *backwards* in one of its axes
+* ***Angular* Velocity**: The velocity at which the robot *rotates* about one of its axes
 
 <a name="fig_principal_axes" />
 
 The TurtleBot3's principal axes are defined as follows:
 
-![](figures/wk02/tb3_axes.png)
+<p align="center">
+  <img src="figures/wk02/tb3_axes.png">
+<p/>
 
 Because the TurtleBot3 robot has a *differential drive* configuration, it can only move **linearly** in the **x axis**. In order to move to the left or right, it must first rotate to face the desired direction before moving forward. In addition to this, the robot can only **rotate** about its **z (*yaw*) axis**.
 
@@ -61,7 +63,7 @@ Last week you learnt how to [list all the topics that are currently active on a 
 
 **Which topic in the list do you think could be used to control the velocity of the robot?  Use the `rostopic info` command on the topic to find out more about it.**
 
-The topic you have identified should use a message of type `geometry_msgs/Twist`. You will have to send messages of this type to this topic in order to make the robot move. Use the `rosmsg` command (as you did [last week](Week-1#rosmsg)) to find out more about the format of this message.
+The topic you have identified should use a message of the `geometry_msgs/Twist` type. You will have to send messages of this type to this topic in order to make the robot move. Use the `rosmsg` command (as you did [last week](Week-1#rosmsg)) to find out more about the format of this message.
 
 As we learnt above, the TurtleBot3 can only generate **linear velocity** in the **x axis** and **angular velocity** in the **z axis**. As a result, only velocity commands issued to the `linear.x` or `angular.z` sections of this message will have any effect.
 
@@ -85,13 +87,13 @@ Another topic that should have appeared when you ran the `rostopic list` command
 1. Now press the `S` key to halt the robot, then press `W` a couple of times to make the robot drive forwards.  How does the `twist` part of the message now correspond to the `linear vel` setting in **TERMINAL 2b**?
 1. Now press `D` a couple of times and your robot should start to move in a circle.  What linear and angular velocities are you requesting in **TERMINAL 2b** and how are these represented in the `twist` part of the `/odom` message?  What about the `pose` part of the message?  How is this data changing as your robot moves in a circular path, **what do you think this tells you?** 
 1. Press `S` in **TERMINAL 2b** to halt the robot (but leave the keyboard teleop node running).  Then, press `Ctrl+C` in **TERMINAL 2** to shutdown the `rostopic echo` node. 
-1. Next, with the robot stationary, use `rosrun` to run a Python node that we have created for you, which takes snapshot of the robot's current odometry data: 
+1. Next, with the robot stationary, use `rosrun` to run a Python node that we have created for you, which takes a snapshot of the robot's current odometry data: 
 
         [TERMINAL 2] $ rosrun com2009_odometry_example robot_start_pose.py
         
-    Consider the output of this node and what this tells you about what the node is actually doing.
+    ***Consider the output of this node and what this tells you about what the node is actually doing.***
 1. Now (using the keyboard teleop node in **TERMINAL 2b**), drive your robot back to the origin of its world (where the blue, green and red lines meet).
-1. Now, open a new terminal window (**TERMINAL 3**), to run another Python node, again located within the `com2009_odometry_example` package and which will again take a snapshot of the robot's current odometry data, but will now compare this to the data obtained by the `robot_start_pose` node that was launched earlier:
+1. Now, open a new terminal window (**TERMINAL 3**), to run another Python node, again located within the `com2009_odometry_example` package and which will again take a snapshot of the robot's current odometry data, but will now also compare this to the data obtained by the `robot_start_pose` node that was launched earlier:
 
         [TERMINAL 3] $ rosrun com2009_odometry_example robot_end_pose.py
 
@@ -135,8 +137,8 @@ Which tells us that the `nav_msgs/Odometry` message contains four *base* element
 from tf.transformations import euler_from_quaternion
 
 (roll, pitch, yaw) = euler_from_quaternion([orientation.x, 
-                       orientation.y, orientation.z, orientation.w], 
-                       'sxyz')
+                     orientation.y, orientation.z, orientation.w], 
+                     'sxyz')
 ```
 
 Our TurtleBot3 robot can only move in a 2D plane and so, actually, its pose can be fully represented by <code>(x,y,&#952;<sub>z</sub>)</code>, where `x` and `y` are the 2D coordinates of the robot in the `X-Y` plane, and <code>&#952;<sub>z</sub></code> is the angle of the robot about the `z` (*yaw*) axis.  **You should have noticed this in the exercise above, where the `linear_z`, `theta_x` and `theta_y` values in the `delta` column should all have read `0.0`**.
@@ -161,7 +163,7 @@ Last week you learnt how to create a package and build simple nodes in Python to
         [TERMINAL 3] $ touch odom_subscriber.py
 
 1. [In the same way as last week](Week-1#chmod), make this file executable using the Linux `chmod` command.
-1. Open the file in Gedit and copy the [subscriber code from last week](Week-1-Subscriber-Node).
+1. Open the file in Atom and copy the [subscriber code from last week](Week-1-Subscriber-Node).
 1. Now, edit the code to *subscribe to* and *print out* odometry data to the terminal:
     * You will need to make sure that you are importing the correct message type at the start of your code so that you can work with the Odometry data (be aware that the `Odometry` message is part of the `nav_msgs` library. If you need help, have a look at [this explainer](Week-2-Odometry-Explained)). 
     * Your Python node should convert the raw odometry data to a <code>(x,y,&#952;<sub>z</sub>)</code> format using the `euler_from_quaternion` function from the `tf.transformations` library (remember that <code>&#952;<sub>z</sub></code> is the same as *Yaw*).  If you aren't sure how to do this, why not have a look at the source code for the `com2009_odometry_example` nodes that you used in the [previous exercise](#ex_odom_data).  Remember that you can navigate to this package using the `roscd` command, and then locate the source code contained with it.
@@ -205,18 +207,25 @@ You will now create another node to control the motion of your TurtleBot3 by pub
         [TERMINAL 3] $ touch move_circle.py
 
     And make this file executable using the `chmod` command.
-1. Open up this file with Gedit to edit it. Copy and paste the contents of [the publisher node from last week](Week-1-Publisher-Node) into the new `move_circle.py` file to get you started, if you want to. Then edit the code to achieve the following:
+1. Open up this file with Atom to edit it. Copy and paste the contents of [the publisher node from last week](Week-1-Publisher-Node) into the new `move_circle.py` file to get you started, if you want to. Then edit the code to achieve the following:
     * Make your TurtleBot3 move in a circle with a path radius of approximately 0.5m.
     * The Python node needs to publish `Twist` messages to the `/cmd_vel` topic in order to make the TurtleBot move. Have a look at a usage example [here](Week-2-Twist-Example).
     * Bear in mind that, for our robot, the maximum linear velocity (`linear.x`) is 0.26 m/s, and the maximum angular velocity (`angular.z`) is 1.82 rad/s. 
     * Make sure that you code your `shutdown_function()` correctly so that the robot stops moving when the node is shutdown (via `Ctrl+C` in the terminal that launched it).
-1. Create a launch file to launch this *and* your `odom_subscriber.py` node simultaneously with a single `roslaunch` command. See [last week's launch file exercise](Week-1#ex_launch_file) for a reminder on how to do this.
+1. Create a launch file to launch this *and* your `odom_subscriber.py` node simultaneously with a single `roslaunch` command. Refer to the launch file that you created [last week](Week-1#ex_launch_file) for a reminder on how to do this.
 
 ## Wrapping Up
 
 In this session you have learnt how to control the velocity and position of a robot from both the command line (using ROS command line tools) and from ROS Nodes by publishing correctly formatted messages to the `/cmd_vel` topic.  
 
-You have also learnt about *Odometry*, which is published by our robot to the `/odom` topic.  The odometry data tells us the current linear and angular velocities of our robot in relation to its 3 principal axes.  In addition to this though, it also tells us where in physical space our robot is located and oriented, which is determined based on *dead-reckoning*.  You will learn/have learnt (TODO) a bit about dead-reckoning in your lectures.  **How is dead-reckoning implemented, and what information is needed to do this?**  **What might the implications be for a robot that implements odometry-based navigation?** **Can a control method that uses this as a feedback signal be considered an implementation of closed-loop control?** We'll explore this a little more next week, but you might want to consider reading Chapter 11.1.3 ("Pose of Robot") in the *free* ROS Robot Programming eBook available [here](https://community.robotsource.org/t/download-the-ros-robot-programming-book-for-free/51).
+You have also learnt about *Odometry*, which is published by our robot to the `/odom` topic.  The odometry data tells us the current linear and angular velocities of our robot in relation to its 3 principal axes.  In addition to this though, it also tells us where in physical space our robot is located and oriented, which is determined based on *dead-reckoning*.  You will learn a bit more about dead-reckoning in your lectures.
+
+Consider the following: 
+* **How is dead-reckoning implemented, and what information is needed to do this?**
+* **What might the implications be for a robot that implements odometry-based navigation?**
+* **Can a control method that uses this as a feedback signal be considered an implementation of closed-loop control?** 
+
+We'll explore this a little more next week, but you might want to consider reading Chapter 11.1.3 ("Pose of Robot") in the ROS Robot Programming eBook that we mentioned [here](Home#tb3_ebook).
 
 ### Saving your work
 
