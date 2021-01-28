@@ -1,8 +1,8 @@
-# Contents  
-## Introduction
+## Contents  
+### Introduction
 1. [Welcome](Home) 
 1. [Getting Started](Getting-Started)
-## Weekly Lab Content
+### Weekly Lab Content
 1. [Week 1: ROS and Linux Basics](Week-1) 
 1. [Week 2: Odometry and Basic Navigation](Week-2) 
 1. [Week 3: Odometry-Based Navigation and SLAM](Week-3)  
