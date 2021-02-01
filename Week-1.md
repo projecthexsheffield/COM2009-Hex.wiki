@@ -2,6 +2,8 @@
 
 *You should be able to complete this week's work within the allotted 2-hour lab session.*
 
+> **Note:** *There are **two** intensional errors planted in this week's lab material!  Can you find them and work out how to fix them?!*
+
 ## Introduction
 
 In this first week you will learn the basics of ROS and become familiar with some of the key tools and principles of this framework, which will allow you to program robots and work with ROS applications effectively.  For the most part, you will interact with ROS using the *Linux command line* and so you will also become familiar with some key Linux command line tools that will help you.  Finally, you will learn how to programme some basic ROS Nodes using Python.
@@ -257,11 +259,15 @@ You will have noticed that the `catkin_create_pkg` tool made sure that the essen
     
     We can now see that we have granted everyone (including ourselves) permission to e**X**ecute the file too.  Job done.
     
-1. We can now open this file in a text editor. In this case we will use *[Atom](https://atom.io/)*.  We can launch this from the command line and tell it to open the empty `publisher.py` file that we have just created:
+1. We can now open this file in a text editor. In this case we will use *[Atom](https://atom.io/)*.  Launch this app now from the command line:
 
-        [TERMINAL 1] $ atom publisher.py
+        [TERMINAL 1] $ atm
 
-1. Once opened, copy the code provided [here](Week-1-Publisher-Node) into the empty file, save it and close Atom.
+1. Then we need to open the `publisher.py` file that we have just created.  You can do this by either navigating to it using the file tree to the left-hand-side of the Atom window, or by entering the following in **TERMINAL 1**:
+
+        [TERMINAL 1] $ atm publisher.py
+
+1. Once opened, copy the code provided [here](Week-1-Publisher-Node) into the empty file and save it.
     **Note:** *It is important that you understand how this code works, so you should have a look at the [explainer](Week-1-Publisher-Node#explainer), provided below the code.*
     
 1. We can now run this node using the *ROS command* `rosrun`. However, we closed everything down earlier on, so the *ROS Master* is no longer active.  First then, we need to re-launch it manually using `roscore`:
@@ -325,7 +331,7 @@ You will now create another node to *subscribe* to the `/chatter` topic and acce
 
 1. In **TERMINAL 3** use the filesystem commands that were introduced earlier (`cd`, `ls` and `roscd`) to navigate to the `src` folder of the `pubsub_example` package that we created earlier.
 1. Use the same procedure as before to create a new empty Python file called `subscriber.py` and make it executable.
-1. Then, open the newly created `subscriber.py` file in Atom, paste in the code provided [here](Week-1-Subscriber-Node), save the file and close Atom again.  *Once again, it's important that you understand how this code works, so we have provided an [explainer](Week-1-Subscriber-Node#explainer) for this too.*
+1. Then, open the newly created `subscriber.py` file in Atom, paste in the code provided [here](Week-1-Subscriber-Node) and save it.  *Once again, it's important that you understand how this code works, so we have provided an [explainer](Week-1-Subscriber-Node#explainer) for this too.*
 
 1. Use `rosrun` (remember: `rosrun [package name] [script name]`) to run your newly created `subscriber.py` node. If your publisher and subscriber nodes are working correctly you should see an output like this:
     
@@ -360,7 +366,6 @@ At the beginning of this lab session we launched our Gazebo Simulation and the `
 
 1. Use `roslaunch` to launch this file and test it out as it is (remember: `roslaunch [package name] [launch file]`).  If everything looks OK then carry on to the next step.
 1. The launch file that you have just created should launch the `publisher.py` node, but not the `subscriber.py` node.  Add another `<node>` tag to launch the subscriber node as well.
-1. Once you have done this, save the file and close Atom.
 1. The publisher and subscriber nodes and the *ROS Master* can now all be launched with the `roslaunch` command and the `pub_sub.launch` file that you have now created.  
 1. Launch this in **TERMINAL 1** and then use `$ rosnode list` in **TERMINAL 2** to check that it all works correctly.
 

@@ -11,7 +11,7 @@ Copy **all** of the code below into your `move_client.py` file.  Then, review th
 #! /usr/bin/env python
 
 import rospy
-from com2009_srv_examples.srv import SetBool, SetBoolRequest
+from com2009_srv_examples.srv import SetBool, SetBoolResponse
 import sys
 
 service_name = '/move_service'
@@ -38,13 +38,7 @@ print service_response
 #! /usr/bin/env python
 ```
 
-Again, the first step when building a Python node is to import the `rospy` library so that Python and ROS can interact. This service client will use the `SetBool` service message from the com2009_srv_examples package, so we then need to import the full definition of the `SetBool` Service Message, as well as the ***Request*** portion (`SetBoolRequest`), which we will need to use to actually issue a service call. Finally, we import the Python `sys` module for some error handling, which we don't need to worry about too much:
-
-```python
-import rospy
-from com2009_srv_examples.srv import SetBool, SetBoolRequest
-import sys
-```
+Again, the first step when building a Python node is to import the `rospy` library so that Python and ROS can interact. This service client will use the `SetBool` service message from the `com2009_srv_examples` package, so we then need to import the full definition of the `SetBool` Service Message, as well as the ***Request*** portion (`SetBoolRequest`), which we will need to use to actually issue a service call. Finally, we import the Python `sys` module for some error handling, which we don't need to worry about too much:
 
 After the imports we define the service that we want to call and assign this to a variable called `service_name` (we do this for convenience, since we will use this a couple of times):
 

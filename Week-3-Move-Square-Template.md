@@ -5,7 +5,6 @@
 Below you will find a template Python script to show you how you can both publish to `cmd_vel` and subscribe to `/odom` in the same node.  This will help you to build a *closed-loop* controller to make your robot follow a **square motion path**: you can publish velocity commands to `/cmd_vel` to make the robot move, monitor the robot's *position* and *orientation* in real-time, determine when the desired movement has been completed, and then update the velocity commands accordingly.  
 
 ```python
-#!/usr/bin/env python
 # a template for the move_square exercise
 
 import rospy
@@ -56,7 +55,7 @@ class move_square:
         self.startup = True
         # setup a cmd_vel publisher and an odom subscriber:
         self.pub = rospy.Publisher('cmd_vel', Twist, queue_size=10)
-        self.sub = rospy.Subscriber("odom", Odometry, self.callback_function)
+        self.sub = rospy.Subscriber('odom', Odometry, self.callback_function)
 
         rospy.init_node('movesquare_node', anonymous=True)
         self.rate = rospy.Rate(10) # hz

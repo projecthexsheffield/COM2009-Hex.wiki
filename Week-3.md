@@ -2,6 +2,8 @@
 
 *You should be able to complete this week's work within the allotted 2-hour lab session.*
 
+> **Note:** *There are **two** intensional errors planted in this week's lab material!  Can you find them and work out how to fix them?!*
+
 ## Introduction
 
 This week you will have a go at implementing an odometry-based navigation node to control your robot and, through this, you will observe the limitations of this type of control method.  You will then explore another data-stream that is available on the TurtleBot3 robot that can also be used to aid navigation.  You will then leverage some existing ROS libraries and TurtleBot3 packages to observe more advanced navigation methods in action.
@@ -47,18 +49,22 @@ Last week you also learnt about [Robot Odometry](Week-2#odometry), which is publ
 
 1. Launch a new terminal instance (**TERMINAL 2**).
 1. In **TERMINAL 2**, navigate to the `nav_exercise` package that you created [last week](Week-2#ex_odom_sub).
-1. Navigate to the package `src` directory and locate the `move_circle.py` node.  Use the `cp` *Linux command* to create a **C**o**P**y of this file called `move_square.py`:
+1. Navigate to the package `src` directory.  Use the `touch` command to create a new file called `move_square.py`:
     
-        $ cp move_circle.py move_square.py
+        [TERMINAL 2] $ touch move_square.py
+
+1. Then make this file executable using the `chmod` command:
+
+        [TERMINAL 2] $ chmod +x move_square.py
 
 1. Launch the newly created file in Atom:
 
-        $ atom move_square.py
+        [TERMINAL 2] $ atm move_square.py
 
+1. We have put together a template to help you with this exercise.  Copy and paste the code from [here](Week-3-Move-Square-Template) into the new file to get you started.
 1. Now adapt the code to make your robot follow a **square motion path of 0.3m x 0.3m dimensions**:
     * The robot's odometry will tell you how much the robot has moved and/or rotated, and so you should use this information to achieve the desired motion path. 
-    * Your Python node will therefore need to *subscribe* to the `/odom` topic as well as *publishing* to `/cmd_vel`.
-    * If you are unsure how to approach this, have a look at a template that we have put together to help you [here](Week-3-Move-Square-Template).
+    * Your Python node will therefore need to *subscribe* to the `/odom` topic as well as *publish* to `/cmd_vel`.
 1. Adapt the node further to make the robot automatically stop once it has performed two complete loops.
 1. Make a launch file for this node, launch it using `roslaunch` and observe the outcome!
 
@@ -207,9 +213,9 @@ In combination, the data from the LiDAR sensor and the robot's odometry (the rob
 
         [TERMINAL 3] $ mkdir -p ~/myrosdata/
     
-1. Then, use `rosrun` to run the `map_saver` node from the `map_server` package to save a copy of your map:
+1. Then, run the `map_saver` node from the `map_server` package to save a copy of your map:
 
-        [TERMINAL 3] $ rosrun map_server map_saver -f ~/myrosdata/[map name]
+        [TERMINAL 3] $ roslaunch map_server map_saver -f ~/myrosdata/[map name]
 
     Replacing `[map name]` with a name of your choosing. 
     

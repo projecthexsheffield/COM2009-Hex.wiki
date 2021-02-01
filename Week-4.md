@@ -2,6 +2,8 @@
 
 *You should be able to complete this week's work within the allotted 2-hour lab session.*
 
+> **Note:** *There are **two** intensional errors planted in this week's lab material!  Can you find them and work out how to fix them?!*
+
 ## Introduction
 
 This week you will learn about another method to transfer data between nodes and invoke actions on a ROS Robot using *Services*. You will learn how ROS Services can be used, in combination with the standard publisher/subscriber principles that you already know about, to control a robot more effectively for certain actions or operations.
@@ -84,15 +86,8 @@ To start with, let's set up a service and learn how to make a call to it from th
     
         [TERMINAL 2] $ roscd service_exercises/src
 
-1. Create a file called `move_server.py`:
-
-        [TERMINAL 2] $ touch move_server.py
-        
-1. and set this to be executable:
-
-        [TERMINAL 2] $ chmod +x move_server.py
-        
-1. Open the file in Atom, copy and paste the code provided [here](Week-4-Move-Server) and then save it.
+1. Create a file called `move_server.py` (using `touch`) and set this to be executable (using `chmod`).        
+1. Then, open the file in Atom, copy and paste the code provided [here](Week-4-Move-Server) and then save it.
     > **Note:** *It is important that you understand how the code above works so that you know how to build your own service *Servers* in Python.  For more information have a look at the [Explainer](Week-4-Move-Server#explainer) below the code.*
 
 1. Return to the terminal window and launch the node using `rosrun`:
@@ -143,7 +138,7 @@ To start with, let's set up a service and learn how to make a call to it from th
 1. Press `[ENTER]` to issue this command and make a call to the service.  You should see the following response:
 
         response_signal: False
-        response_message: "Nothing happened, set request_signal to "true" next time."
+        response_message: "Nothing happened, set request_signal to 'true' next time."
 
 1. Arrange your windows so that you can see both the Gazebo simulation with your robot in, and the terminal that you just issued the `rosservice call` command (**TERMINAL 3**)
     
@@ -208,18 +203,11 @@ As well as calling a service *from the command line* we can also build Python no
 
         [TERMINAL 3] $ roscd service_exercises/src
     
-1. Create a new file called `move_client.py`:
-
-        [TERMINAL 3] $ touch move_client.py
-
-1. And make sure that this is executable:
-
-        [TERMINAL 3] $ chmod +x move_client.py
-
+1. Create a new file called `move_client.py` and make sure that this is executable.
 1. Launch the file in Atom, copy and paste the code from [here](Week-4-Move-Service-Client) and then save the file.
     > **Note:** *Once again, be sure to read the [explainer](Week-4-Move-Service-Client#explainer) below the code, and make sure that you understand how this Python Service Client Node works too!*
 
-1. Close Atom, return to **TERMINAL 3** and launch the node using `rosrun`:
+1. Return to **TERMINAL 3** and launch the node using `rosrun`:
 
         [TERMINAL 3] $ rosrun service_exercises move_client.py
         
@@ -336,5 +324,5 @@ Remember, the work you have done in this WSL-ROS environment today **will not be
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
   <a href="Week-3">&#8592; Week 3: Odometry-Based Navigation and SLAM</a> |
-  <a href="">Week 5: &#8594;</a>
+  <a href="Week-5">Week 5 and beyond... &#8594;</a>
 </p>

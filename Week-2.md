@@ -163,7 +163,7 @@ Last week you learnt how to create a package and build simple nodes in Python to
         [TERMINAL 3] $ touch odom_subscriber.py
 
 1. [In the same way as last week](Week-1#chmod), make this file executable using the Linux `chmod` command.
-1. Open the file in Atom and copy the [subscriber code from last week](Week-1-Subscriber-Node).
+1. Launch Atom (`$ atm`), open the `odom_subscriber.py` file and copy the [subscriber code from last week](Week-1-Subscriber-Node).
 1. Now, edit the code to *subscribe to* and *print out* odometry data to the terminal:
     * You will need to make sure that you are importing the correct message type at the start of your code so that you can work with the Odometry data (be aware that the `Odometry` message is part of the `nav_msgs` library. If you need help, have a look at [this explainer](Week-2-Odometry-Explained)). 
     * Your Python node should convert the raw odometry data to a <code>(x,y,&#952;<sub>z</sub>)</code> format using the `euler_from_quaternion` function from the `tf.transformations` library (remember that <code>&#952;<sub>z</sub></code> is the same as *Yaw*).  If you aren't sure how to do this, why not have a look at the source code for the `com2009_odometry_example` nodes that you used in the [previous exercise](#ex_odom_data).  Remember that you can navigate to this package using the `roscd` command, and then locate the source code contained with it.

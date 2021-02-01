@@ -10,7 +10,7 @@ Copy **all** of the code below into your `move_server.py` file.  Then, review th
 #! /usr/bin/env python
 
 import rospy
-from geometry_msgs.msg import Twist
+from nav_msgs.msg import Twist
 from com2009_srv_examples.srv import SetBool, SetBoolResponse
 
 pub = rospy.Publisher('/cmd_vel', Twist, queue_size=1)
@@ -21,7 +21,7 @@ def callback_function(service_request):
     service_response = SetBoolResponse()
 
     if service_request.request_signal == True:
-        print('the move_service server received a "True" request and the robot will now move for 5 seconds...')
+        print("the move_service server received a 'true' request and the robot will now move for 5 seconds...")
 
         StartTime = rospy.get_rostime()
 
@@ -38,10 +38,10 @@ def callback_function(service_request):
         pub.publish(vel)
 
         service_response.response_signal = True
-        service_response.response_message = 'Request complete.'
+        service_response.response_message = "Request complete."
     else:
         service_response.response_signal = False
-        service_response.response_message = 'Nothing happened, set request_signal to "true" next time.'
+        service_response.response_message = "Nothing happened, set request_signal to 'true' next time."
     return service_response
 
 rospy.init_node('move_service_server')
@@ -60,12 +60,7 @@ Firstly, ***don't forget the shebang***:
 #! /usr/bin/env python
 ```
 
-As you should know by now, in order to develop any ROS node in Python we first need to import the `rospy` library so that we can interact with ROS. We're also going to be issuing velocity commands to the robot, so we need to import the `Twist` message from the `geometry_msgs` package as well.
-
-```python
-import rospy
-from geometry_msgs.msg import Twist
-```
+As you should know by now, in order to develop any ROS node in Python we first need to import the `rospy` library so that we can interact with ROS. We're also going to be issuing velocity commands to the robot, so we need to import the `Twist` message from the correct *message package* as well.
 
 Then, we also import the *Service Message* that we want to use for the service that we will set up. This service will use the `SetBool` service message from a custom `com2009_srv_examples` package that we have created for you:
 
@@ -137,7 +132,7 @@ If the `service_request.request_signal` value is `True`, then we perform the fol
 1. Print a status message to tell the Service *caller* that a `True` value has been received:
     
     ```python
-    print('the move_service server received a "True" request and the robot will now move for 5 seconds...')
+    print("the move_service server received a 'true' request and the robot will now move for 5 seconds...")
     ```
     
 1. Get the current ROS time using the `rospy.get_rostime` function:
@@ -175,7 +170,7 @@ If the `service_request.request_signal` value is `True`, then we perform the fol
 
     ```python
         service_response.response_signal = True
-        service_response.response_message = 'Request complete.'
+        service_response.response_message = "Request complete."
     ```
 
     If, however, the value of the `service_request.request_signal` was actually found to be `False` by our `if` statement earlier then we format our service response differently:
@@ -183,5 +178,5 @@ If the `service_request.request_signal` value is `True`, then we perform the fol
     ```python
     else:
          service_response.response_signal = False
-         service_response.response_message = 'Nothing happened, set request_signal to "true" next time.'
+         service_response.response_message = "Nothing happened, set request_signal to 'true' next time."
     ```

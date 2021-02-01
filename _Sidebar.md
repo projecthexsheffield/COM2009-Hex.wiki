@@ -7,5 +7,4 @@
 * [Week 2: Odometry and Basic Navigation](Week-2) 
 * [Week 3: Odometry-Based Navigation and SLAM](Week-3)  
 * [Week 4: ROS Services](Week-4) 
-* [Week 5: ]()  
-* [Week 6: ]()
+* [Week 5 and beyond...](Week-5)  
