@@ -68,9 +68,13 @@ Not bad eh?!  You will meet these robots in person later in the course!
 
 <a name="tb3_ebook" />
 
+#### The *Free* ROS Programming eBook
+
 The developers of the TurtleBot3 Waffle robots have written a book on programming robots with ROS.  This is available as a *free eBook*, which you can download [here](https://community.robotsource.org/t/download-the-ros-robot-programming-book-for-free/51) and we recommend that you do so!  This is a great resource which provides a detailed introduction to what ROS is and how it works, as well as a comprehensive "Beginners Guide" to ROS programming.  The other great thing about this is that it is tailored to the TurtleBot3 Robot specifically, providing examples of how to use a range of TurtleBot3 packages along with a detailed description of how they work.
 
-We will refer to this book at various points throughout this course and will point you to particular sections in the book that we recommend that you read to learn more about the concepts that you are exploring in the practical sessions.   
+We will refer to this book at various points throughout this course and will point you to particular sections in the book that we recommend that you read to learn more about the concepts that you are exploring in the practical sessions.
+
+#### Other Resources   
 
 In addition to the book mentioned above, this course material has been informed by a range of other (typically free and open-access) resources too.  We recommend you check out some of these as well, if you would like to dig a little deeper:
 * [The Official ROS Tutorials](http://wiki.ros.org/ROS/Tutorials)
