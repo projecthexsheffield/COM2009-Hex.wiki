@@ -92,7 +92,7 @@ The tab that is opened when the Windows Terminal app launches is an *Ubuntu Term
 
 #### Windows Terminal Settings
 
-To interact with Ubuntu and ROS you will be using the *Windows Terminal* application.  We have created a custom settings file to configure this appropriately for the WSL-ROS Environment and these practical sessions.  If you have used the Windows Terminal before on a University Machine, or you have used the WSL-ROS environment previously and have modified the settings file that we have provided, then you may be presented with the following prompt:
+We will use the Windows Terminal as the primary way to interact with Ubuntu and ROS for these lab sessions, and we have therefore created a custom settings file to configure this appropriately for the WSL-ROS Environment.  If you have used the Windows Terminal before on a University Machine, or if you have used the WSL-ROS environment previously and have modified the settings file that we have provided, then you may be presented with the following prompt:
 
 <p align="center">
   <img width="700" height="366" src="figures/gs/wt_overwrite.png">
