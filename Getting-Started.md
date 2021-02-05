@@ -98,7 +98,7 @@ We will use the Windows Terminal as the primary way to interact with Ubuntu and 
   <img width="700" height="366" src="figures/gs/wt_overwrite.png">
 </p>
 
-Enter `Y` to use the settings file that we have provided and overwrite whatever was there previously (we recommend this, but be aware that any existing Windows Terminal settings that you have configured will be deleted).  Alternatively, enter `N` to preserve your own settings, but note that your experience will then differ to that presented in this lab material, and some of the instructions that we have provided may no longer work for you.
+Enter `Y` to use the settings file that we have provided and overwrite whatever was there previously (we recommend this, but be aware that any existing Windows Terminal settings that you may have configured previously will be deleted).  Alternatively, enter `N` to preserve your own settings, but note that your experience will then differ to that presented in this lab material, and some of the instructions that we have provided may no longer work for you.
 
 <a name="wsl_return" />
 
