@@ -88,7 +88,7 @@ The Ubuntu/ROS OS image is now being installed to your user profile, which may t
 
 The tab that is opened when the Windows Terminal app launches is an *Ubuntu Terminal Instance*, giving us access to the Linux operating system that we have just installed.  This is the *WSL-ROS Environment* that we have created for you to work with for Lab Assignment 1.  The Ubuntu installation that you are now accessing already has ROS Melodic installed along with all the additional ROS & Linux packages that you may need to complete the COM2009/3009 practical work over the next six weeks.
 
-***You are all set up and ready to go!***
+<p align="center">***You are all set up and ready to go!***</p>
 
 #### Windows Terminal Settings
 
@@ -138,12 +138,12 @@ As explained earlier, you will be working extensively with the Linux Terminal fo
   <img src="figures/gs/linux_terminal.png">
 </p>
 
-Here, the presence of the `$` symbol indicates that the terminal is ready to accept a command. Text before the `$` symbol has two parts separated by `:` symbol:
+Here, the presence of the `$` symbol indicates that the terminal is ready to accept a command. Text before the `$` symbol has two parts separated by the `:` symbol:
 * Text to the left of the `:` tells us the name of the current user ("student" in this case) followed by the name of the computer that we are currently working on (also known as the "hostname").  The hostname will vary based on which University machine you happen to be logged into.
 
     <a name="home_dir" />
     
-* Text to the right of the `:` tells us where in the Linux Filesystem we are currently located (`~` means *'The Home Directory'*, which is shorthand for the path: `/home/student/`).
+* Text to the right of the `:` tells us where in the Linux Filesystem we are currently located (`~` means *"The Home Directory"*, which is shorthand for the path: `/home/student/`).
 
 If you don't see the `$` symbol, then this means that the terminal is actively running a command or process.  To stop any running process enter `Ctrl+C` simultaneously on your keyboard.
 
