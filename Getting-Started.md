@@ -62,7 +62,9 @@ If you are having issues related to the WSL-ROS Installation on the University C
 
 ### Launching WSL and the ROS Environment 
 
->**Note:** *There is currently a bit of a bug with this! If you are logging into a machine for the first time, please launch the **Windows Terminal** manually from the Windows Start Menu, then close it again before proceeding with the steps below.*
+<a name="first_run" />
+
+#### Accessing for the First Time
 
 Click the Windows Start Menu button ![](figures/gs/win_start_button.png) and navigate to the WSL-ROS application shortcut in the application list, or just start typing "wsl-ros" and the shortcut should appear:
 
@@ -72,21 +74,13 @@ Click the Windows Start Menu button ![](figures/gs/win_start_button.png) and nav
   <img src="figures/gs/win_menu.png" >
 </p>
 
-You will then be presented with the following prompt:
+If you are logging into a machine for the first time then you will be presented with the following screen:
 
 <p align="center">
-  <img width="700" height="366" src="figures/gs/wt_overwrite.png">
+  <img width="700" height="366" src="figures/gs/wsl_first_time.png">
 </p>
 
-To interact with Ubuntu and ROS you will be using the *Windows Terminal* application.  We have created a custom settings file to configure this appropriately for the WSL-ROS Environment, so enter `Y` and then `Enter` to use it (and overwrite the default app settings).
-
-In most cases you will then be presented with the following screen:
-
-<p align="center" >
-  <img width="700" height="366" src="figures/gs/wsl_fresh_install.png">
-</p>
-
-The Ubuntu/ROS OS image is now being installed to your user profile, which may take a couple of minutes to complete.  Once it's done, the Windows Terminal should automatically launch:
+The Ubuntu/ROS OS image is now being installed to your user profile, which may take a couple of minutes to complete.  Once it's done, the *Windows Terminal* should automatically launch:
 
 <p align="center">
   <img src="figures/gs/wt.png">
@@ -94,13 +88,25 @@ The Ubuntu/ROS OS image is now being installed to your user profile, which may t
 
 The tab that is opened when the terminal launches is an *Ubuntu Terminal Instance*, giving us access to the Linux operating system that we have just installed.  This is the *WSL-ROS Environment* that we have created for you to work with for Lab Assignment 1.  The Ubuntu installation that you are now accessing already has ROS Melodic installed along with all the additional ROS & Linux packages that you may need to complete the COM2009/3009 practical work over the next six weeks.
 
+***You are all set up and ready to go!***
+
+#### Windows Terminal Settings
+
+To interact with Ubuntu and ROS you will be using the *Windows Terminal* application.  We have created a custom settings file to configure this appropriately for the WSL-ROS Environment and these practical sessions.  If you have used the Windows Terminal before on a University Machine, or you have used the WSL-ROS environment previously and have modified the settings file that we have provided, then you may be presented with the following prompt:
+
+<p align="center">
+  <img width="700" height="366" src="figures/gs/wt_overwrite.png">
+</p>
+
+Enter `Y` to use the settings file that we have provided and overwrite whatever was there previously (we recommend this, but be aware that any existing Windows Terminal settings that you have configured will be deleted).  Alternatively, enter `N` to preserve your own settings, but note that your experience will then differ to that presented in this lab material, and some of the instructions that we have provided may no longer work for you.
+
 <a name="wsl_return" />
 
-#### Returning to or Re-Launching this Environment
+#### Returning to or Re-Launching WSL-ROS
 
-Be aware that the WSL-ROS Environment that you have just created will only be preserved for a limited time-frame on the machine that you created it on!  **In general, any work that you do within this environment *will not be preserved* between sessions or across different University machines automatically**.  You will therefore have to re-build the installation at the beginning of every practical session, or whenever else you want to work with it.  You must therefore make sure that you follow the steps in [the section below](#backup_restore) to backup your work to your University U: Drive every time you finish working in the environment, and then restore it the next time you return.  
+Be aware that the WSL-ROS Environment that you created [in the above step](#first_run) will only be preserved for a limited time-frame on the machine that you created it on!  **In general, any work that you do within this environment *will not be preserved* between sessions or across different University machines automatically**.  You will therefore have to re-build the installation at the beginning of every practical session, or whenever else you want to work with it.  You must therefore make sure that you follow the steps in [the section below](#backup_restore) to backup your work to your University U: Drive every time you finish working in the environment, and then restore it the next time you return (we'll remind you about this at the start and end of every practical session too). 
 
-The WSL-ROS Environment *will* be preserved for a limited time-frame if you happen to log on to the same University machine within a few hours.  If this is the case, then ([on launching the WSL-ROS shortcut](#wsl_ros_shortcut) and allowing the Windows Terminal Settings file to be overwritten) you will be presented with the following message:
+The WSL-ROS Environment *will* be preserved for a limited time-frame if you happen to log on to the same University machine within a few hours.  If this is the case, then ([on launching the WSL-ROS shortcut](#wsl_ros_shortcut)) you will be presented with the following message:
 
 <p align="center" >
   <img width="700" height="366" src="figures/gs/wsl_resume.png">
