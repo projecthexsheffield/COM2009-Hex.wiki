@@ -106,7 +106,7 @@ Enter `Y` to use the settings file that we have provided and overwrite whatever 
 
 Be aware that the WSL-ROS Environment that you created [in the above step](#first_run) will only be preserved for a limited time-frame on the machine that you created it on!  **In general, any work that you do within this environment *will not be preserved* between sessions or across different University machines automatically**.  You will therefore have to re-build the installation at the beginning of every practical session, or whenever else you want to work with it.  You must therefore make sure that you follow the steps in [the section below](#backup_restore) to backup your work to your University U: Drive every time you finish working in the environment, and then restore it the next time you return (we'll remind you about this at the start and end of every practical session too). 
 
-The WSL-ROS Environment *will* be preserved for a limited time-frame if you happen to log on to the same University machine within a few hours.  If this is the case, then ([on launching the WSL-ROS shortcut](#wsl_ros_shortcut)) you will be presented with the following message:
+The WSL-ROS Environment *will* be preserved for a limited time-frame if you happen to log on to the same University machine within a few hours.  If this is the case, then ([on launching the WSL-ROS shortcut](#wsl_ros_shortcut)) you will be presented with the following message (another typo here, sorry!):
 
 <p align="center" >
   <img width="700" height="366" src="figures/gs/wsl_resume.png">
