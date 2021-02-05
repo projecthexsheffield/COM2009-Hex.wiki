@@ -86,7 +86,7 @@ The Ubuntu/ROS OS image is now being installed to your user profile, which may t
   <img src="figures/gs/wt.png">
 </p>
 
-The tab that is opened when the terminal launches is an *Ubuntu Terminal Instance*, giving us access to the Linux operating system that we have just installed.  This is the *WSL-ROS Environment* that we have created for you to work with for Lab Assignment 1.  The Ubuntu installation that you are now accessing already has ROS Melodic installed along with all the additional ROS & Linux packages that you may need to complete the COM2009/3009 practical work over the next six weeks.
+The tab that is opened when the Windows Terminal app launches is an *Ubuntu Terminal Instance*, giving us access to the Linux operating system that we have just installed.  This is the *WSL-ROS Environment* that we have created for you to work with for Lab Assignment 1.  The Ubuntu installation that you are now accessing already has ROS Melodic installed along with all the additional ROS & Linux packages that you may need to complete the COM2009/3009 practical work over the next six weeks.
 
 ***You are all set up and ready to go!***
 
