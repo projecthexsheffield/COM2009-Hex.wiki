@@ -26,7 +26,7 @@ You will have already been assigned to one of these groups and the lab session t
 
 > **Note:** *You should only attend one practical session per week and should attend the one that appears in your timetable.*
 
-Practical sessions will take place online via Blackboard Collaborate, which you should access either via the COM2009/3009 course page on Blackboard, or via the link [here](https://vle.shef.ac.uk/ultra/courses/_90036_1/cl/outline) (Note: In order to access this link you will need to sign in to Blackboard using your sheffield.ac.uk account credentials).
+Practical sessions will take place online via Blackboard Collaborate, which you should access via the "Blackboard Collaborate" tab on the COM2009/3009 Blackboard course page.
 
 ## The ROS Environment
 
