@@ -2,7 +2,7 @@
 
 *You should be able to complete this week's work within the allotted 2-hour lab session.*
 
-> **Note:** *There are **two** intensional errors planted in this week's lab material!  Can you find them and work out how to fix them?!*
+> **Note:** *There are **two** intentional errors planted in this week's lab material!  Can you find them and work out how to fix them?!*
 
 ## Introduction
 
