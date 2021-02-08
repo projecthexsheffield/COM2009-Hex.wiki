@@ -4,7 +4,7 @@
 
 #### The Code
 
-Copy **all** of the code below into your `subscriber.py` file.  Then, review the [explainer (below)](#explainer) to understand how this all works.
+Copy **all** of the code below into your `subscriber.py` file.  Then, review the explainer [(below)](#explainer) to understand how this all works.
 
 ```python
 #!/usr/bin/env python
