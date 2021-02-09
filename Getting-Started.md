@@ -12,7 +12,7 @@ You will therefore interact with ROS within a Linux operating system and so a ba
 
 We therefore recommend that you have a look at the following free online courses which are tailored specifically to learning these two subjects with ROS in mind:
 * [Linux for Robotics](https://www.theconstructsim.com/robotigniteacademy_learnros/ros-courses-library/linux-for-robotics/) ("Unit 2 - Linux Essentials" at least)
-* [Python for Robotics](https://www.theconstructsim.com/robotigniteacademy_learnros/ros-courses-library/linux-for-robotics/) (This is geared towards Python 3, but most of the content is applicable to Python 2 as well)
+* [Python for Robotics](https://www.theconstructsim.com/robotigniteacademy_learnros/ros-courses-library/python-robotics/) (This is geared towards Python 3, but most of the content is applicable to Python 2 as well)
 
 ## The WSL-ROS Environment
 
