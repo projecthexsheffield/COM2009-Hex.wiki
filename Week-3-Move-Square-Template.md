@@ -64,7 +64,7 @@ class move_square:
         self.x = 0.0
         self.y = 0.0
         self.theta_z = 0.0
-        self.z0 =  0.0
+        self.x0 = 0.0
         self.y0 = 0.0
         self.theta_z0 = 0.0
         
