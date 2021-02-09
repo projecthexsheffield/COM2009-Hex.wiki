@@ -53,6 +53,10 @@ class move_square:
     def __init__(self):
         # a flag if this node has just been launched
         self.startup = True
+
+        # This might be useful in the main_loop() to switch between turning and moving forwards?...
+        self.turn = False
+
         # setup a cmd_vel publisher and an odom subscriber:
         self.pub = rospy.Publisher('cmd_vel', Twist, queue_size=10)
         self.sub = rospy.Subscriber('odom', Odometry, self.callback_function)
@@ -70,7 +74,7 @@ class move_square:
         
         # define a Twist instance, which can be used to set robot velocities
         self.vel = Twist()
-        
+
         self.ctrl_c = False
         rospy.on_shutdown(self.shutdownhook)
 
