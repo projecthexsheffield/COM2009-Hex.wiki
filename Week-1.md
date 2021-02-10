@@ -96,6 +96,8 @@ The command takes two parameters as inputs: `[package name]` is the name of the 
 
 **Summary:**
 
+<a name="package_attributes" />
+
 From the output of `cat` in the step above you should have noticed that the contents of a launch file are contained within a `<launch>` tag:
     
     <launch>
@@ -107,8 +109,6 @@ Within that, we also have (amongst other things) a <node> tag which tells ROS ex
     <node pkg="turtlebot3_teleop" type="turtlebot3_teleop_key" name="turtlebot3_teleop_keyboard"  output="screen">
     </node>
 
-<a name="package_attributes" />
-    
 The attributes here have the following meaning:
 * __pkg__: The name of the *ROS package* containing the functionality that we want to launch
 * __type__: The name of the script (or *ROS Node*) that we want to execute within that package (when we create our own Python scripts we need to make sure that we include the `.py` file extension here too)
