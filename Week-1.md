@@ -106,6 +106,8 @@ Within that, we also have (amongst other things) a <node> tag which tells ROS ex
     
     <node pkg="turtlebot3_teleop" type="turtlebot3_teleop_key" name="turtlebot3_teleop_keyboard"  output="screen">
     </node>
+
+<a name="package_attributes" />
     
 The attributes here have the following meaning:
 * __pkg__: The name of the *ROS package* containing the functionality that we want to launch
