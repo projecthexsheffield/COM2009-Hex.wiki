@@ -125,7 +125,7 @@ Which tells us that the `nav_msgs/Odometry` message contains four *base* element
 
 **pose** tells us the *position* and *orientation* of the robot relative to an arbitrary reference point (typically where the robot was when it was turned on). The pose is determined from:
 
-* Data from the Inertial Measurement Unit (IMU) onboard the OpenCV board
+* Data from the Inertial Measurement Unit (IMU) onboard the OpenCR board
 * Data from both the left and right wheel encoders
 * An *estimation* of the distance travelled by the robot from its pre-defined reference point (using dead-reckoning)
 
