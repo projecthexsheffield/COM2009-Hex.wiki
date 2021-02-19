@@ -110,7 +110,7 @@ def callback_function(data):
     print("Subscriber obtained the following message: \"{}\"".format(data.data))
 
 rospy.init_node('subscriber_node', anonymous=True)
-sub = rospy.Subscriber("chatter", String, callback_function)
+sub = rospy.Subscriber("natter", String, callback_function)
 rospy.loginfo("subscriber node is active...")
 
 rospy.spin()
