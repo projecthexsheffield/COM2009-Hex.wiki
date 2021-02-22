@@ -2,7 +2,7 @@
 
 *You should be able to complete this week's work within the allotted 2-hour lab session.*
 
-> **Note:** *There are **two** intentional errors planted in this week's lab material!  Can you find them and work out how to fix them?!*
+> **Note:** *There is **one** intentional error planted in this week's lab material!  Can you find and fix it?!*
 
 ## Introduction
 
@@ -63,7 +63,7 @@ Last week you also learnt about [Robot Odometry](Week-2#odometry), which is publ
 
 1. We have put together a template to help you with this exercise.  Copy and paste the code from [here](Week-3-Move-Square-Template) into the new file to get you started.
 1. Run the code as it is to see what happens.
-1. Now adapt the code to make your robot follow a **square motion path of 0.3m x 0.3m dimensions**:
+1. Now adapt the code to make your robot follow a **square motion path of 0.5m x 0.5m dimensions**:
     * The robot's odometry will tell you how much the robot has moved and/or rotated, and so you should use this information to achieve the desired motion path. 
     * Your Python node will therefore need to *subscribe* to the `/odom` topic as well as *publish* to `/cmd_vel`.
 1. Adapt the node further to make the robot automatically stop once it has performed two complete loops.
@@ -92,8 +92,6 @@ We're going to place the robot in a more interesting environment now, so you'll 
 1. In **TERMINAL 2** we then need to launch a *"Bringup"* package for the TurtleBot3, which launches a number of key processes for the robot to make it fully functional:
 
         [TERMINAL 2] $ roslaunch turtlebot3_bringup turtlebot3_remote.launch
-
-    ***What does this launch file actually do?  Navigate to the `turtlebot3_bringup` package using `roscd` and locate the file that you have just executed.  See if you can work out what nodes this launch file actually executes, and what they might do.***
 
 1. In a new terminal instance (**TERMINAL 3**), enter the following:
 
@@ -141,7 +139,7 @@ We're going to place the robot in a more interesting environment now, so you'll 
 
 `/scan` is a standardised ROS message that any ROS Robot can use to publish data that it obtains from a Laser Displacement Sensor such as the LiDAR on the TurtleBot3.  You can find the full definition of the `sensor_msgs/LaserScan` message [here](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/LaserScan.html), **access the link to review the full message definition**.
 
-`ranges` is an array of `float32` values (we know it's an array of values because of the `[]` after the data-type). This is the part of the message containing all the *actual distance measurements* that are being obtained by the LiDAR sensor (in meters).
+`ranges` is an array of `float32` values (we know it's an *array* of values because of the `[]` after the data-type). This is the part of the message containing all the *actual distance measurements* that are being obtained by the LiDAR sensor (in meters).
 
 Consider a simplified example here, taken from a TurtleBot3 robot in a much smaller, fully enclosed environment.  In this case, the displacement data from the `ranges` array is represented by green squares:
 
@@ -216,7 +214,7 @@ In combination, the data from the LiDAR sensor and the robot's odometry (the rob
     
 1. Then, run the `map_saver` node from the `map_server` package to save a copy of your map:
 
-        [TERMINAL 3] $ roslaunch map_server map_saver -f ~/myrosdata/[map name]
+        [TERMINAL 3] $ rosrun map_server map_saver -f ~/myrosdata/[map name]
 
     Replacing `[map name]` with a name of your choosing. 
     
@@ -238,15 +236,9 @@ In combination, the data from the LiDAR sensor and the robot's odometry (the rob
 
 **Summary of SLAM:**
 
-See how easy it was to map an environment in the previous exercise?  This works just as well on a real robot in a real environment too, and you will see how the same principles can be applied to a real robot later in this course. 
+See how easy it was to map an environment in the previous exercise?  This works just as well on a real robot in a real environment too (we gave you a preview of this in the [Lecture 2 ROS Demo video](https://digitalmedia.sheffield.ac.uk/media/An%20Introduction%20to%20ROS%20and%20the%20TurtleBot3%20Waffle/1_32z1rqhk)!). 
 
 This illustrates the power of ROS: having access to tools such as SLAM, which are built into the ROS framework, makes it really quick and easy for a robotics engineer to start developing robotic applications on top of this. Our job was made even easier here since we used some packages that had been pre-made by the manufacturers of our TurtleBot3 Robots to help us launch SLAM with the right configurations for our exact robot.  If you were developing a robot yourself, or working with a different type of robot, then you might need to do a bit more work in setting up and tuning the SLAM tools to make it work for your own application.
-
-The ROS Robot Programming eBook that we have mentioned previously goes into more detail on how SLAM works, and how the `turtlebot3_slam` package that we used had been configured for our robot.  You should read through Chapters 11.3 ("SLAM Application") and 11.4 ("SLAM Theory") of this book to understand a bit more about how all this works.  Pay particular attention to the following:
-* What information is required for SLAM? One of these bits of information may be new to you: how does this relate to *Odometry*, which you *do* know about? (See Section 11.3.4)
-* Which nodes are active in the SLAM process and what do they do?  What topics are published and what type of messages do they use?  How does the information flow between the node network?
-* Which SLAM method did we use? What parameters had to be configured for our TurtleBot3 Waffle specifically, and what do all these parameters actually do?
-* What are the *5 steps* in the iterative process of pose estimation? (You will see this in action in the next exercise)  
 
 ## Advanced Navigation Methods
 
@@ -288,11 +280,18 @@ As mentioned above, the map that you created in the previous exercise can now be
     1. Observe the robot moving on its own in the Gazebo Simulation 
 1. **How did your robot get on?**  **Did it reach the goal that you set?** **If not, why do you think this didn't work?** **Try again, to see if you can improve on this.**
 
-**Summary of Navigation:**
+## Further Reading
 
-Once again, there is a lot more information about what you have just observed here in the ROS Robot Programming eBook. Have a read through Chapter 11.7 ("Navigation Theory") in particular, which should allow you to then answer the following:
+The ROS Robot Programming eBook that we have mentioned previously goes into more detail on how SLAM and the autonomous navigation tools that you have just implemented actually work.  There is information in here on how these tools have been configured to work with the TurtleBot3 robots specifically.  We therefore *highly recommend* that you download this book and have a read of it.  You should read through Chapters 11.3 ("SLAM Application") and 11.4 ("SLAM Theory") in particular, and pay particular attention to the following:
+* What information is required for SLAM? One of these bits of information may be new to you: how does this relate to *Odometry*, which you *do* know about? (See Section 11.3.4)
+* Which nodes are active in the SLAM process and what do they do?  What topics are published and what type of messages do they use?  How does the information flow between the node network?
+* Which SLAM method did we use? What parameters had to be configured for our TurtleBot3 Waffle specifically, and what do all these parameters actually do?
+* What are the *5 steps* in the iterative process of pose estimation? 
+
+We would also recommend you read Chapter 11.7 ("Navigation Theory") too, which should allow you to then answer the following:
 * In the previous exercise there was a big coloured box (or "heat map") that seemed to follow our robot around... What was this and what did the colours represent?
-* What is the algorithm that is used to perform pose estimation and how does it work?
+* What is the algorithm that is used to perform pose estimation?
+* What process is used for trajectory planning?  
 
 ## Wrapping Up
 
