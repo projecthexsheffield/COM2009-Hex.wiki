@@ -2,7 +2,7 @@
 
 *You should be able to complete this week's work within the allotted 2-hour lab session.*
 
-> **Note:** *There is **one** intentional error planted in this week's lab material!  Can you find and fix it?!*
+> **Note:** *There are **two** intentional errors planted in this week's lab material!  Can you find them and work out how to fix them?!*
 
 ## Introduction
 
@@ -212,9 +212,9 @@ In combination, the data from the LiDAR sensor and the robot's odometry (the rob
 
         [TERMINAL 3] $ mkdir -p ~/myrosdata/
     
-1. Then, run the `map_saver` node from the `map_server` package to save a copy of your map:
+1. Then, *run* the `map_saver` *node* from the `map_server` package to save a copy of your map:
 
-        [TERMINAL 3] $ rosrun map_server map_saver -f ~/myrosdata/[map name]
+        [TERMINAL 3] $ roslaunch map_server map_saver -f ~/myrosdata/[map name]
 
     Replacing `[map name]` with a name of your choosing. 
     
