@@ -102,7 +102,7 @@ class move_square:
         while not self.ctrl_c:
             # here is where your code would go to control the motion of your 
             # robot. Add code here to make your robot move in a square of
-            # dimensions 0.3x0.3m...
+            # dimensions 0.5x0.5m...
             
             
             
