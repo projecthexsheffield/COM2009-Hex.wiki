@@ -1,6 +1,6 @@
 # Week 4: ROS Services
 
-*You should be able to complete this week's work within the allotted 2-hour lab session.*
+*You should be able to complete **most** of this week's work within the allotted 2-hour lab session, but you might wish to spend a bit more time on the final exercise.*
 
 > **Note:** *There are **two** intentional errors planted in this week's lab material!  Can you find them and work out how to fix them?!*
 
