@@ -1,4 +1,4 @@
-# Week 2: Odometry and Basic Navigation
+# Odometry and Basic Navigation
 
 *You should be able to complete this week's work within the allotted 2-hour lab session.*
 

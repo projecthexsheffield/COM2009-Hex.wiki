@@ -1,4 +1,4 @@
-# Week 3: Odometry-Based Navigation and SLAM
+# Odometry-Based Navigation and SLAM
 
 *You should be able to complete this week's work within the allotted 2-hour lab session.*
 

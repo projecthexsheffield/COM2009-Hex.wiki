@@ -1,4 +1,4 @@
-# Week 4: ROS Services
+# ROS Services
 
 *You should be able to complete **most** of this week's work within the allotted 2-hour lab session, but you might wish to spend a bit more time on the final exercise.*
 
