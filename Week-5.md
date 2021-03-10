@@ -209,7 +209,7 @@ We ran `rostopic list` to identify our action server in the previous exercise, w
 
 If we were to then run the `rostopic info` command on any of these (`goal` for instance), this would provide us with the following:
 
-    $ rostopic info /camera_sweep_action_server/goal
+    [TERMINAL 1] $ rostopic info /camera_sweep_action_server/goal
     Type: com2009_actions/CameraSweepActionGoal
 
     Publishers: None
@@ -219,7 +219,7 @@ If we were to then run the `rostopic info` command on any of these (`goal` for i
 
 The `Type` field tells us that the action message belongs to the `com2009_actions` package, and we could find out more about the `goal` message by using `rosmsg show`
 
-    $ rosmsg show com2009_actions/CameraSweepActionGoal
+    [TERMINAL 1] $ rosmsg show com2009_actions/CameraSweepActionGoal
     std_msgs/Header header
       uint32 seq
       time stamp
@@ -239,15 +239,15 @@ In order to call this action server, we need to send a ***goal***, and `rosmsg s
 
 For an action, the ***cancel*** and ***status*** messages are standardised, so the format will always be the same.  The ***feedback***, ***goal*** and ***result*** messages will be designed specifically for any given action server though, and so we need to know about the format of all of these before we attempt to make a call to the action server.  A more convenient way to look at all these message portions at once is to navigate to the package directory and look at the actual message definition.  We know that the messages belong to the `com2009_actions` package, so we can navigate to this using `roscd`:
 
-    $ roscd com2009_actions
+    [TERMINAL 1] $ roscd com2009_actions
 
 Actions are always contained within an `action` folder inside the package directory, so we can then navigate into this folder using `cd`:
 
-    $ cd action/
+    [TERMINAL 1] $ cd action/
 
 Use the `ll` command again here to view all the action messages within the package.  Here you should see the `CameraSweep.action` message listed.  Run `cat` on this file to view the full message definition:
 
-    $ cat CameraSweep.action
+    [TERMINAL 1] $ cat CameraSweep.action
     #goal
     float32 sweep_angle    # the angular sweep over which to capture images (degrees)
     int32 image_count      # the number of images to capture during the sweep
