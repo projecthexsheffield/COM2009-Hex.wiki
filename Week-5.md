@@ -267,7 +267,7 @@ An Action Server provides ***feedback*** messages at regular intervals whilst pe
 
 #### Exercise 2: Building a Python Action Client Node with Concurrency
 
-1. You should only have one Windows Terminal application instance open now, and this should have three WSL-ROS terminal instances sat idle, waiting for something to do! In **TERMINAL 1** create a new package called `action_exercises` using the `catkin_create_pkg` tool [as you have done previously](Week-4#exercise-1-creating-a-service-server-in-python-and-calling-it-from-the-command-line).  This time, define `ropsy`, `actionlib` and `com2009_actions` as dependencies.
+1. You should only have one Windows Terminal application instance open now, and this should have three WSL-ROS terminal instances sat idle, waiting for something to do! In **TERMINAL 1** create a new package called `action_exercises` using the `catkin_create_pkg` tool [as you have done previously](Week-4#exercise-1-creating-a-service-server-in-python-and-calling-it-from-the-command-line).  This time, define `ropsy`, `actionlib` and `com2009_actions` as dependencies. (Remember to do this in your `~/catkin_ws/src/` folder).
 1. Navigate to the `src` folder of this package, create a file called `action_client.py` (using `touch`) and set this to be executable (using `chmod`).        
 1. Review the code provided [here](Week-5-Action-Client), and the [explainer](Week-5-Action-Client#explainer), then copy and paste the code into your newly created `action_client.py` file.
 1. Then, in **TERMINAL 2**,  use the following launch file to launch the Gazebo simulation (this time in GUI mode) and the `camera_sweep_action_server` at the same time:
