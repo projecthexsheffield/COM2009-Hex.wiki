@@ -44,7 +44,7 @@ print("RESULT: {} images saved to {}".format(captured_images, client.get_result(
 
 #### The Code Explained:
 
-DFTS, of course!
+[DFTS, of course](Week-1-Subscriber-Node#dfts)!
 
 As you know by now, in order to develop ROS nodes using Python we need to use the `rospy` library.  If we want to work with ROS Actions, we also need to import `actionlib`.  We already know the type of messages that we need to use to interact with the `/camera_sweep_action_server`, so we import that message type too (from the `com2009_actions` package where that message type is defined).  We need to import the full message definition: `CameraSweepAction` and well as the `Goal` message (which we use to actually make a call to the server):
 
