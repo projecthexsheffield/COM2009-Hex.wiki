@@ -330,6 +330,8 @@ ROS Actions work a lot like ROS Services, but they have the following key differ
 
 This mechanism is therefore useful for robotic operations that may take a long time to execute, or where intervention might be necessary.
 
+<a name="cam_swp_act_srv" />
+
 ## Creating Action Servers in Python
 
 > **Note:** *Cancel any active processes that you may have running in any of your terminal instances before moving on.*
@@ -409,48 +411,57 @@ Knowing what you now know about ROS Actions, **do you think the Service Server/C
 
 Over the next two exercises, using everything you have learnt so far and improving on what we did in Exercise 4 last week, you are now going to construct your own Action Server and Client nodes to make your robot perform a search of its environment.
 
-1. In **TERMINAL 1** navigate to the `src` folder of your `action_exercises` package, create two Python scripts: one called `search_server.py` and the other called `search_client.py` and then make sure these files are both executable.
-1. Start by programming your `search_server.py` action server node:
-    1. The action server should make the robot move forwards until an obstacle is detected ahead of it.
-    1. Similarly to the *Service Server* that you created last week, your *Action Server* here should be configured to accept two ***goal*** parameters:
-        1. The speed (in m/s) at which to move forwards when the action server is called.  Consider doing some error checking on this to make sure a velocity request is less than the maximum speed that the robot can move (0.26 m/s)!
-        1. The distance (in meters) at which the robot should stop ahead of any objects or boundary walls that it has detected in front of it. To do this you will need to subscribe to the `/scan` topic.  Be aware that an object may not be directly in front of your robot, so you may need to monitor a range of LaserScan data-points to make the collision avoidance behaviour effective (use `numpy` to help with this!).
-    1. Whilst your server performs its task it should provide the following ***feedback*** to the Action Caller:
-        1. The distance travelled (in meters) since the current action was initiated.
+**Step 1**
 
-        To do this you will need to subscribe to the `/odom` topic.  Remember that your robot's orientation shouldn't change in the course of a single action call, only its `linear.x` and `linear.y` positions should vary.  Bear in mind however that the robot won't necessarily be moving along the `X` or `Y` axis, so you will need to consider the total distance travelled in the `X-Y` plane.  You should have done this in the [Week 3 Move Square Exercise](Week-3#exercise-1-make-your-robot-follow-a-square-motion-path), so refer to this if you need a reminder. 
-    1. Finally, on completion of the action, your server should provide the following ***result***:
-        1. The *total* distance travelled (in meters) over the course of the action.
-        1. The distance to the nearest obstacle up ahead, as detected by the LiDAR sensor (this should be the same, or very close to, the distance that was provided by the Action Client in the ***goal***).
-        1. The angle at which the nearest obstacle is situated in front of the robot.
-    1. An action message has been created for you for this exercise, which is available in the `com2009_actions` package and is called `Search.action`.  Navigate to the `action` folder of the `com2009_actions` package directory to find out everything you need to know about this action message in order to develop your Action Server (and Client) nodes appropriately.
-    1. Use the Camera Sweep Action Server that you reviewed earlier to help you build this node in the right way.
-        1. Take a similar approach: use the same class structure and use the same `actionlib` calls, modified to your own requirements.  
-        1. Use the `move_tb3.py` and `tb3_odometry.py` modules for this too, just copy them from the `/com2009_actions/src/` directory into your own `/action_exercises/src/` directory to make them accessible to your `search_server.py` node.
-                
-                $ cp ~/catkin_ws/src/com2009_actions/src/move_tb3.py ~/catkin_ws/src/action_exercises/src/move_tb3.py
+In **TERMINAL 1** navigate to the `src` folder of your `action_exercises` package, create two Python scripts: one called `search_server.py` and the other called `search_client.py` and then make sure these files are both executable.
 
-            and:
+**Step 2**
 
-                $ cp ~/catkin_ws/src/com2009_actions/src/tb3_odometry.py ~/catkin_ws/src/action_exercises/src/tb3_odometry.py
-        
-        1. You might also consider creating *another* standalone module for subscribing to the `/scan` topic. You could use something like [this](https://github.com/tom-howard/com2009_actions/blob/master/src/tb3_scan.py), which is *also* available in the `com2009_actions` package, and you can copy this across too in the same way as before:
+Start by programming your `search_server.py` action server node:
+1. The action server should make the robot move forwards until an obstacle is detected ahead of it.
+1. Similarly to the *Service Server* that you created last week, your *Action Server* here should be configured to accept two ***goal*** parameters:
+    1. The speed (in m/s) at which to move forwards when the action server is called.  Consider doing some error checking on this to make sure a velocity request is less than the maximum speed that the robot can move (0.26 m/s)!
+    1. The distance (in meters) at which the robot should stop ahead of any objects or boundary walls that it has detected in front of it. To do this you will need to subscribe to the `/scan` topic.  Be aware that an object may not be directly in front of your robot, so you may need to monitor a range of LaserScan data-points to make the collision avoidance behaviour effective (use `numpy` to help with this!).
+1. Whilst your server performs its task it should provide the following ***feedback*** to the Action Caller:
+    1. The distance travelled (in meters) since the current action was initiated.
 
-                $ cp ~/catkin_ws/src/com2009_actions/src/tb3_scan.py ~/catkin_ws/src/action_exercises/src/tb3_scan.py
+    To do this you will need to subscribe to the `/odom` topic.  Remember that your robot's orientation shouldn't change in the course of a single action call, only its `linear.x` and `linear.y` positions should vary.  Bear in mind however that the robot won't necessarily be moving along the `X` or `Y` axis, so you will need to consider the total distance travelled in the `X-Y` plane.  You should have done this in the [Week 3 Move Square Exercise](Week-3#exercise-1-make-your-robot-follow-a-square-motion-path), so refer to this if you need a reminder. 
+1. Finally, on completion of the action, your server should provide the following ***result***:
+    1. The *total* distance travelled (in meters) over the course of the action.
+    1. The distance to the nearest obstacle up ahead, as detected by the LiDAR sensor (this should be the same, or very close to, the distance that was provided by the Action Client in the ***goal***).
+    1. The angle at which the nearest obstacle is situated in front of the robot.
+1. An action message has been created for you for this exercise, which is available in the `com2009_actions` package and is called `Search.action`.  Navigate to the `action` folder of the `com2009_actions` package directory to find out everything you need to know about this action message in order to develop your Action Server (and Client) nodes appropriately.
+1. Use [the Camera Sweep Action Server that you reviewed earlier](#cam_swp_act_srv) to help you build this node in the right way:
+    1. To begin with, copy the contents of the `camera_sweep.py` node into your `search_server.py` file then modify it to your own needs...
+    1. Take a similar approach: use the same class structure and use the same `actionlib` calls, modified to your own requirements.  
+    1. Use the `move_tb3.py` and `tb3_odometry.py` modules from the `com2009_actions` package for this too.  You'll need to copy them across to your `action_exercises/src` folder though, so that your `search_server.py` node can use them.  In **TERMINAL 1** you should already be located in the `src` folder of your `action_exercises` package so, from there, copy the files as follows:
+            
+            [TERMINAL 1] $ cp ~/catkin_ws/src/com2009_actions/src/move_tb3.py ./
 
-1. Next, program your `search_client.py` action client:
-    1. Use the Client node that you developed in [Exercise 3](#preemptive_client) as a guide to help you with this.
-    1. The client needs to issue a correctly formatted goal to the server.
-    1. The client should be programmed to monitor the feedback data from the Server.  If it detects from this that the robot has travelled a distance greater than 2 meters without coming into contact with an obstacle, then it should cancel the current action call using the `cancel_goal()` `actionlib` method.
-    1. Be sure to return to your `search_server.py` server node to also program the correct behaviours on receipt of a preempt request too. 
-    1. Have a go at reorienting your robot in between successive action calls (using the `turtlebot3_teleop` node), to make sure that it is robustly stopping in front of obstacles when approaching them from a range of different angles, and to ensure that your preemption functionality works correctly.
-1. As you develop your action server/client nodes for this exercise there are two simulated environments that you might wish to use.  The following command will launch into the simulated world that you will already be familiar with from earlier on:
+        and:
 
-        $ roslaunch turtlebot3_gazebo turtlebot3_stage_2.launch
+            [TERMINAL 1] $ cp ~/catkin_ws/src/com2009_actions/src/tb3_odometry.py ./
+    
+    1. The `camera_sweep.py` code includes a subscriber to a camera image topic.. you could modify this to subscribe to the `/scan` topic instead, to obtain your LaserScan data.  Use [this code example](Week-5-LaserScan-Callback-Function) to help you modify the callback function.
 
-    Or, for something a bit more challenging, you might want to try this one instead:
+**Step 3**
 
-        $ roslaunch turtlebot3_gazebo turtlebot3_stage_4.launch
+Next, program your `search_client.py` action client:
+1. Use the Client node that you developed in [Exercise 3](#preemptive_client) as a guide to help you with this: copy the code across from your `preemptive_action_client.py` node into your new `search_client.py` file and start editing from there.
+1. The client needs to issue a correctly formatted goal to the server.
+1. The client should be programmed to monitor the feedback data from the Server.  If it detects from this that the robot has travelled a distance greater than 2 meters without coming into contact with an obstacle, then it should cancel the current action call using the `cancel_goal()` `actionlib` method.
+1. Be sure to return to your `search_server.py` server node to also program the correct behaviours on receipt of a preempt request too. 
+1. Have a go at reorienting your robot in between successive action calls (using the `turtlebot3_teleop` node), to make sure that it is robustly stopping in front of obstacles when approaching them from a range of different angles, and to ensure that your preemption functionality works correctly.
+
+**Testing**
+
+As you develop your action server/client nodes for this exercise there are two simulated environments that you might wish to use.  The following command will launch into the simulated world that you will already be familiar with from earlier on:
+
+    $ roslaunch turtlebot3_gazebo turtlebot3_stage_2.launch
+
+Or, for something a bit more challenging, you might want to try this one instead:
+
+    $ roslaunch turtlebot3_gazebo turtlebot3_stage_4.launch
 
 #### Exercise 5: Implementing a Search Strategy (Advanced)
 
