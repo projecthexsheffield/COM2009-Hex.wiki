@@ -340,7 +340,7 @@ So far we have looked at how to call an action server, but what about if we actu
 
     roslaunch com2009_actions camera_sweep.launch
 
-**What does this tell us about the *package* that the action server node is located in?** **Where, in the package directory, is this node likely to be located?**  **How might we find out the name of the Python node from the `camera_sweep.launch` launch file?**
+**What does this tell us about the *package* that the action server node is located in?** **Where, in the package directory, is this node likely to be located?**  **How might we find out the name of the Python node from the `camera_sweep.launch` file?**
 
 There are plenty of clues there, so once you have identified the name and the location of the source code, open it up in the IDE (Atom, or Visual Studio Code) and have a look through it to see how it all works.
 
@@ -421,7 +421,7 @@ Start by programming your `search_server.py` action server node:
 1. The action server should make the robot move forwards until an obstacle is detected ahead of it.
 1. Similarly to the *Service Server* that you created last week, your *Action Server* here should be configured to accept two ***goal*** parameters:
     1. The speed (in m/s) at which to move forwards when the action server is called.  Consider doing some error checking on this to make sure a velocity request is less than the maximum speed that the robot can move (0.26 m/s)!
-    1. The distance (in meters) at which the robot should stop ahead of any objects or boundary walls that it has detected in front of it. To do this you will need to subscribe to the `/scan` topic.  Be aware that an object may not be directly in front of your robot, so you may need to monitor a range of LaserScan data-points to make the collision avoidance behaviour effective (use `numpy` to help with this!).
+    1. The distance (in meters) at which the robot should stop ahead of any objects or boundary walls that it has detected in front of it. To do this you will need to subscribe to the `/scan` topic.  Be aware that an object may not be directly in front of your robot, so you may need to monitor a range of LaserScan data-points to make the collision avoidance behaviour effective (use `numpy` to help you with this, and keep reading for more info...).
 1. Whilst your server performs its task it should provide the following ***feedback*** to the Action Caller:
     1. The distance travelled (in meters) since the current action was initiated.
 
@@ -442,7 +442,7 @@ Start by programming your `search_server.py` action server node:
 
             [TERMINAL 1] $ cp ~/catkin_ws/src/com2009_actions/src/tb3_odometry.py ./
     
-    1. The `camera_sweep.py` code includes a subscriber to a camera image topic.. you could modify this to subscribe to the `/scan` topic instead, to obtain your LaserScan data.  Use [this code example](Week-5-LaserScan-Callback-Function) to help you modify the callback function.
+    1. The `camera_sweep.py` code contains a subscriber to a camera image topic... you could modify this to subscribe to the `/scan` topic instead, to obtain your LaserScan data.  Use [this code example](Week-5-LaserScan-Callback-Function) to help you modify the callback function.
 
 **Step 3**
 

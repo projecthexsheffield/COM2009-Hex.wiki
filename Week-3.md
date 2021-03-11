@@ -146,7 +146,7 @@ Consider a simplified example here, taken from a TurtleBot3 robot in a much smal
 <a name="fig_lidar" />
 
 <p align="center">
-  <img src="figures/wk04/lidar_illustrated.png">
+  <img src="figures/wk03/lidar_illustrated.png">
 </p>
 
 As illustrated in the figure, we can associate each data-point within the `ranges` array to an *angular position* by using the `angle_min`, `angle_max` and `angle_increment` values that are also provided within the `LaserScan` message.  We can use the `rostopic echo` command to drill down into these elements of the message specifically and find out what their values are:
