@@ -34,7 +34,9 @@ Remember that any work that you do within this WSL-ROS Environment will not be p
  
 A Gazebo simulation window should open and within this you should see a TurtleBot3 Waffle in empty space:
 
-![A Gazebo Simulation of a TurtleBot3 Waffle in an empty world](figures/common/gazebo_tb3_emptyworld.png)
+<p align="center">
+  <img src="figures/common/gazebo_tb3_emptyworld.png">
+</p>
 
 ## Robot Velocity and Position
 
@@ -58,6 +60,13 @@ The TurtleBot3's principal axes are defined as follows:
 <p/>
 
 Because the TurtleBot3 robot has a *differential drive* configuration, it can only move **linearly** in the **x axis**. In order to move to the left or right, it must first rotate to face the desired direction before moving forward. In addition to this, the robot can only **rotate** about its **z (*yaw*) axis**.
+
+<a name="tb3_max_vels" />
+
+It's also worth noting that the TurtleBot3 Waffle robots have the following **maximum velocity limits**:
+
+* A **maximum *linear* velocity** of 0.26 m/s,
+* A **maximum *angular* velocity** of 1.82 rad/s.
 
 Last week you learnt how to [list all the topics that are currently active on a ROS system](Week-1#rostopic).  Open up a new terminal instance (**TERMINAL 2**) and use what you learnt last week to list all of the topics that are active on your ROS system now, as a result of you launching the Gazebo simulation in the step above.
 
@@ -210,7 +219,7 @@ You will now create another node to control the motion of your TurtleBot3 by pub
 1. Open up this file with Atom to edit it. Copy and paste the contents of [the publisher node from last week](Week-1-Publisher-Node) into the new `move_circle.py` file to get you started, if you want to. Then edit the code to achieve the following:
     * Make your TurtleBot3 move in a circle with a path radius of approximately 0.5m.
     * The Python node needs to publish `Twist` messages to the `/cmd_vel` topic in order to make the TurtleBot move. Have a look at a usage example [here](Week-2-Twist-Example).
-    * Bear in mind that, for our robot, the maximum linear velocity (`linear.x`) is 0.26 m/s, and the maximum angular velocity (`angular.z`) is 1.82 rad/s. 
+    * Remember (as mentioned [earlier](#tb3_max_vels)) that for our robots, the maximum linear velocity (`linear.x`) is 0.26 m/s, and the maximum angular velocity (`angular.z`) is 1.82 rad/s. 
     * Make sure that you code your `shutdown_function()` correctly so that the robot stops moving when the node is shutdown (via `Ctrl+C` in the terminal that launched it).
 1. Create a launch file to launch this *and* your `odom_subscriber.py` node simultaneously with a single `roslaunch` command. Refer to the launch file that you created [last week](Week-1#ex_launch_file) for a reminder on how to do this.
 
