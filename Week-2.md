@@ -40,7 +40,7 @@ A Gazebo simulation window should open and within this you should see a TurtleBo
 
 ## Robot Velocity and Position
 
-You should already know from the [Introducing the Robots](Home#tb3) Section of this Wiki that the TurtleBot3 Waffles that we are working with have the following sensors and actuators on-board to allow it to navigate:
+You should already know from the [Introducing the Robots](Home#tb3) Section of this Wiki that the TurtleBot3 Waffles that we are working with have the following sensors and actuators on-board to allow them to navigate:
 
 * Two independently controlled wheel motors (a *differential drive* configuration)
 * An Inertial Measurement Unit (IMU) to detect motion & orientation
