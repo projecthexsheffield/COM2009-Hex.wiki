@@ -1,0 +1,195 @@
+## Week 6 Open CV Basics: Object Detection
+
+<a name="code" />
+
+#### The Code
+
+Copy **all** of the code below into your `object_detection.py` file.  Then, review the explainer [(below)](#explainer) to understand how this all works.
+
+```python
+#!/usr/bin/env python
+
+import rospy
+import os
+
+import cv2
+from cv_bridge import CvBridge, CvBridgeError
+
+from sensor_msgs.msg import Image
+
+node_name = "object_detection_exercise"
+rospy.init_node(node_name)
+print("Launched the '{}' node. Currently waiting for an image...".format(node_name))
+rate = rospy.Rate(5)
+
+cvbridge_interface = CvBridge()
+
+waiting_for_image = True
+
+def show_and_save_image(img, img_name):
+    base_image_path = "/home/student/myrosdata/week6_images"
+    full_image_path = os.path.join(base_image_path, "{}.jpg".format(img_name))
+
+    cv2.imshow(img_name, img)
+    cv2.waitKey(0)
+
+    cv2.imwrite(full_image_path, img)
+    print("Saved an image to '{}'\nimage dims = {}x{}px\nfile size = {} bytes".format(full_image_path, 
+            img.shape[0], img.shape[1], os.path.getsize(full_image_path)))
+
+def camera_cb(img_data):
+    global waiting_for_image  
+    try:
+        cv_img = cvbridge_interface.imgmsg_to_cv2(img_data, desired_encoding="bgr8")
+    except CvBridgeError as e:
+        print(e)
+
+    if waiting_for_image == True:
+        height, width, channels = cv_img.shape
+
+        print("Obtained an image of height {}px and width {}px.".format(height, width))
+
+        show_and_save_image(cv_img, img_name = "step1_original")
+
+        waiting_for_image = False
+
+rospy.Subscriber("/camera/rgb/image_raw", Image, camera_cb)
+
+while waiting_for_image:
+    rate.sleep()
+
+cv2.destroyAllWindows()
+```
+
+<a name="explainer" />
+
+#### The Code Explained:
+
+Do I really need to say it by now?... [DFTS](Week-1-Subscriber-Node#dfts)!
+
+First, let's have a look at the Python libraries that we are importing for this node:
+
+```python
+import rospy
+import os
+
+import cv2
+from cv_bridge import CvBridge, CvBridgeError
+
+from sensor_msgs.msg import Image
+```
+
+Of course, we always need to import `rospy` so that Python can work with ROS.  What we are also importing here is the standard Python `os` library, to allow us to do some filesystem operations.  Then, we are importing the OpenCV library for Python (remember the Python API [that we talked about earlier](Week-6#opencv)), which is called `cv2`, and *also* that ROS-to-OpenCV bridge interface that we talked about earlier too: `cv_bridge`.  From this, we are importing the `CvBridge` and `CvBridgeError` classes from the `cv_bridge` library specifically.
+
+Finally, we need to subscribe to an image topic in order to obtain the messages being published to it.  We've already identified the *type* of message that is published to the `/camera/rgb/image_raw` topic that we are interested in, so we import that message type here, from the `sensor_msgs` package, so that we can build a subscriber to the topic (*using* this message type) later.
+
+To start with we are doing a number of initialisations that should be very familiar to you by now:
+1. Give our node a name
+1. Initialise the node (i.e. register it on the ROS network using `rospy.init_node()`)
+1. Specify a rate at which we want the node to run:
+
+```python
+node_name = "object_detection_exercise"
+rospy.init_node(node_name)
+print("Launched the '{}' node. Currently waiting for an image...".format(node_name))
+rate = rospy.Rate(5)
+```
+
+Next, we are creating an instance of the `CvBridge` class that we imported earlier, and which we will use later on to convert ROS image data into a format that OpenCV can use.  We're then also creating a flag to indicate whether the node has obtained an image yet or not.  For this exercise, we only want to obtain a single image, so we will set the `waiting_for_image` flag to `False` in our camera callback function once an image has been obtained, to avoid capturing any more:
+
+```python
+cvbridge_interface = CvBridge()
+
+waiting_for_image = True
+```
+
+Next, we're creating a convenience function called `show_and_save_image()`, within which we contain some image operations that we will need to repeat multiple times (this will become apparent later in this exercise when you start adding further functionality to the camera callback function):
+
+```python
+def show_and_save_image(img, img_name):
+    ...
+```
+
+We'll come back to this in a minute, but for now let's skip past this function and on to the next one:
+
+```python
+def camera_cb(img_data):
+    ...
+```
+
+Here, we are defining a callback function for a `rospy.Subscriber()`.  Let's skip past this function for now as well, and first keep moving down the code to where this subscriber is actually defined:
+
+```python
+rospy.Subscriber("/camera/rgb/image_raw", Image, camera_cb)
+
+while waiting_for_image:
+    rate.sleep()
+
+cv2.destroyAllWindows()
+```
+
+This is in fact the end of the code, but establishes the main behaviour that the `object_detection.py` node will enact:
+1. As discussed above, we create subscriber to the `/camera/rgb/image_raw` topic first, telling the `rospy.Subscriber()` function the message *type* that is used by this topic (`sensor_msgs/Image` - as imported above), and we point it to a callback function (`camera_cb`, in this case), to define the processes that should be performed every time a message is obtained on this topic (in this case, the messages will be our camera images)
+1. Then we go into a `while` loop, and use the `rate.sleep()` method to maintain this loop at a speed of 5 Hz (as defined earlier) whilst checking the `waiting_for_image` flag to see if an image has been obtained by our subscriber yet.  We only really want to obtain a single image here, so once the `waiting_for_image` flag changes to `False`, the `while` loop will stop.
+1. Finally, before terminating the node, we're running the `cv2.destroyAllWindows()` method to make sure that any OpenCV image pop-up windows that may still be active or in memory are destroyed before the node shuts down. 
+
+Let's then go back to the camera callback function, and see what we are telling the node to do once an image message is received:
+
+```python
+def camera_cb(img_data):
+    global waiting_for_image  
+    try:
+        cv_img = cvbridge_interface.imgmsg_to_cv2(img_data, desired_encoding="bgr8")
+    except CvBridgeError as e:
+        print(e)
+
+    if waiting_for_image == True:
+        height, width, channels = cv_img.shape
+
+        print("Obtained an image of height {}px and width {}px.".format(height, width))
+
+        show_and_save_image(cv_img, img_name = "step1_original")
+
+        waiting_for_image = False
+```
+
+Let's talk through this step-by-step:
+1. First we want to make changes to the `waiting_for_image` flag *inside* this function, but make sure that these changes are also observed *outside* the function too (i.e. by the `while` loop that we talked about above).  So, we change the *scope* of the variable to *global* here using the `global` statement.
+1. Next we're using the CvBridge interface to take our ROS image data and convert it to a format that OpenCV will be able to understand.  In this case we are specifying conversion (or *"encoding"*) to an 8-bit BGR (Blue-Green-Red) image format: `"bgr8"`.
+    
+    We contain this within a `try-except` block though, which is the [recommended procedure when doing this](http://wiki.ros.org/cv_bridge/Tutorials/ConvertingBetweenROSImagesAndOpenCVImagesPython).  Here we *try* to convert an image using the desired encoding, and if a `CvBridgeError` is raised then we print this error to the terminal.  Should this happen, this particular execution of the camera callback function will stop.
+1. Then we check the `waiting_for_image` flag to see if this is the first image that has been received by the node.  If so, then we:
+    1. Obtain the height and width of the image (in pixels), as well as the number of colour channels,
+    1. Print the image dimensions to the terminal,
+    1. Pass the image data to the `show_and_save_image()` function, which we mentioned earlier and which is explained in more detail below.  Here we also pass a descriptive name for the image to this function too (`img_name`).
+    1. Finally, we set the `waiting_for_image` flag to `False` so that we only ever perform these processing steps once (we only want to capture one image remember!).  This will then trigger the main `while` loop to stop, thus causing the overall execution of the node to stop too.
+
+Finally, let's talk about the `show_and_save_image()` function, and see what is happening inside this:
+
+```python
+def show_and_save_image(img, img_name):
+    base_image_path = "/home/student/myrosdata/week6_images"
+    full_image_path = os.path.join(base_image_path, "{}.jpg".format(img_name))
+
+    cv2.imshow(img_name, img)
+    cv2.waitKey(0)
+
+    cv2.imwrite(full_image_path, img)
+    print("Saved an image to '{}'\nimage dims = {}x{}px\nfile size = {} bytes".format(full_image_path, 
+            img.shape[0], img.shape[1], os.path.getsize(full_image_path)))
+```
+
+Essentially, what we are doing here is:
+1. Creating a reference to a filesystem location where we want to save some images: `base_image_path`.
+1. Constructing a full file path for an image (using the `os.path.join()` method) from:
+    1. The `base_image_path` that we defined in the step above and 
+    1. An image name that is passed into this function via the `img_name` argument.
+
+    We'll use this to save the file to our filesystem later on.
+1. We then use the `cv2.imshow()` function to display the actual image in a pop-up window:
+    1. The image data is passed into the function via the `img` argument,
+    1. We need to give the pop-up window a name, so in this case we are using the `img_name` argument that has also been passed into the function.
+1. Next, we're using the `cv2.waitKey()` function.  We're supplying a value of `0` here, which tells this function to wait indefinitely before allowing the rest of our code to execute.  If we had supplied a value here (say: `1`) then the function would simply wait 1 millisecond and then close the pop-up window down.  In our case however, we want some time to actually look at the image and then close the window down ourselves, manually.  Once we do this, the `cv2.waitKey()` function allows the execution of our code to continue...
+1. Then we are using the `cv2.imwrite()` function to save the image to a `.jpg` file.  We're supplying the `full_image_path` that was created above, and also the actual image data (`img`) so that the function knows what image we want to save.
+1. And to finish off, we're printing a message to the terminal to inform us of (a) where the image has been saved to, (b) how big the image was (in terms of its pixel dimensions) and (c) how big the image *file* is (in bytes).
+
