@@ -4,7 +4,7 @@
 
 ## Introduction
 
-This week we are *finally* going to make use of that camera that has been sat on top of our robot for the last 5 weeks!  Last week you got a bit of a sneak preview of how we work with images within ROS nodes and this week you will explore this in more depth.  You will learn how to capture images and process them, and build further intelligence into our robot by using the information that we obtain from its camera to inform decision making and control.  
+This week we are *finally* going to make use of that camera that has been sat on top of our robot for the last 5 weeks!  Last week you got a bit of a sneak preview of how we work with images within ROS nodes and this week you will explore this in more depth.  You will learn how to capture images and process them, and build further intelligence into your robot by using the information that is obtain from its camera to inform decision making and control.  
 
 ### Intended Learning Outcomes
 
