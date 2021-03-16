@@ -105,7 +105,7 @@ self.robot_controller.set_move_cmd(fwd_vel, ang_vel)
 self.robot_controller.publish()
 ```
 
-We are implementing *proportional control* here, which you should know about from [Prof Moore's lecture on PID Control (Lecture 6)](https://staffwww.dcs.shef.ac.uk/people/R.K.Moore/campus_only/COM2009-3009/Lecture%20Recordings/COM2009-3009_L6_PID-Control.mp4).  Ideally, we want the centre of the line on the floor to be in the centre of the robot's viewpoint at all times: this is our *target position*.  The *actual position* is determined based on the location of the colour blob that represents the line on the floor.  The *position error* is essentially the difference between the *actual* and *target* position:
+We are implementing *proportional control* here, which you should know about from [Prof Moore's lecture on PID Control](https://staffwww.dcs.shef.ac.uk/people/R.K.Moore/campus_only/COM2009-3009/Lecture%20Recordings/COM2009-3009_L6_PID-Control.mp4).  Ideally, we want the centre of the line on the floor to be in the centre of the robot's viewpoint at all times: this is our *target position*.  The *actual position* is where the line on the floor actually is, i.e.: the `cy` centroid component.  The *position error* is then the difference between the *actual* and *target* position:
 
 ```python
 y_error = cy - (width / 2)
