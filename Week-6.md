@@ -364,7 +364,7 @@ OK, time for something a bit more interesting now: *line following*!
 
         [TERMINAL 2] $ roscd vision_exercises/src
 
-1. Then, perform the necessary steps to create a new empty Python file called `line_follower.py` and prepare it for execution using `rosrun` later.
+1. Then, perform the necessary steps to create a new empty Python file called `line_follower.py` and prepare it for execution.
 1. Once that's done open up the empty file in the IDE.
 1. Then, have a look at [the template Python code for this exercise](Week-6-Line-Follower), and be sure to read [the explainer](Week-6-Line-Follower#explainer) too.
 1. Copy and paste this into your empty `line_follower.py` file and save it.
