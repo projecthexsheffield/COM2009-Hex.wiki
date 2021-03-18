@@ -132,6 +132,8 @@ Another tool we can use to view camera data-streams is the `rqt_image_view` node
 1. To launch this, use `rosrun` as follows:
 
         [TERMINAL 2] $ rosrun rqt_image_view rqt_image_view
+
+    > **Note:** *You might see some errors when you run this but don't worry about them, the `rqt_image_view` node should still launch with no problems.*
     
     <p align="center" >
       <img src="figures/wk06/rqt_img_view.png">
