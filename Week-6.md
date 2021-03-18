@@ -59,7 +59,7 @@ This will launch your robot in a familiar, but *slightly* modified version of la
 
 There are a number of tools that we can use to view the live images that are being captured by a robot in ROS.  As with *all* robot data, these streams are published to *topics*, so we firstly need to identify those topics.
 
-In a new terminal instance (**TERMINAL 2**), run a `rostopic list` to see the full list of topics that are currently active on our system.  Conveniently, all the topics related to our robot's *camera*, and the data coming from, it are prefixed with `camera`!  Filter the `rostopic list` output using `grep`, to only show us those that are camera-specific:
+In a new terminal instance (**TERMINAL 2**), run `rostopic list` to see the full list of topics that are currently active on our system.  Conveniently, all the topics related to our robot's *camera* - and the data coming from it - are prefixed with `camera`!  Filter the `rostopic list` output using `grep`, to only show those topics that are camera-specific:
 
     [TERMINAL 2] $ rostopic list | grep /camera
 
