@@ -194,7 +194,11 @@ We're going to modify the `object_detection.py` node now to:
     show_and_save_image(cropped_img, img_name = "step2_cropping")
     ```
 
-1. Run the node again.  The code that you have just added here has created a new image object called `cropped_img`, from a subset of the original by specifying a desired `crop_height` and `crop_width` relative to the original image dimensions.  Additionally, we have also specified *where* in the original image (in terms of pixel coordinates) we want this subset to start, using `crop_y0` and `crop_z0`. This process is illustrated in the figure below:
+1. Run the node again.  
+    
+    > **Note:** *Images are only saved once you close down the corresponding pop-up window.  Make sure you close all of these pop-up windows down after viewing them  (i.e. don't just minimise them) to ensure that your images are saved to the filesystem and the node executes successfully.*
+
+    The code that you have just added here has created a new image object called `cropped_img`, from a subset of the original by specifying a desired `crop_height` and `crop_width` relative to the original image dimensions.  Additionally, we have also specified *where* in the original image (in terms of pixel coordinates) we want this subset to start, using `crop_y0` and `crop_z0`. This process is illustrated in the figure below:
 
     <p align="center" >
       <img src="figures/wk06/od1_cropping.png">
