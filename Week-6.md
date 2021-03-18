@@ -17,7 +17,7 @@ By the end of this week's lab session, you will be able to:
 
 ## Getting Started
 
-Launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu.  Remember to restore your work from last week by running the restore script in the Ubuntu terminal instance that should now be active (**TERMINAL 1**):
+Launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu.  Remember to restore your work from last week by running the **restore** script in the Ubuntu terminal instance that should now be active (**TERMINAL 1**):
 
     [TERMINAL 1] $ rosrestore.sh
 
