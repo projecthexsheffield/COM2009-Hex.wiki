@@ -1,4 +1,4 @@
-# Week 6: Cameras, Machine Vision & OpenCV
+# Cameras, Machine Vision & OpenCV
 
 *You should be able to complete this week's work within the allotted 2-hour lab session.*
 
