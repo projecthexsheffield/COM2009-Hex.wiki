@@ -115,6 +115,8 @@ The attributes here have the following meaning:
 * __name__: A descriptive name that we want to give to the ROS node
 * __output__: The place where any output from the node will be printed (either *screen* where the output will be printed to our terminal window, or *log* where the output will be printed to a log file)
 
+<a name="nodes" />
+
 *ROS Nodes* are executable programs that perform specific robot tasks and operations, such as remote (or "teleoperational") control, as we have seen in the above example. 
 
 The `turtlebot3_teleop` package that we have just interrogated here is a package that has been installed on our Linux machine, so the package contents that we have just viewed are fairly minimal, and the Nodes (the source code files) are actually located elsewhere on the system.  In fact, the `turtlebot3_teleop_key` node is actually located in the `/opt/ros/melodic/lib/` directory and **you could use the Linux/ROS command line tools that you have learnt about above to interrogate this file, if you wanted to...**.
