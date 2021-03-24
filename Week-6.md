@@ -205,6 +205,8 @@ We're going to modify the `object_detection.py` node now to:
     <p align="center" >
       <img src="figures/wk06/od1_cropping.png">
     </p>
+    
+    <a name="img_cropping" />
 
     The original image (`cv_img`) is cropped using a process called slicing:
 
