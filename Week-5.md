@@ -183,6 +183,8 @@ Recall the [five messages associated with the action server in the exercise abov
     
 The top item there hints at the most important feature of ROS Actions: they can be cancelled (or *"preempted"*), which we'll learn more about later.  
 
+<a name="rostopic_for_actions" />
+
 The other thing to note is that - where we used the `rosservice` command to interrogate the ROS Services that were active on our ROS network last week - Actions use ROS Topics, so we use `rostopic` commands to interrogate action servers:
 1. `rostopic list`: to identify the action servers that are available on the network
 1. `rostopic echo`: to view the messages being published by a given action server
