@@ -277,6 +277,8 @@ This process is called *masking* and, to achieve this, we need to set some colou
       <img src="figures/wk06/od4_masking.png">
     </p>
 
+<a name="bitwise_and" />
+
 **Step 4**
 
 Finally, we can apply this mask to the cropped image, generating a final version of it where only pixels marked as `True` in the mask retain their RGB values, and the rest are simply removed.  [As discussed earlier](#bw_and), we use a *Bitwise AND* operation to do this and, once again, OpenCV has a built-in function to do this: `cv2.bitwise_and()`.
