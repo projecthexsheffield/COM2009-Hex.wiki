@@ -109,6 +109,8 @@ Using `rostopic echo` and the information about the topic message (as shown abov
 
 Finally, considering the list above again, **which part of the message do you think contains the *actual image data*?**
 
+<a name="viz" />
+
 ### Visualising Camera Streams
 
 We can *view* the images being streamed to the above topic (in real-time) in a variety of different ways and we will explore a couple of these now.

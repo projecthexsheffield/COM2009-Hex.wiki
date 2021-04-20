@@ -75,6 +75,8 @@ After following a square motion path twice, your robot should now have stopped i
 
 Odometry is really important for robot navigation, but it can be subject to drift and accumulated error over time, as you will likely have observed in the previous exercise.  Fortunately, we have another sensor on-board our robot which provides even richer information about its environment and we can use this to supplement the odometry information to enhance its navigation capabilities.
 
+<a name="rviz" />
+
 #### Exercise 2: Using *RViz* to *Visualise* Robot Data
 
 We're going to place the robot in a more interesting environment now, so you'll need to make sure that you close down the Gazebo simulation that is currently running.  The best way to do this is to go to **TERMINAL 1** and enter `Ctrl+C` to close down the Gazebo processes.  It may take a bit of time, but the Gazebo window will close down after 30 seconds or so of doing this.  You should also stop your `move_square` node, if that's still running too. 
@@ -184,6 +186,8 @@ Stop the `rostopic echo` command from running in the terminal window by entering
 ## Simultaneous Localisation and Mapping (SLAM)
 
 In combination, the data from the LiDAR sensor and the robot's odometry (the robot *pose* specifically) are really powerful, and allow some very useful conclusions to be made about the robot's environment.  One of the key applications of this data is *"Simultaneous Localisation and Mapping"*, or *SLAM*.  This is a tool that is built into ROS, allowing a robot to build up a map of its environment and locate itself within that map at the same time!  You will now learn how easy it is to leverage this tool in ROS.
+
+<a name="slam" />
 
 #### Exercise 3: Building a map of an environment
 
