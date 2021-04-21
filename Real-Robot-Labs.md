@@ -7,7 +7,7 @@ You can use these face-to-face lab sessions to have a go at implementing some of
 ### Social Distancing
 
 Under the current circumstances, it is important that you maintain social distancing throughout these sessions:
-* Remain at the workstation that you have been assigned.
+* Remain at the workstation that you have been assigned to.
 * Only work with the laptop that you have been provided with.
 * Maintain a 2 meter distance with anyone else at all times.
 * Raise your hand if you have any issues.
@@ -29,15 +29,29 @@ Whilst working on these laptops you may at some point see a message asking if yo
 
 ### WiFi
 
-Robots and Laptops communicate with one another on a special wireless network running in the Diamond called *DIA-LAB*. Laptops must be connected to the *DIA-LAB* network in order for you to communicate with the robots, so make sure that this is the case by clicking on the WiFi symbol in the top right-hand corner of the laptop screen.  This is an internal network, so you will not be able to access the internet and you should use the Computer Room 3 workstations to access any external resources (such as this Wiki) instead.
+**Step 1**
 
-Credentials for DIA-LAB should have already been set on the laptops, allowing you to connect straight away, but speak to a GTA if you are having any issues.
+Connect the laptop to the *eduroam* WiFi network by clicking on the WiFi symbol in the top right-hand corner of the laptop screen and selecting *eduroam* frm the list of available networks. Credentials should already be set up, so the laptop should connect straight away. Speak to a GTA if it doesn't.
+
+Once connected, open up an *Ubuntu Terminal Instance* on the laptop using the `Ctrl+Alt+T` keyboard shortcut. We will refer to this as **[TERMINAL 1]**. In this terminal, run the following command:
+
+    [TERMINAL 1] $ sudo ntpdate ntp.ubuntu.com
+
+...and enter the password for the laptop, when prompted.
+
+We'll need to do this on the robot in a minute too and this makes sure that the time on both of the systems is synchronised, which will ensure that some of the ROS tools that we will use later can work properly.
+
+**Step 2**
+
+The robots and Laptops will communicate with one another (and form a *ROS Network*) on a special wireless network running in the Diamond called *DIA-LAB*. Laptops must be connected to the *DIA-LAB* network in order for you to communicate with the robots, so make sure that this is the case now.  DIA-LAB is an internal network, so you will not be able to access the internet and you should use the Computer Room 3 workstations to access any external resources (such as this Wiki) instead.
+
+As with eduroam, credentials for *DIA-LAB* should have already been set on the laptops, allowing you to connect straight away, but speak to a GTA if you are having any issues.
 
 <a name="pairing" />
 
 ### Robot/Laptop Pairings
 
-The laptop you are working with is already paired with a specific TurtleBot3 Waffle robot in the robot arena. Identify your *Laptop Number* by opening up an Ubuntu terminal instance on the laptop using the `Ctrl+Alt+T` keyboard shortcut.  The command prompt should look similar to this:
+The laptop you are working with is already paired with a specific TurtleBot3 Waffle robot in the robot arena. Identify your *Laptop Number* by checking the terminal prompt in the terminal instance that you launched above (**[TERMINAL 1]**). The prompt should look similar to this:
 
     robot@dia-laptopX:~$
 
@@ -90,8 +104,7 @@ We will be accessing the robot over the DIA-LAB WiFi network via a *secure shell
 
 ***Remember to make sure the laptop is connected to the DIA-LAB WiFi network!***
 
-1. Open a new terminal window on the laptop by using the `Ctrl+Alt+T` keyboard shortcut (or otherwise). We will refer to this as **[TERMINAL 1]**.
-1. Enter the following to establish a connection to your robot via `ssh`:
+1. In **[TERMINAL 1]** enter the following to establish a connection to your robot via `ssh`:
 
         [TERMINAL 1]: $ ssh waffle@dia-waffleX
 
@@ -107,6 +120,12 @@ We will be accessing the robot over the DIA-LAB WiFi network via a *secure shell
         [TERMINAL 1]: $ tmux
 
     Any text in the terminal should now clear and a green banner should appear across the bottom of the terminal window indicating that you are now working within a `tmux` session. [tmux](https://github.com/tmux/tmux/wiki) gives us a more robust connection to the robot and you can find a (very quick) guide for how to work with it [here](#tmux). We will refer to this terminal window as **[TERMINAL 1][TMUX 0]** for the remainder of these instructions.
+
+1. Run the `ntpdate` command on the robot now, to make sure its system time is the same as the laptop's:
+
+        [TERMINAL 1][TMUX 0] $ sudo ntpdate ntp.ubuntu.com
+
+    ...enter the password for the robot when prompted.
 
 1. To get ROS up and running we need to launch the *ROS master* on the **laptop**. Open up a new terminal window on the laptop using `Ctrl+Alt+T` (herein referred to as **[TERMINAL 2]**), and then launch `roscore`:
 
