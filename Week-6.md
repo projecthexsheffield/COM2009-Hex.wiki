@@ -82,7 +82,7 @@ This should provide the following filtered list:
     /camera/rgb/image_raw/theora/parameter_descriptions
     /camera/rgb/image_raw/theora/parameter_updates
 
-The [real TurtleBot3 Waffles that we have at the university](Home#tb3) have a slightly different camera module to that used in the *simulated robots* that we are working with here.  Despite this though, the topics that the camera data is published to are exactly the same, which means that - once again - any nodes that we develop in simulation would still be directly transferable to the real robots, which is quite useful!
+The [real TurtleBot3 Waffles that we have at the university](Home#tb3) have a slightly different camera module to that used in the *simulated robots* that we are working with here.  Despite this though, the camera data on our real robots is published to topics using the same ROS message formats as used in simulation, making it fairly straight-forward to transfer nodes that we develop in simulation here onto the real robots.
 
 The first items in the list of camera topics above indicate that we have *depth* information available here.  Much like the real robots, the simulated versions that we are working with here also have a camera module capable of determining depth information as well as simply capturing images.  Remember from Week 3 though, that we also have [a very capable LiDAR sensor to give us this type of information too](Week-3#laser-displacement-data-and-the-lidar-sensor), and so we won't really be using the depth capabilities of our camera for this session.
 

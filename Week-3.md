@@ -45,6 +45,8 @@ In [last week's session](Week-2#ex_move_circle) you created a Python node to mak
 
 Last week you also learnt about [Robot Odometry](Week-2#odometry), which is published by the robot to inform us of its *position* and *orientation* in the environment.  Remember that this is determined by a process called *"dead-reckoning"*, and so it's only really an approximation, but it's a fairly good one in any case, and we can use this as a feedback signal to understand if our robot is moving in the way that we expect it to.  We can therefore enhance the `/cmd_vel` publisher node from last week to also subscribe to the `/odom` topic, thus improving the navigation capabilities of the node through implementation of basic *closed-loop control*.
 
+<a name="move_square" />
+
 #### Exercise 1: Make your robot follow a *Square* motion path
 
 1. Launch a new terminal instance (**TERMINAL 2**).
@@ -249,6 +251,8 @@ This illustrates the power of ROS: having access to tools such as SLAM, which ar
 And now for a bit of fun... 
 
 As mentioned above, the map that you created in the previous exercise can now be used by ROS to autonomously navigate the mapped area.  We'll explore this now.
+
+<a name="auto_nav" />
 
 #### Exercise 4: Navigating an Environment Autonomously
 

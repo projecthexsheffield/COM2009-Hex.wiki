@@ -10,4 +10,7 @@
 * [Week 5: ROS Actions](Week-5)
 * [Week 6: Cameras, Machine Vision & OpenCV](Week-6)  
 ### Real Robot Labs
-* [Working with the TurtleBot3 Waffles](Real-Robot-Labs)
+* [Getting Started](Real-Robot-Labs)
+* [Lab Exercises for Beginners](Real-Robot-Lab-1)
+* [Lab Exercises for Pros!](Real-Robot-Lab-2)
+* [How-Tos](Real-Robot-Lab-How-Tos)
