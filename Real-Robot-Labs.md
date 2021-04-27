@@ -9,7 +9,7 @@ Under the current circumstances, it is important that you maintain social distan
 * Only work with the laptop that you have been provided with.
 * Maintain a 2 meter distance with anyone else at all times.
 * Remain seated and raise your hand if you have any issues.
-* The robots will remain in the robot arena at the centre of the computer room and the teaching staff will handle them for you, if required.
+* Only the teaching staff should handle the robots.
 
 >**Note:** *Any breach of these rules will be considered a health and safety violation, which will be reported and will result in you being asked to leave the session.*
 
