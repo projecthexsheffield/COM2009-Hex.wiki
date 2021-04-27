@@ -120,7 +120,7 @@ There are a few things that you'll need to do (and a few things to be aware of) 
 Using all the resources that you should now have available to you on the laptop, and using the [Week 6 Lab Material](Week-6) as a guide, see if you can get the `colour_search.py` node (that now exists in your package's `src` directory) working so that it makes the robot stop turning once it is facing a coloured ball.
 
 <p align="center">
-  <strong>Lab 2 Exercises Complete. Please follow the steps below to shutdown your robot correctly before leaving.</strong>
+  <strong>Beginner Lab Exercises Complete, move on to the <a href="Real-Robot-Lab-2.md">"Lab Exercises for Pros!"</a> page or follow the steps below to shutdown your robot correctly before leaving.</strong>
 </p>
 
 <a name="end" />
