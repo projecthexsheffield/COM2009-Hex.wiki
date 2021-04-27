@@ -1,8 +1,6 @@
 # Working with the TurtleBot3 Waffles: *Getting Started*
 
-## Introduction
-
-You can use these face-to-face lab sessions to have a go at implementing some of the things that you have learnt in simulation so far.  
+*You can use these face-to-face lab sessions to have a go at implementing some of the things that you have learnt about ROS in simulation so far.*  
 
 ## Social Distancing
 
