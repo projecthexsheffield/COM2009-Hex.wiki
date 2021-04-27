@@ -140,7 +140,7 @@ As far as ROS is concerned, it doesn't matter whether you run your nodes on the 
 When you are ready, you can launch your node using the `rosrun` command (remember: `rosrun [package name] [script name]`), or you could *even* create a launch file to launch your node using `roslaunch` too.
 
 <p align="center">
-  <strong>Lab 1 Exercises Complete. Please follow the steps below to shutdown your robot correctly before leaving.</strong>
+  <strong>Beginner Lab Exercises Complete, move on to the <a href="Real-Robot-Lab-2">"Lab Exercises for Pros!"</a> page or follow the steps below to shutdown your robot correctly before leaving.</strong>
 </p>
 
 <a name="end" />
