@@ -1,5 +1,3 @@
-# Getting Started
-
 ***Please read this page in full before you attend your first online practical session.***
 
 ## Pre-requisites
