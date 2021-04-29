@@ -1,9 +1,9 @@
 # ROS and Linux Basics
 
 *You should be able to complete this week's work within the allotted 2-hour lab session.*
-
+<!--
 > **Note:** *There are **two** intentional errors planted in this week's lab material!  Can you find them and work out how to fix them?!*
-
+-->
 ## Introduction
 
 In this first week you will learn the basics of ROS and become familiar with some of the key tools and principles of this framework, which will allow you to program robots and work with ROS applications effectively.  For the most part, you will interact with ROS using the *Linux command line* and so you will also become familiar with some key Linux command line tools that will help you.  Finally, you will learn how to programme some basic ROS Nodes using Python.
@@ -364,7 +364,7 @@ At the beginning of this lab session we launched our Gazebo Simulation and the `
 1. Open this launch file in Atom and enter the following text:
 
         <launch>
-          <node pkg="pubsub_example" type="publisher" name="pub_node"  output="screen">
+          <node pkg="pubsub_example" type="publisher.py" name="pub_node"  output="screen">
           </node>
         </launch>
 

@@ -10,7 +10,7 @@ Copy **all** of the code below into your `move_server.py` file.  Then, review th
 #! /usr/bin/env python
 
 import rospy
-from nav_msgs.msg import Twist
+from geometry_msgs.msg import Twist
 from com2009_srv_examples.srv import SetBool, SetBoolResponse
 
 pub = rospy.Publisher('/cmd_vel', Twist, queue_size=1)

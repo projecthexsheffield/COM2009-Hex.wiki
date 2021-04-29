@@ -1,9 +1,9 @@
 # Odometry-Based Navigation and SLAM
 
 *You should be able to complete this week's work within the allotted 2-hour lab session.*
-
+<!--
 > **Note:** *There are **two** intentional errors planted in this week's lab material!  Can you find them and work out how to fix them?!*
-
+-->
 ## Introduction
 
 This week you will have a go at implementing an odometry-based navigation node to control your robot and, through this, you will observe the limitations of this type of control method.  You will then explore another data-stream that is available on the TurtleBot3 robot that can also be used to aid navigation.  You will then leverage some existing ROS libraries and TurtleBot3 packages to observe more advanced navigation methods in action.
@@ -220,7 +220,7 @@ In combination, the data from the LiDAR sensor and the robot's odometry (the rob
     
 1. Then, *run* the `map_saver` *node* from the `map_server` package to save a copy of your map:
 
-        [TERMINAL 3] $ roslaunch map_server map_saver -f ~/myrosdata/[map name]
+        [TERMINAL 3] $ rosrun map_server map_saver -f ~/myrosdata/[map name]
 
     Replacing `[map name]` with a name of your choosing. 
     

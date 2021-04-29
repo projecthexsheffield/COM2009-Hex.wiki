@@ -20,7 +20,7 @@ class Subscriber:
 
     def __init__(self):
         rospy.init_node('subscriber_node', anonymous=True)
-        self.sub = rospy.Subscriber("natter", String, self.callback)
+        self.sub = rospy.Subscriber("chatter", String, self.callback)
         rospy.loginfo("subscriber node is active...")
 
     def main_loop(self):
@@ -70,7 +70,7 @@ Next, we define our initialisation operations for the class:
 ```python
 def __init__(self):
     rospy.init_node('subscriber_node', anonymous=True)
-    self.sub = rospy.Subscriber("natter", String, self.callback)
+    self.sub = rospy.Subscriber("chatter", String, self.callback)
 ```
 
 Here, we firstly initialise a rospy node with a custom name (in the same way as we initialised the publisher node earlier). Then, we create a `rospy.Subscriber` object, set this to listen to the topic that we want to receive messages from, specify that this topic uses the `String` message type, and then define the function which will be called when a message is received. The received message will automatically be set as the first input to this function, so we need to make sure that the `self.callback` function is configured to accept the message (or "data") as its first input (after `self`).

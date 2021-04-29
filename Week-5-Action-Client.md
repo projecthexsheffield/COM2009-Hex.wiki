@@ -17,7 +17,7 @@ from com2009_actions.msg import CameraSweepAction, CameraSweepGoal
 captured_images = 0
 def feedback_callback(feedback_data):
     global captured_images
-    captured_images = feedback_data.image_count
+    captured_images = feedback_data.current_image
     print('FEEDBACK: Current yaw: {:.1f} degrees. Image(s) captured so far: {}...'.format(feedback_data.current_angle, 
         captured_images))
 

@@ -1,9 +1,9 @@
 # ROS Actions
 
 *You should be able to complete **most** of this week's work within the allotted 2-hour lab session, but you may wish to spend a bit more time on the final two exercises.*
-
+<!--
 > **Note:** *There are **two** intentional errors planted in this week's lab material!  Can you find them and work out how to fix them?!*
-
+-->
 ## Introduction
 
 This week you will learn about a third (and final) communication method available within ROS: *Actions*.  Actions are essentially an enhanced version of ROS Services, and you will learn about exactly how these two differ and why you might choose to employ an action over a service for a robotic application. 

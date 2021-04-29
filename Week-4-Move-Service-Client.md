@@ -11,7 +11,7 @@ Copy **all** of the code below into your `move_client.py` file.  Then, review th
 #! /usr/bin/env python
 
 import rospy
-from com2009_srv_examples.srv import SetBool, SetBoolResponse
+from com2009_srv_examples.srv import SetBool, SetBoolRequest
 import sys
 
 service_name = '/move_service'

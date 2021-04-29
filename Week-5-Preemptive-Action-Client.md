@@ -35,7 +35,7 @@ class action_client:
                     CameraSweepAction)
         self.client.wait_for_server()
 
-        rospy.on_shutdown(shutdown_ops)
+        rospy.on_shutdown(self.shutdown_ops)
 
     def shutdown_ops(self):
         if not self.action_complete:
