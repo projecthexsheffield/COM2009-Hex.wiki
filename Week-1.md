@@ -104,7 +104,7 @@ From the output of `cat` in the step above you should have noticed that the cont
     ... 
     </launch>
     
-Within that, we also have (amongst other things) a <node> tag which tells ROS exactly what scripts or executables to launch *and* how to launch them:
+Within that, we also have (amongst other things) a `<node>` tag which tells ROS exactly what scripts or executables to launch *and* how to launch them:
     
     <node pkg="turtlebot3_teleop" type="turtlebot3_teleop_key" name="turtlebot3_teleop_keyboard"  output="screen">
     </node>
