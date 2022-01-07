@@ -1,18 +1,50 @@
-***Please read this page in full before you do anything else!***
+<p align="center"><strong><em>Please read this page in full before you do anything else!</em></strong></p>
 
-## Pre-requisites
+## Introduction
 
-Every version of ROS is tied to a particular version of [the Ubuntu Operating System](https://ubuntu.com/). While it's possible to run ROS on other operating systems (including Windows), we have opted for Ubuntu for stability, reliability and ease! Throughout this course you will be working with the most up-to-date version of ROS1: [ROS Noetic Ninjemys](http://wiki.ros.org/noetic) (or *ROS Noetic* for short), which runs on [Ubuntu 20.04 (Focal Fossa)](https://wiki.ubuntu.com/FocalFossa/ReleaseNotes).
+Throughout this course you will be working with the most up-to-date version of ROS1: [ROS Noetic Ninjemys](http://wiki.ros.org/noetic) (or *ROS Noetic* for short). Every version of ROS is tied to a particular version of [the Ubuntu Operating System](https://ubuntu.com/). While it's possible to run ROS on other operating systems (including Windows), we have opted for Ubuntu for stability, reliability and ease! ROS Noetic runs on [Ubuntu 20.04 (Focal Fossa)](https://wiki.ubuntu.com/FocalFossa/ReleaseNotes).
 
-You will therefore interact with ROS within a *Linux Operating System* and so a basic understanding of how to use Linux would be useful. We will also be programming robots using *Python*, and so a bit of background on how to use this programming language would also help too.
+You will therefore interact with ROS using *Linux* and so a basic understanding of how to use Linux would be useful. We will also be programming robots using *Python*, and so a bit of background on how to use this programming language would also help too.
 
 We therefore recommend that you have a look at the following free online courses from *the Construct*, which are tailored specifically to learning these two subjects with ROS in mind:
 * [Linux for Robotics](https://www.theconstructsim.com/robotigniteacademy_learnros/ros-courses-library/linux-for-robotics/) (up to "Unit 2 - Linux Essentials" at least).
 * [Python for Robotics](https://www.theconstructsim.com/robotigniteacademy_learnros/ros-courses-library/python-robotics/).
 
+<a name="vscode" />
+
+## Configuring Visual Studio Code
+
+*Visual Studio Code* should be installed on all of the University of Sheffield Managed Desktop Computers in the Diamond Building. This is a great *Integrated Development Environment (IDE)* that will help us with all the Python programming that we will do throughout this course. It's important that it is set up correctly though, in order for it to work properly for what we will be doing. Essentially, we need to make sure that an additional extension is installed, so follow the steps below ***now*** to get this up and running ***before you proceed with anything else on this page***! 
+
+Once you are logged in to a University Managed Desktop Machine with WSL-ROS installed, click the Windows Start Menu button ![](figures/gs/win_start_button.png), start typing `"vscode"` and then click on the application shortcut that should appear:
+
+<p align="center">
+  <img src="figures/gs/win_menu_vscode.png" >
+</p>
+
+Once launched, click on the "Extensions" menu in the left-hand menu pane, or use the `Ctrl+Shift+X` keyboard shortcut: 
+
+<p align="center">
+  <img src="figures/gs/vscode_ext_list.png" >
+</p>
+
+In the search bar (where is says "Search Extensions in Marketplace") type `"remote"`, find the "Remote - WSL" extension in the list and then click the blue "Install" button next to it:
+
+<p align="center">
+  <img src="figures/gs/vscode_ext_remote-wsl_install.png" >
+</p>
+
+Once installed, you should see a page similar to the one below (it should state that "This extension is enabled globally"):
+
+<p align="center">
+  <img src="figures/gs/vscode_ext_remote-wsl_installed.png" >
+</p>
+
+Close down Visual Studio Code (we'll open it up again later from inside our ***WSL-ROS Environment***).
+
 ## The WSL-ROS Environment
 
-For this course we have created a custom ROS and Ubuntu environment which runs as a virtual machine on Windows, using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/). Throughout this Wiki we refer to this as the "WSL-ROS Environment" or **"WSL-ROS"**.
+For this course we have created a custom ROS and Ubuntu 20.04 environment which runs as a virtual machine on Windows, using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/). Throughout this Wiki we refer to this as the "WSL-ROS Environment" or **"WSL-ROS"**.
 
 WSL-ROS is installed on all of the University of Sheffield Managed Desktop Computers located in Computer Rooms 1, 2 & 3 of the Diamond. You can also access this on *some* remote-access machines available via the [University Remote Desktop Service](https://students.sheffield.ac.uk/it-services/remote-study/desktop). See the [Remote Access Section](#rdp) for more details on how to access WSL-ROS remotely.
 
@@ -24,24 +56,24 @@ Each time you launch WSL-ROS on an applicable University Machine the WSL-ROS env
 
 ### Launching the WSL-ROS Environment for the first time
 
-Once you are logged into a University Managed Desktop Machine with WSL-ROS installed, click the Windows Start Menu button ![](figures/gs/win_start_button.png) and navigate to the WSL-ROS application shortcut in the application list, or just start typing `"wsl-ros"` and the shortcut should appear:
+Click the Windows Start Menu button ![](figures/gs/win_start_button.png), start typing `"wsl-ros"` and click on the application shortcut that should then appear:
 
 <a name="wsl_ros_shortcut" />
 
-<p align="center">UPDATE:<br />
+<p align="center">
   <img src="figures/gs/win_menu.png" >
 </p>
 
 You will be presented with the following screen:
 
-<p align="center">UPDATE?<br />
+<p align="center">
   <img width="700" height="366" src="figures/gs/wsl_first_time.png">
 </p>
 
 WSL-ROS is now being installed from the custom OS image, which may take a couple of minutes to complete.  Once it's done, the *Windows Terminal* should automatically launch:
 
-<p align="center">UPDATE:<br />
-  <img src="figures/gs/wt.png">
+<p align="center">
+  <img src="figures/gs/wt_welcome.png">
 </p>
 
 The tab that is opened when the Windows Terminal app launches is an *Ubuntu Terminal Instance*, giving us access to the Ubuntu 20.04 operating system that we have just installed. This is the *WSL-ROS Environment* that we have created for this lab course!
@@ -52,7 +84,7 @@ The tab that is opened when the Windows Terminal app launches is an *Ubuntu Term
 
 We will use [the Windows Terminal](https://devblogs.microsoft.com/commandline/introducing-windows-terminal/) to interact with Ubuntu and ROS for this lab course, and we have created a custom settings file to configure this appropriately for the WSL-ROS Environment. If you have used the Windows Terminal before on a University Machine, or if you have used the WSL-ROS environment previously and have modified the settings file that we have provided, then you will be presented with the following prompt:
 
-<p align="center">UPDATE:<br />
+<p align="center">
   <img width="700" height="366" src="figures/gs/wt_overwrite.png">
 </p>
 
@@ -110,12 +142,6 @@ Here, the presence of the `$` symbol indicates that the terminal is ready to acc
 * Text to the right of the `:` tells us where in the Linux Filesystem we are currently located (`~` means *"The Home Directory"*, which is shorthand for the path: `/home/student/`).
 
 If you don't see the `$` symbol, then this means that the terminal is actively running a command or process. To stop any running process enter `Ctrl+C` simultaneously on your keyboard.
-
-<a name="vscode" />
-
-## Configuring Visual Studio Code
-
-TODO
 
 <a name="rdp" />
 
