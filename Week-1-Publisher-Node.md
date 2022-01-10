@@ -4,10 +4,10 @@
 
 #### The Code
 
-Copy **all** of the code below into your `publisher.py` file.  Then, review the [explainer (below)](#explainer) to understand how this all works.
+Copy **all** of the code below into your `publisher.py` file.  Then, review the explainer [(below)](#explainer) to understand how it all works.
 
 ```python
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # A simple ROS publisher node in Python
 
 import rospy
@@ -26,11 +26,8 @@ class Publisher:
         rospy.loginfo("publisher node is active...")
 
     def shutdownhook(self):
-        self.shutdown_function()
-        self.ctrl_c = True
-
-    def shutdown_function(self):
         print("stopping publisher node at: {}".format(rospy.get_time()))
+        self.ctrl_c = True
 
     def main_loop(self):
         while not self.ctrl_c:
@@ -53,7 +50,7 @@ if __name__ == '__main__':
 First things first, the very first line in this file looks like a comment, but it is actually a very crucial part of the script:
 
 ```python
-#!/usr/bin/env python
+#!/usr/bin/env python3
 ```
 
 This is called the *Shebang* and it tells the operating system which interpreter to use to execute the code. In our case here, it tells the operating system where the Python interpreter is installed and then uses this interpreter to actually run the code. **Make sure that this exists as the first line in all the Python nodes that you create in ROS!**
@@ -106,20 +103,13 @@ Next, we define the `shutdownhook` function:
 
 ```python
 def shutdownhook(self):
-    self.shutdown_function()
+    print("stopping publisher node at: {}".format(rospy.get_time()))
     self.ctrl_c = True
 ```
 
-Here, we call the actual shutdown process (defined later in the code) and set the `ctrl_c` variable to `True` to stop the `main_loop()` method (also defined later).
+Here, we can define any important shutdown processes that may need to take place before the node actually stops (making a robot stop moving, for instance). In this case, we just print a message to the terminal. After this, we set the `ctrl_c` variable to `True`, which will stop the `main_loop()` method...
 
-Then, we define the actual shutdown process, which *can* take arguments (but doesn't in the case of this example). We can use this to apply any stop conditions (i.e. to make sure a robot stops moving when the node is shut down, for example):
-
-```python
-def shutdown_function(self):
-    print("stopping publisher node at: {}".format(rospy.get_time()))
-```
-
-Then, we define the functionality of the main loop, which will run continuously until the node is shut down:
+The `main_loop()` method contains a `while` loop, allowing it to run continuously until the node is shut down (via the `self.ctrl_c` flag):
 
 ```python
 def main_loop(self):
@@ -129,7 +119,7 @@ def main_loop(self):
         self.rate.sleep()
 ```
 
-Here, we create a publisher message (a simple string in this case), publish it using the `pub` object we created in the initialisation stage, and then use the `rate` object (also created earlier) to make the node "sleep" for as long as required to satisfy the frequency setpoint that we defined earlier.
+Inside the `while` loop we create a publisher message (a simple string in this case), publish it using the `pub` object we created in the initialisation stage, and then use the `rate` object (also created earlier) to then make the node "sleep" for as long as required to satisfy the frequency that we defined earlier.
 
 Finally, the code is actually executed by first performing the standard python `__name__` check, to ensure that the script being run is the main executable (i.e. it has been executed directly, and hasn't been called by another script):
 

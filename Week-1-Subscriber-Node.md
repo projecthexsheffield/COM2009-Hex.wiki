@@ -7,7 +7,7 @@
 Copy **all** of the code below into your `subscriber.py` file.  Then, review the explainer [(below)](#explainer) to understand how this all works.
 
 ```python
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # A simple ROS subscriber node in Python
 
 import rospy
@@ -15,8 +15,8 @@ from std_msgs.msg import String
 
 class Subscriber:
 
-    def callback(self, data):
-        print("Subscriber obtained the following message: \"{}\"".format(data.data))
+    def callback(self, topic_message):
+        print(f"Subscriber obtained the following message: '{topic_message.data}'")
 
     def __init__(self):
         rospy.init_node('subscriber_node', anonymous=True)
@@ -40,7 +40,7 @@ if __name__ == '__main__':
 First, *don't forget the shebang*!
 
 ```python
-#!/usr/bin/env python
+#!/usr/bin/env python3
 ```
 
 As with our publisher node, we need to import the `rospy` client library and the `String` message type from the `std_msgs.msg` library in order to write a Python ROS Node and use the relevant ROS messages:
@@ -59,8 +59,8 @@ class Subscriber:
 Within our class, we firstly create a *callback function*, for the `rospy.Subscriber` method to use later. Within this function, we define what we want to do with the messages that we obtain from the topic we are listening to:
 
 ```python
-def callback(self, data):
-    print("Subscriber obtained the following message: \"{}\"".format(data.data))
+def callback(self, topic_message):
+    print(f"Subscriber obtained the following message: '{topic_message.data}'")
 ```
 
 In this case, we simply want to format the `String` message and print it out to the terminal.

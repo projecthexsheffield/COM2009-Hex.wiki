@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Throughout this course you will be working with the most up-to-date version of ROS1: [ROS Noetic Ninjemys](http://wiki.ros.org/noetic) (or *ROS Noetic* for short). Every version of ROS is tied to a particular version of [the Ubuntu Operating System](https://ubuntu.com/). While it's possible to run ROS on other operating systems (including Windows), we have opted for Ubuntu for stability, reliability and ease! ROS Noetic runs on [Ubuntu 20.04 (Focal Fossa)](https://wiki.ubuntu.com/FocalFossa/ReleaseNotes).
+Throughout this course you will be working with the most up-to-date version of ROS1: [ROS Noetic Ninjemys](http://wiki.ros.org/noetic) (or *"ROS Noetic"* for short). Every version of ROS is tied to a particular version of [the Ubuntu Operating System](https://ubuntu.com/). While it's possible to run ROS on other operating systems (including Windows), we have opted for Ubuntu for stability, reliability and ease! ROS Noetic runs on [Ubuntu 20.04 (Focal Fossa)](https://wiki.ubuntu.com/FocalFossa/ReleaseNotes).
 
 You will therefore interact with ROS using *Linux* and so a basic understanding of how to use Linux would be useful. We will also be programming robots using *Python*, and so a bit of background on how to use this programming language would also help too.
 
