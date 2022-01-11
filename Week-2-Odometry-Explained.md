@@ -2,7 +2,7 @@
 
 #### The `nav_msgs/Odometry` message
 
-We can find out about Odometry messages by running the `rosmsg info` command:
+We can find out about Odometry messages by running `rosmsg info` on the command-line:
 
     $ rosmsg info nav_msgs/Odometry
     
@@ -10,39 +10,16 @@ We can find out about Odometry messages by running the `rosmsg info` command:
 
 <a name="figure" />
 
-![](figures/wk02/rosmsg_info_odometry.png) 
+<p align="center">
+  <img src="figures/wk02/rosmsg_info_odometry.png">
+<p/> 
 
 Like all ROS messages, Odometry messages have a *nested structure*, where in this case we have **4 base elements** (each with different content):
 
-* **header**
-    * seq
-    * stamp
-    * frame_id
-* **child_frame_id**
-* **pose**
-    * pose
-        * position
-            * x
-            * y
-            * z
-        * orientation
-            * x
-            * y
-            * z
-            * w
-    * covariance
-* **twist**
-    * twist
-        * linear
-            * x
-            * y
-            * z
-        * angular
-            * x
-            * y
-            * z
-    * covariance
-
+1. **header**
+1. **child_frame_id**
+1. **pose**
+1. **twist**
 
 As shown in [the figure](#figure), the `rosmsg info` command provides the element *name* after the element *type*. Elements in red are *types* of *ROS message* (which is apparent due to the two-part format separated by a forward slash `/`). The element name then follows this (as shown in green).
 
