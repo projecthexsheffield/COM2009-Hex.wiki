@@ -1,9 +1,18 @@
 # ROS and Linux Basics
 
-*You should be able to complete this week's work within the allotted 2-hour lab session.*
-<!--
-> **Note:** *There are **two** intentional errors planted in this week's lab material!  Can you find them and work out how to fix them?!*
--->
+<p align="center"><em>You should be able to complete the exercises on this page within a two-hour lab session.</em></p>
+
+### Quick Links
+
+* [Exercise 1: Making a ROS robot move](#ex1)
+* [Exercise 2: Exploring a ROS Package](#ex2)
+* [Exercise 3: Visualising the ROS Network](#ex3)
+* [Exercise 4: Exploring ROS Topics and Messages](#ex4)
+* [Exercise 5: Creating your own ROS Package](#ex5)
+* [Exercise 6: Creating a publisher node](#ex6)
+* [Exercise 7: Creating a subscriber node](#ex7)
+* [Exercise 8: Creating a launch file](#ex8)
+
 ## Introduction
 
 In this first week you will learn the basics of ROS and become familiar with some of the key tools and principles of this framework, which will allow you to program robots and work with ROS applications effectively.  For the most part, you will interact with ROS using the *Linux command line* and so you will also become familiar with some key Linux command line tools that will help you.  Finally, you will learn how to create some basic ROS Nodes using Python.
@@ -16,20 +25,6 @@ By the end of this session you will be able to:
 1. Interrogate running ROS applications using key ROS command line tools.
 1. Create a ROS package comprised of multiple nodes and program these nodes (in Python) to communicate with one another using ROS Communication Methods.
 1. Navigate a Linux filesystem and learn how to do various filesystem operations from within a Linux Terminal.
-
-### Quick Links
-
-**Exercises**:
-* [Exercise 1: Making a ROS robot move](#ex1)
-* [Exercise 2: Exploring a ROS Package](#ex2)
-* [Exercise 3: Visualising the ROS Network](#ex3)
-* [Exercise 4: Exploring ROS Topics and Messages](#ex4)
-
-**Tasks**:
-* [Task 1: Creating your own ROS Package](#task1)
-* [Task 2: Creating a publisher node](#task2)
-* [Task 3: Creating a subscriber node](#task3)
-* [Task 4: Creating a launch file](#task4)
 
 ## Packages
 
@@ -216,9 +211,9 @@ We can find out more about the `/cmd_vel` topic by using the `rostopic` *ROS com
 
 1. To finish, shut down any active terminal processes by entering `Ctrl+C` in any that still have processes running (Terminals **1**, **2** and **3**). The associated *Gazebo* and *rqt_graph* windows should close as a result of this too.
 
-<a name="task1" />
+<a name="ex5" />
 
-#### Task 1: Creating your own ROS Package
+#### Exercise 5: Creating your own ROS Package
 
 In a minute or two you will create some simple publisher and subscriber nodes in Python and send messages between them. As we learnt earlier though, ROS applications should be contained within packages and so we need to create a package in order to start creating our own ROS nodes. 
 
@@ -256,9 +251,9 @@ You will have noticed that the `catkin_create_pkg` tool made sure that the essen
 
         [TERMINAL 1] $ catkin build week1_pubsub
 
-<a name="task2" />
+<a name="ex6" />
 
-#### Task 2: Creating a publisher node
+#### Exercise 6: Creating a publisher node
 
 1. Within the `week1_pubsub` package directory, navigate to the `src` folder using the `cd` command.
 1. `touch` is a *Linux command* that we can use to create an empty file. Use this to create an empty file called `publisher.py`, which we will add content to shortly:
@@ -359,9 +354,9 @@ You should then be presented with a list of the available arguments for the `ros
 
         [TERMINAL 3] $ rostopic echo /chatter -n2
 
-<a name="task3" />
+<a name="ex7" />
 
-#### Task 3: Creating a subscriber node
+#### Exercise 7: Creating a subscriber node
 
 You will now create another node to *subscribe* to the `/chatter` topic and access the information that our publisher node is outputting.
 
@@ -383,9 +378,9 @@ You will now create another node to *subscribe* to the `/chatter` topic and acce
 
 At the beginning of this lab session we launched our Gazebo Simulation and the `turtlebot3_teleop_keyboard` node using *launch files* and the `roslaunch` command. This provides a means to launch multiple ROS nodes simultaneously, and we will demonstrate this by building a launch file for the publisher and subscriber nodes that we have just created.
 
-<a name="task4" />
+<a name="ex8" />
 
-#### Task 4: Creating a launch file
+#### Exercise 8: Creating a launch file
 
 1. In **TERMINAL 1**, use `roscd` to navigate to the `week1_pubsub` package directory.
 1. Use the Linux `mkdir` command to **m**a**k**e a new **dir**ectory in the package root folder called `launch`:
