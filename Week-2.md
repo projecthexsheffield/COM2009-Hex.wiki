@@ -187,11 +187,11 @@ In the previous session you learnt how to create a package and build simple node
         [TERMINAL 2] $ touch odom_subscriber.py
 
 1. [In the same way as last week](Week-1#chmod), make this file executable using the Linux `chmod` command.
-1. Launch VS Code inside the `~/catkin_ws/src` directory:
+1. Launch VS Code, pointing it to your home directory again:
 
-        [TERMINAL 2] $ code ~/catkin_ws/src
+        [TERMINAL 2] $ code ~
 
-1. From the file explorer on the left-hand-side of the VS Code window navigate to the `week2_navigation/src` folder and open the `odom_subscriber.py` file that you have just created. Then, copy the [subscriber code from last week](Week-1-Subscriber-Node).
+1. In the VS Code file explorer navigate to the `~/catkin_ws/src/week2_navigation/src` folder and open the `odom_subscriber.py` file that you have just created. Then, copy the [subscriber code from last week](Week-1-Subscriber-Node).
 
 1. Now, edit the code to *subscribe to* and *print out* odometry data to the terminal:
     * You will need to make sure that you are importing the correct message type at the start of your code so that you can work with the Odometry data. In the Week 1 Subscriber we were working with a `String` type message from the `std_msgs` package, whereas this time we need to use an `Odometry` message from the `nav_msgs` package instead. If you need help, have a look at [this explainer](Week-2-Odometry-Explained). 
