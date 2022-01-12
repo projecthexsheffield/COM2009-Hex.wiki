@@ -110,15 +110,19 @@ The command takes two parameters as inputs: `[package name]` is the name of the 
 <a name="package_attributes" />
 
 From the output of `cat` in the step above you should have noticed that the contents of a launch file are contained within a `<launch>` tag:
-    
-    <launch>
-        ... 
-    </launch>
-    
+
+```xml
+<launch>
+  ... 
+</launch>
+```
+
 Within that, we also have (amongst other things) a `<node>` tag which tells ROS exactly what scripts or executables to launch *and* how to launch them:
-    
-    <node pkg="turtlebot3_teleop" type="turtlebot3_teleop_key" name="turtlebot3_teleop_keyboard"  output="screen">
-    </node>
+
+```xml    
+<node pkg="turtlebot3_teleop" type="turtlebot3_teleop_key" name="turtlebot3_teleop_keyboard"  output="screen">
+</node>
+```
 
 The attributes here have the following meaning:
 * __pkg__: The name of the *ROS package* containing the functionality that we want to launch.
@@ -388,10 +392,12 @@ At the beginning of this lab session we launched our Gazebo Simulation and the `
 1. Use the `cd` command to enter the launch folder that you have just created, then use the `touch` command (in the same way as before) to create a new, empty file called `pubsub.launch`.
 1. Open this launch file in VS Code and enter the following text:
 
-        <launch>
-          <node pkg="week1_pubsub" type="publisher.py" name="pub_node"  output="screen">
-          </node>
-        </launch>
+    ```xml
+    <launch>
+      <node pkg="week1_pubsub" type="publisher.py" name="pub_node"  output="screen">
+      </node>
+    </launch>
+    ```
 
 1. Use `roslaunch` to launch this file and test it out as it is (remember: `roslaunch [package name] [launch file]`). If everything looks OK then carry on to the next step.
 1. The launch file that you have just created should launch the `publisher.py` node, but not the `subscriber.py` node.  Add another `<node>` tag to launch the subscriber node as well.

@@ -172,6 +172,7 @@ In the previous session you learnt how to create a package and build simple node
 1. Create a package [in the same way as last week](Week-1#ex5), this time called `week2_navigation`, which depends on the `rospy`, `nav_msgs` and `geometry_msgs` libraries. Use the `catkin_create_pkg` tool as you did last week. Remember to ensure that you are located in the `~/catkin_ws/src/` directory before you do this though:
 
         [TERMINAL 2] $ cd ~/catkin_ws/src/
+        [TERMINAL 2] $ catkin_create_pkg ...
 
 1. Run `catkin build` on this:
 
@@ -249,6 +250,9 @@ You will now create another node to control the motion of your TurtleBot3 by pub
     * The Python node needs to publish `Twist` messages to the `/cmd_vel` topic in order to make the TurtleBot move. Have a look at [this usage example](Week-2-Twist-Example).
     * Remember (as mentioned [earlier](#tb3_max_vels)) that for our robot, the maximum linear velocity (`linear.x`) is 0.26 m/s, and the maximum angular velocity (`angular.z`) is 1.82 rad/s. 
     * Make sure that you code your `shutdownhook()` correctly so that the robot stops moving when the node is shutdown (via `Ctrl+C` in the terminal that launched it).
+
+***Advanced features:***
+
 1. Create a launch file to launch this *and* your `odom_subscriber.py` node simultaneously with a single `roslaunch` command. Refer to the launch file that you created [last week](Week-1#ex8) for a reminder on how to do this.
 
 ## Wrapping Up
@@ -273,5 +277,5 @@ Remember, the work you have done in this WSL-ROS environment today **will not be
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
   <a href="Week-1">&#8592; Week 1: ROS and Linux Basics</a> |
-  <a href="Week-3">Week 3: Odometry-Based Navigation and SLAM &#8594;</a>
+  <a href="Week-3">Week 3: Advanced Navigation and SLAM &#8594;</a>
 </p>
