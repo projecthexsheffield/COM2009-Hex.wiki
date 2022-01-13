@@ -4,19 +4,20 @@
 
 #### The Code
 
-Copy **all** of the code below into your `move_client.py` file.  Then, review the explainer [(below)](#explainer) to understand how this all works.
+Copy **all** of the code below into your `move_client.py` file.  Then, review [the explainer below](#explainer) to understand how this all works.
 
 ```python
 
-#! /usr/bin/env python
+#! /usr/bin/env python3
 
 import rospy
-from com2009_srv_examples.srv import SetBool, SetBoolRequest
+from com2009_msgs.srv import SetBool, SetBoolRequest
 import sys
 
-service_name = '/move_service'
+service_name = "/move_service"
+node_name = "move_service_client"
 
-rospy.init_node('move_service_client')
+rospy.init_node(node_name)
 
 rospy.wait_for_service(service_name)
 
@@ -26,7 +27,7 @@ service_request = SetBoolRequest()
 service_request.request_signal = True
 
 service_response = service(service_request)
-print service_response
+print(service_response)
 ```
 
 <a name="explainer" />
@@ -35,21 +36,22 @@ print service_response
 
 ***DFTS!!*** (*Don't forget the shebang!*):
 ```python
-#! /usr/bin/env python
+#! /usr/bin/env python3
 ```
 
-Again, the first step when building a Python node is to import the `rospy` library so that Python and ROS can interact. This service client will use the `SetBool` service message from the `com2009_srv_examples` package, so we then need to import the full definition of the `SetBool` Service Message, as well as the ***Request*** portion (`SetBoolRequest`), which we will need to use to actually issue a service call. Finally, we import the Python `sys` module for some error handling, which we don't need to worry about too much:
+Again, the first step when building a Python node is to import the `rospy` library so that Python and ROS can interact. This service client will use the `SetBool` service message from the `com2009_msgs` package, so we then need to import the full definition of the `SetBool` Service Message, as well as the ***Request*** portion (`SetBoolRequest`), which we will need to use to actually issue a service call. Finally, we import the Python `sys` module for some error handling, which we don't need to worry about too much:
 
-After the imports we define the service that we want to call and assign this to a variable called `service_name` (we do this for convenience, since we will use this a couple of times):
+After the imports we define the service that we want to call and assign this to a variable called `service_name` (we do this for convenience, since we will use this a couple of times). We also define the node name too and assign this to the variable `node_name`:
 
 ```python
-service_name = '/move_service'
+service_name = "/move_service"
+node_name = "move_service_client"
 ```
 
-Then, we initialise this script as a ROS node and give it an appropriate name:
+Then, we initialise this script as a ROS node, with the name that we defined above:
 
 ```python
-rospy.init_node('move_service_client')
+rospy.init_node(node_name)
 ```
 
 We use the `rospy.wait_for_service()` method to wait until the service that we want to call is actually running:
@@ -58,7 +60,7 @@ We use the `rospy.wait_for_service()` method to wait until the service that we w
 rospy.wait_for_service(service_name)
 ```
 
-Once it *is* running, we create a connection to it, and specify the service message type so that the `rospy.ServiceProxy` can process the messages appropriately:
+Once it *is* running, we create a connection to it and specify the service message type so that the `rospy.ServiceProxy` can process the messages appropriately:
 
 ```python
 service = rospy.ServiceProxy(service_name, SetBool)
@@ -71,20 +73,20 @@ service_request = SetBoolRequest()
 service_request.request_signal = True
 ```
 
-> **Remember:** *Using `rossrv show` on this service message in a terminal gives us the following:*
+> **Remember:** *Using `rossrv info` on this service message in a terminal gives us the following:*
 
-    $ rossrv show com2009_srv_examples/SetBool:
+    $ rossrv info com2009_msgs/SetBool:
 
     bool request_signal
     ---
     bool response_signal
     string response_message
 
-Finally, we use the `rospy.ServiceProxy` instance that we created earlier (and assigned to the variable `service`) to actually send the `service_request` message to the service and obtain a response back from the Server. To finish off, we print the response to the terminal to give the user some feedback:
+Finally, we use the `rospy.ServiceProxy` instance that we created earlier (which was assigned to the variable `service`) to actually send the `service_request` message to the service and obtain a response back from the Server. To finish off, we print the response to the terminal to give the user some feedback:
 
 ```python
 service_response = service(service_request)
-print service_response
+print(service_response)
 ```
 
 Job done.
