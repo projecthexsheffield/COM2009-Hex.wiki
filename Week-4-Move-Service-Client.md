@@ -7,7 +7,6 @@
 Copy **all** of the code below into your `move_client.py` file.  Then, review [the explainer below](#explainer) to understand how this all works.
 
 ```python
-
 #! /usr/bin/env python3
 
 import rospy

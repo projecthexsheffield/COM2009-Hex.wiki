@@ -495,7 +495,6 @@ Remember to save the work you have done here today by running the `rosbackup` sc
 
     $ rosbackup.sh
 
-
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
   <a href="Week-4">&#8592; Week 4: ROS Services</a> |

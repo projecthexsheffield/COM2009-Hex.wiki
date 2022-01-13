@@ -4,14 +4,14 @@
 
 ### Quick Links
 
-* [Exercise 1: Creating a Service *Server* in Python and Calling it from the command-line](#ex1)
+* [Exercise 1: Creating a Service *Server* in Python and calling it from the command-line](#ex1)
 * [Exercise 2: Creating a Python Service *Client* Node](#ex2)
-* [Exercise 3: Making and Calling your own Service](#ex3)
-* [Exercise 4: Approaching an Object using Closed-Loop Control](#ex4)
+* [Exercise 3: Making and calling your own Service](#ex3)
+* [Exercise 4: Approaching an object using a Service and closed-loop control](#ex4)
 
 ## Introduction
 
-In this session you will learn about another method that can be used to transmit data and information and invoke actions across a ROS Network using ROS *Services*. You will learn how ROS Services can be used in combination with the standard publisher/subscriber principles that you already know about to control a robot more effectively for certain actions or operations.
+In this session you will learn about another communication method that can be used to transmit data/information and invoke actions across a ROS Network: ROS *Services*. You will learn how ROS Services can be used in combination with the standard publisher/subscriber principles that you already know about to control a robot more effectively for certain actions or operations.
 
 ### Intended Learning Outcomes
 
@@ -78,7 +78,7 @@ You will explore how all this works in the next two exercises, where you will cr
 
 <a name="ex1" />
 
-#### Exercise 1: Creating a Service *Server* in Python and Calling it from the command-line
+#### Exercise 1: Creating a Service *Server* in Python and calling it from the command-line
 
 To start with, let's set up a service and learn how to make a call to it from the command-line to give you an idea of how this all works and why it might be useful.
 
@@ -90,6 +90,14 @@ To start with, let's set up a service and learn how to make a call to it from th
     1. Create the `week4_services` package and define `rospy`, `geometry_msgs` and `com2009_msgs` as dependencies:
             
             [TERMINAL 2] $ catkin_create_pkg week4_services rospy geometry_msgs com2009_msgs
+
+    1. Run `catkin build` on the package:
+
+            [TERMINAL 2] $ catkin build week4_services
+
+    1. And then re-source your environment:
+
+            [TERMINAL 2] $ src
             
 1. Then, navigate to the package `src` folder that should have just been created:
     
@@ -139,7 +147,7 @@ To start with, let's set up a service and learn how to make a call to it from th
 
 1. We can now call this service from the command-line using the `rosservice` command again.  The autocomplete functionality in the terminal can help us format this message correctly.  Type the following text followed by a space and two tabs as illustrated:
 
-        [TERMINAL 3] rosservice call /move_service[SPACE][TAB][TAB]
+        [TERMINAL 3] rosservice call /move_service[SPACE][TAB]
     
     which should autocomplete the rest of the command for us:
     
@@ -174,7 +182,7 @@ In the previous exercise we used `rosservice list` to identify all the services 
     $ rosservice info /move_service:
     
     Node: /move_service_server
-    URI: [not important]
+    URI: #####
     Type: com2009_msgs/SetBool
     Args: request_signal
 
@@ -228,7 +236,7 @@ As well as calling a service from the *command-line* we can also build Python no
 
 <a name="ex3" />
 
-#### Exercise 3: Making and Calling your own Service
+#### Exercise 3: Making and calling your own Service
 
 In this exercise you will create your own service Server to make the TurtleBot3 perform a specific movement for a given amount of time and then stop.
 
@@ -298,7 +306,7 @@ Once you are happy with this, right click on the object and select "Delete" to r
 
 <a name="ex4" />
 
-#### Exercise 4: Approaching an Object using Closed-Loop Control
+#### Exercise 4: Approaching an object using a Service and closed-loop control
 
 For this exercise you will build another Python *Server* node which must perform the following tasks:
 
@@ -308,6 +316,7 @@ For this exercise you will build another Python *Server* node which must perform
     1. The speed (in m/s) at which to approach the object.
     1. The distance (in meters) at which the robot must stop in front of the object.
 1. A service message called `com2009_msgs/Approach` is available for you to use for this exercise. Use this to build your service server. Remember, you can find out more about this message using `rossrv info`.
+1. You haven't really had to work with the LiDAR data published to the `/scan` topic yet, so you might want to consider [this suggested approach for building a `/scan` callback function](Week-4-Scan-Callback-Function).
 
 > **Note:** *You should use a class structure in your Python code here.  Consider the design of the [subscriber node from Week 1](Week-1-Subscriber-Node) or the [odometry-based navigation (`move_square`) node from Week 3](Week-3-Move-Square-Template) to give you an idea of how to approach this.*
 
