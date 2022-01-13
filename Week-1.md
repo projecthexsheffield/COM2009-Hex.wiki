@@ -49,7 +49,7 @@ ROS applications are organised into *packages*.  ROS packages are collections of
 
 1. With your Gazebo Simulation up and running, return to the terminal application and open up a new Ubuntu terminal instance (**TERMINAL 2**) by pressing the *New Tab* button: 
     
-    <p align="center">UPDATE:<br />
+    <p align="center">
       <img src="figures/wk01/wt_new_tab.png">
     </p>
     
@@ -79,7 +79,7 @@ The command takes two parameters as inputs: `{package name}` is the name of the 
 
     The terminal prompt should have changed to illustrate where on the filesystem the `roscd` command has just taken you:
     
-    <p align="center" >UPDATE:<br />
+    <p align="center" >
       <img src="figures/wk01/tb3_teleop_dir.png">
     </p>
     
@@ -288,13 +288,15 @@ You will have noticed that the `catkin_create_pkg` tool made sure that the essen
     
     We have now granted permission for the file to be e**X**ecuted too. Job done!
     
-1. We now need to open this file to edit it. As discussed on [the Getting Started page (TODO)](), we will be using Visual Studio Code as our IDE for this work, so launch this now from the command line by typing:
+1. We now need to open this file to edit it. As discussed on [the Getting Started page](Getting-Started#vscode), we will be using Visual Studio Code as our IDE for this work, so launch this now from the command line by typing:
 
         [TERMINAL 1] $ code ~
     
     (Remember that `~` is an alias for your home directory (`/home/student/`), and so the above command tells VS Code to launch inside this directory so that you can use the VS Code file explorer to browse all the files and folders within it).
 
-1. Once VS Code launches you should see a file explorer pane on the left-hand-side of the app (use the `Ctrl+Shift+E` keyboard shortcut to launch the file explorer if it's not visible). Use the file explorer to navigate to your `week1_pubsub` package directory (`~/catkin_ws/src/week1_pubsub/`), locate the `publisher.py` file that you have just created in the `/week1_pubsub/src/` folder and click on the file to open it.
+1. Once VS Code launches ***[make sure that the "Remote - WSL" VS Code extension is enabled](Getting-Started#remote_wsl)!!***
+
+1. You should see a file explorer pane on the left-hand-side of the app (use the `Ctrl+Shift+E` keyboard shortcut to launch the file explorer if it's not visible). Use the file explorer to navigate to your `week1_pubsub` package directory (`~/catkin_ws/src/week1_pubsub/`), locate the `publisher.py` file that you have just created in the `/week1_pubsub/src/` folder and click on the file to open it. 
 
 1. Once opened, copy the code provided [here](Week-1-Publisher-Node) into the empty file and save it.
     
@@ -332,7 +334,7 @@ We can use the *autocomplete functionality* of the Linux terminal to provide us 
 
 You should then be presented with a list of the available arguments for the `rostopic` command:
 
-<p align="center">UPDATE:<br />
+<p align="center">
   <img src="figures/wk01/rostopic_autocomplete.png">
 </p>
     
@@ -368,7 +370,7 @@ You will now create another node to *subscribe* to the `/chatter` topic and acce
 
 1. Use `rosrun` (remember: `rosrun {package name} {script name}`) to run your newly created `subscriber.py` node. If your publisher and subscriber nodes are working correctly you should see an output like this:
     
-    <p align="center">UPDATE:<br />
+    <p align="center">CHANGE TO GIF<br />
       <img src="figures/wk01/subscriber_output.png">
     </p>
 

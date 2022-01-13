@@ -4,13 +4,13 @@
 
 This Wiki contains the material for a six-week practical lab course designed (primarily) for the University of Sheffield COM2009/3009 Robotics module. If you are a Computer Science Student taking the COM2009/3009 course then "Hello!" These labs will be led by Tom Howard (the author) and I look forward to meeting you. If you are here as part of another University of Sheffield course, or just to learn about ROS independently, then that's great too... "Welcome!" This material is split into a series of week-by-week exercises, designed to be completed *in simulation* over six two-hour lab sessions.
 
-You can navigate this Wiki via the contents page to the right, where you will find links to the week-by-week lab content listed under the **Weekly Schedule** heading. There are also links at the bottom of each page to direct you to the next page (or the previous one, if you want to go back).
+You can navigate this Wiki via the contents page to the right, where you will find links to the week-by-week lab content listed under the **Course Schedule** heading. There are also links at the bottom of each page to direct you to the next page (or the previous one, if you want to go back).
 
-Through this Wiki you will learn how to use [ROS (the *Robot Operating System*)](https://www.ros.org/) to program robots. You will learn how to do this in simulation first, but everything you will learn is directly applicable to real robots too, and so there is also [a further section of this Wiki (TODO)]() dedicated to applying your new-found ROS knowledge to the *real TurtleBot3 Waffle Robots* that we have here in [The Diamond](https://www.sheffield.ac.uk/engineering/diamond). 
+Through this Wiki you will learn how to use [ROS (the *Robot Operating System*)](https://www.ros.org/) to program robots. You will learn how to do this in simulation first, but everything you will learn is directly applicable to real robots too, and so there is also [a further section of this Wiki](Coming-Soon) dedicated to applying your new-found ROS knowledge to the *real TurtleBot3 Waffle Robots* that we have here in [The Diamond](https://www.sheffield.ac.uk/engineering/diamond). 
 
 ## The Simulation Environment
 
-As discussed above, you will work with ROS *in simulation* over the six-week lab course. This is available on all University Computers in The Diamond, as well as some remote-access machines available via the [University Remote Desktop Service](https://students.sheffield.ac.uk/it-services/remote-study/desktop) too. Finally, there are also options for installing this on your own personal machine too. Please make sure that you have a look at the [Getting Started](Getting-Started) page for more information on how to access or set up the environment.
+As discussed above, you will work with ROS *in simulation* over this six-week lab course and we have created a *custom ROS Simulation Environment* designed specifically for this course. This is available on all University Computers in The Diamond, as well as some remote-access machines available via the [University Remote Desktop Service](https://students.sheffield.ac.uk/it-services/remote-study/desktop) too. <!--Finally, there are also options for installing this on your own personal machine too.--> Please make sure that you have a look at the [Getting Started](Getting-Started) page for more information on how to access this<!--or set up the environment-->.
 
 <a name="tb3" />
 
@@ -58,6 +58,7 @@ We recommend that you have a look at this book to learn more about the concepts 
 
 In addition to the book mentioned above, this course material has been informed by a range of other (mostly free and open-access) resources too. We recommend you check out some of these as well, if you would like to dig a little deeper:
 * [The Official ROS Tutorials](http://wiki.ros.org/ROS/Tutorials).
+* [The Gaitech Online ROS Tutorials](https://edu.gaitech.hk/index.html).
 * *"What Is ROS?"* and other blogs from the [Robotics Back-End](https://roboticsbackend.com/what-is-ros/).
 * Another excellent (and free) eBook: [A Gentle Introduction to ROS](https://www.cse.sc.edu/~jokane/agitr/) by Jason M. O'Kane.
 * The huge range of online ROS courses provided by [The Construct](https://www.theconstructsim.com/for-individuals/).

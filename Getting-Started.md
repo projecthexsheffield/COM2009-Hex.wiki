@@ -10,38 +10,6 @@ We therefore recommend that you have a look at the following free online courses
 * [Linux for Robotics](https://www.theconstructsim.com/robotigniteacademy_learnros/ros-courses-library/linux-for-robotics/) (up to "Unit 2 - Linux Essentials" at least).
 * [Python for Robotics](https://www.theconstructsim.com/robotigniteacademy_learnros/ros-courses-library/python-robotics/).
 
-<a name="vscode" />
-
-## Configuring Visual Studio Code
-
-*Visual Studio Code* should be installed on all of the University of Sheffield Managed Desktop Computers in the Diamond Building. This is a great *Integrated Development Environment (IDE)* that will help us with all the Python programming that we will do throughout this course. It's important that it is set up correctly though, in order for it to work properly for what we will be doing. Essentially, we need to make sure that an additional extension is installed, so follow the steps below ***now*** to get this up and running ***before you proceed with anything else on this page***! 
-
-Once you are logged in to a University Managed Desktop Machine with WSL-ROS installed, click the Windows Start Menu button ![](figures/gs/win_start_button.png), start typing `"vscode"` and then click on the application shortcut that should appear:
-
-<p align="center">
-  <img src="figures/gs/win_menu_vscode.png" >
-</p>
-
-Once launched, click on the "Extensions" menu in the left-hand menu pane, or use the `Ctrl+Shift+X` keyboard shortcut: 
-
-<p align="center">
-  <img src="figures/gs/vscode_ext_list.png" >
-</p>
-
-In the search bar (where is says "Search Extensions in Marketplace") type `"remote"`, find the "Remote - WSL" extension in the list and then click the blue "Install" button next to it:
-
-<p align="center">
-  <img src="figures/gs/vscode_ext_remote-wsl_install.png" >
-</p>
-
-Once installed, you should see a page similar to the one below (it should state that "This extension is enabled globally"):
-
-<p align="center">
-  <img src="figures/gs/vscode_ext_remote-wsl_installed.png" >
-</p>
-
-Close down Visual Studio Code (we'll open it up again later from inside our ***WSL-ROS Environment***).
-
 ## The WSL-ROS Environment
 
 For this course we have created a custom ROS and Ubuntu 20.04 environment which runs as a virtual machine on Windows, using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/). Throughout this Wiki we refer to this as the "WSL-ROS Environment" or **"WSL-ROS"**.
@@ -56,7 +24,7 @@ Each time you launch WSL-ROS on an applicable University Machine the WSL-ROS env
 
 ### Launching the WSL-ROS Environment for the first time
 
-Click the Windows Start Menu button ![](figures/gs/win_start_button.png), start typing `"wsl-ros"` and click on the application shortcut that should then appear:
+Click the Windows Start Menu button ![](figures/gs/win_start_button.png), start typing `"wsl-ros"` and click on the application shortcut that should then appear in the list:
 
 <a name="wsl_ros_shortcut" />
 
@@ -119,18 +87,16 @@ This will create an archive of your [Linux Home Directory](#home_dir) and save i
 To make things a little easier, when you launch a fresh WSL-ROS Environment the system will check to see if a backup file already exists from a previous session. If it does, then the system will ask you if you want to restore it straight away:
 
 <p align="center">
-  TODO
+  <img src="figures/gs/wt_restore_prompt.png">
 </p>
 
 Enter `Y` to restore your data from your backup file, or `N` to leave the backup file alone and work from fresh (where none of your previous work will be available in the environment). 
-
-To help you out further, we will also remind you about backing up and restoring your work at the start and end of each of the lab sessions too!   
 
 ## A Quick Introduction to the Linux Terminal
 
 As explained earlier, you will be working extensively with the Linux Terminal throughout this lab course. An idle WSL-ROS terminal instance will look like this:
 
-<p align="center" >UPDATE:<br />
+<p align="center" >
   <img src="figures/gs/linux_terminal.png">
 </p>
 
@@ -142,6 +108,61 @@ Here, the presence of the `$` symbol indicates that the terminal is ready to acc
 * Text to the right of the `:` tells us where in the Linux Filesystem we are currently located (`~` means *"The Home Directory"*, which is shorthand for the path: `/home/student/`).
 
 If you don't see the `$` symbol, then this means that the terminal is actively running a command or process. To stop any running process enter `Ctrl+C` simultaneously on your keyboard.
+
+<a name="vscode" />
+
+## Configuring Visual Studio Code
+
+*Visual Studio Code* should be installed on all of the University of Sheffield Managed Desktop Computers in the Diamond Building. This is a great *Integrated Development Environment (IDE)* that will help us with all the Python programming that we will do throughout this course. It's important that it is set up correctly though, in order for it to work properly for what we will be doing. Essentially, we need to make sure that an additional extension is installed, so follow the steps below ***now*** to get this up and running ***before you start on any of the lab material***! 
+
+1. With the WSL-ROS environment up and running, enter the following in the terminal to launch VS Code:
+
+        code ~
+
+1. Once VS Code launches, you may be presented with a popup like the one below:
+
+    <p align="center">
+      <img width=800 src="figures/gs/vscode_trust_dialog1.png">
+    </p>
+
+    Click the checkbox and then click the blue "Yes, I trust the authors" button.
+
+1. In the left-hand toolbar click the "Extensions" icon (or use the `Ctrl+Shift+X` keyboard shortcut):
+
+    <p align="center">
+      <img width=600 src="figures/gs/vscode_extensions_icon.png" >
+    </p>
+
+1. In the search bar (where is says "Search Extensions in Marketplace") type `"remote"`, find the "Remote - WSL" extension in the list and then click the blue "Install" button next to it:
+
+    <p align="center">
+      <img width=600 src="figures/gs/vscode_remotewsl_install.png" >
+    </p>
+
+    Once installed, you should see a page similar to the one below (it should state that "This extension is enabled globally"):
+
+    <p align="center">
+      <img width=600 src="figures/gs/vscode_remotewsl_installed.png" >
+    </p>
+
+1. Now, close down Visual Studio Code and launch it again by typing `code ~` in the terminal as you did before. You should be presented with a trust popup again, which should now list the directory in question as: `/home/student [WSL: WSL-ROS]`. 
+
+    <p align="center">
+      <img src="figures/gs/vscode_trust_dialog2.png">
+    </p>
+
+    Once again, tick the check box and click on the blue "Yes, I trust the authors" button.
+
+    <a name="remote_wsl" />
+
+1. The Remote-WSL extension has now been enabled, and you should ensure that this is always the case, every time you launch VS Code from a WSL-ROS terminal instance. To confirm that the extension is running, a green box should be visible in the bottom-left-hand corner of the application window, as shown below:
+
+    <p align="center">
+      <img src="figures/gs/vscode_remotewsl_enabled.png"><br />
+      <strong><em>Make sure that this is always the case!</em></strong>
+    </p>
+
+1. You can close VS Code down again now, we'll launch it again as soon as we need it on the Week 1 page.
 
 <a name="rdp" />
 
