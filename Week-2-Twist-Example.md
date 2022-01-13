@@ -10,7 +10,7 @@ from geometry_msgs.msg import Twist
 Then, we create an instance of a `rospy.Publisher()` and assign it to an object called `pub`. When we create the object we tell the `Publisher()` method which topic we want to publish this message to (via the first input argument), and also that we will be publishing a message of the `Twist` type (the second input argument):
 
 ```python
-pub = rospy.Publisher([topic name], Twist, queue_size=[a queue size])
+pub = rospy.Publisher({topic name}, Twist, queue_size={a queue size})
 ```
 
 We can then create a `Twist()` message instance and assign it to an object called `vel_cmd`:

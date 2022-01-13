@@ -63,9 +63,9 @@ ROS applications are organised into *packages*.  ROS packages are collections of
 
 You have so far launched two separate ROS applications using the `roslaunch` command. `roslaunch` is one way to launch ROS programs.  As you should have observed from the above examples, we use this command in the following way:
 
-    roslaunch [package name] [launch file]
+    roslaunch {package name} {launch file}
 
-The command takes two parameters as inputs: `[package name]` is the name of the *ROS package* that contains the functionality that we want to execute and `[launch file]` is a file within that package that tells ROS exactly what functionality within the package we want to launch.
+The command takes two parameters as inputs: `{package name}` is the name of the *ROS package* that contains the functionality that we want to execute and `{launch file}` is a file within that package that tells ROS exactly what functionality within the package we want to launch.
 
 <a name="ex2" />
 
@@ -266,7 +266,7 @@ You will have noticed that the `catkin_create_pkg` tool made sure that the essen
 
     <a name="chmod" />
 
-1. Because we want to be able to run (or *execute*) this script, we will need to set the correct file permissions to allow us to do so. To do this, we can use the Linux `chmod` command in the following way: `chmod +x [name of the python script]`. First though have a look at the file as it is using `ls` again, but this time with an additional option:
+1. Because we want to be able to run (or *execute*) this script, we will need to set the correct file permissions to allow us to do so. To do this, we can use the Linux `chmod` command in the following way: `chmod +x {name of the python script}`. First though have a look at the file as it is using `ls` again, but this time with an additional option:
 
         [TERMINAL 1] $ ls -lF  
     
@@ -304,7 +304,7 @@ You will have noticed that the `catkin_create_pkg` tool made sure that the essen
 
         [TERMINAL 1] $ roscore
         
-1. Then, in **TERMINAL 2**, use `rosrun` to execute the `publisher.py` script that you have just created by providing the relevant information to the `rosrun` command as follows: `rosrun [package name] [script name]`
+1. Then, in **TERMINAL 2**, use `rosrun` to execute the `publisher.py` script that you have just created by providing the relevant information to the `rosrun` command as follows: `rosrun {package name} {script name}`
     
     If you see a message in the terminal similar to the following then the node has been launched successfully:
         
@@ -336,13 +336,13 @@ You should then be presented with a list of the available arguments for the `ros
   <img src="figures/wk01/rostopic_autocomplete.png">
 </p>
     
-* `rostopic hz [topic name]` provides information on the frequency (in Hz) at which messages are being published to a topic:
+* `rostopic hz {topic name}` provides information on the frequency (in Hz) at which messages are being published to a topic:
 
         [TERMINAL 3] $ rostopic hz /chatter
 
     This should tell us that our publisher node is publishing messages to the `/chatter` topic at (or close to) 10 Hz, which is exactly what we ask for in the `publisher.py` file (in the `__init__` part of our `Publisher` class). Press `Ctrl+C` to stop this command.
 
-* `rostopic echo [topic name]` shows the messages being published to a topic:
+* `rostopic echo {topic name}` shows the messages being published to a topic:
 
         [TERMINAL 3] $ rostopic echo /chatter
 
@@ -366,7 +366,7 @@ You will now create another node to *subscribe* to the `/chatter` topic and acce
 1. Use the same procedure as before to create a new empty Python file called `subscriber.py` and make it executable.
 1. Then, open the newly created `subscriber.py` file in VS Code, paste in the code provided [here](Week-1-Subscriber-Node) and save it.  *Once again, it's important that you understand how this code works, so make sure you read [the explainer](Week-1-Subscriber-Node#explainer).*
 
-1. Use `rosrun` (remember: `rosrun [package name] [script name]`) to run your newly created `subscriber.py` node. If your publisher and subscriber nodes are working correctly you should see an output like this:
+1. Use `rosrun` (remember: `rosrun {package name} {script name}`) to run your newly created `subscriber.py` node. If your publisher and subscriber nodes are working correctly you should see an output like this:
     
     <p align="center">UPDATE:<br />
       <img src="figures/wk01/subscriber_output.png">
@@ -399,7 +399,7 @@ At the beginning of this lab session we launched our Gazebo Simulation and the `
     </launch>
     ```
 
-1. Use `roslaunch` to launch this file and test it out as it is (remember: `roslaunch [package name] [launch file]`). If everything looks OK then carry on to the next step.
+1. Use `roslaunch` to launch this file and test it out as it is (remember: `roslaunch {package name} {launch file}`). If everything looks OK then carry on to the next step.
 1. The launch file that you have just created should launch the `publisher.py` node, but not the `subscriber.py` node.  Add another `<node>` tag to launch the subscriber node as well.
 1. The publisher and subscriber nodes and the *ROS Master* can now all be launched with the `roslaunch` command and the `pubsub.launch` file that you have now created.  
 1. Launch this in **TERMINAL 1** and then use `$ rosnode list` in **TERMINAL 2** to check that it all works correctly.
@@ -430,9 +430,9 @@ We have also learnt how to work in the Linux Terminal and navigate a Linux files
 * `pwd`: prints the path of the current working directory to show you which directory you're currently located in.
 * `ls`: lists the files in the current directory.
 * `cd`: change directory to move around the file system.
-* `mkdir`: make a new directory (`mkdir [new_folder]`).
+* `mkdir`: make a new directory (`mkdir {new_folder}`).
 * `cat`: show the contents of a file.
-* `chmod`: modify file permissions (i.e. to add execute permissions to a file for all users: `chmod +x [file]`).
+* `chmod`: modify file permissions (i.e. to add execute permissions to a file for all users: `chmod +x {file}`).
 * `touch`: create a file without any content.
 
 Finally, we have learnt how to create basic ROS nodes in Python to both publish and subscribe to ROS topics using standard ROS messages.

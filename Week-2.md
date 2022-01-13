@@ -214,9 +214,11 @@ In the previous session you learnt how to create a package and build simple node
 
 > **Note:** *Make sure that you have stopped the `turtlebot3_teleop` node running in **TERMINAL 3** (by entering `Ctrl+C`) before starting this exercise.*
 
+<a name="rostopic_pub" />
+
 We can use the `rostopic pub` command to *publish* data to a topic from a terminal by using the command in the following way:
 
-    rostopic pub [topic_name] [message_type] [data]
+    rostopic pub {topic_name} {message_type} {data}
 
 As we discovered earlier, the `/cmd_vel` topic is expecting *linear* and *angular* data, each with an `x`, `y` and `z` component. We can get further help with formatting this message by using the autocomplete functionality within the terminal. *Type* the following into **TERMINAL 3** (copying and pasting won't work):
 

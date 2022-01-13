@@ -38,7 +38,7 @@ from nav_msgs.msg import Odometry
 When you set up a `rospy.Subscriber` you need to tell it the name of the topic that the odometry data is being published to, and you also need to then supply the Odometry message *type* that you have just imported, so that the `rospy.Subscriber` knows how to process the topic data.
 
 ```python
-subscriber_object = rospy.Subscriber("[odometry topic]", Odometry, callback_function)
+subscriber_object = rospy.Subscriber("{odometry topic}", Odometry, callback_function)
 ```
 
 In addition to this you also need to supply the name of a function that **must be defined *earlier* in the Python code** and which *does something* with the message data. In this case, we point it to a function called `callback_function`.
@@ -49,7 +49,7 @@ The `callback_function` is the function within which you will process the odomet
 def callback_function(odom_data):
 ```
 
-The function can take only **one input parameter**, in this case we are calling it `odom_data`. This is where the `rospy.Subscriber` instance that we set up earlier will put the data that it obtains from the `"[odometry topic]"` whenever new topic data is published.
+The function can take only **one input parameter**, in this case we are calling it `odom_data`. This is where the `rospy.Subscriber` instance that we set up earlier will put the data that it obtains from the `"{odometry topic}"` whenever new topic data is published.
 
 > **Note:** *If you are building this within a Python Class (like we did in [the subscriber example from Week 1](Week-1-Subscriber-Node)), then don't forget to include a `self` parameter before the `odom_data` input. This is an essential part of a [class instance method](https://realpython.com/instance-class-and-static-methods-demystified/#instance-methods), and the function itself still has only one real input parameter for the `rospy.Subscriber` instance to use:*
 
