@@ -4,38 +4,41 @@
 
 #### The Code
 
-Copy **all** of the code below into your `object_detection.py` file.  Then, review the explainer [(below)](#explainer) to understand how this all works.
+Copy **all** of the code below into your `object_detection.py` file.  Then, review [the explainer below](#explainer) to understand how this all works.
 
 ```python
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import rospy
-import os
+from pathlib import Path
 
 import cv2
 from cv_bridge import CvBridge, CvBridgeError
 
 from sensor_msgs.msg import Image
 
-node_name = "object_detection_exercise"
+node_name = "object_detection_node"
 rospy.init_node(node_name)
-print("Launched the '{}' node. Currently waiting for an image...".format(node_name))
+print(f"Launched the '{node_name}' node. Currently waiting for an image...")
 rate = rospy.Rate(5)
+
+base_image_path = Path("/home/student/myrosdata/week6_images")
+base_image_path.mkdir(parents=True, exist_ok=True)
 
 cvbridge_interface = CvBridge()
 
 waiting_for_image = True
 
 def show_and_save_image(img, img_name):
-    base_image_path = "/home/student/myrosdata/week6_images"
-    full_image_path = os.path.join(base_image_path, "{}.jpg".format(img_name))
+    full_image_path = base_image_path.joinpath(f"{img_name}.jpg")
 
     cv2.imshow(img_name, img)
     cv2.waitKey(0)
 
-    cv2.imwrite(full_image_path, img)
-    print("Saved an image to '{}'\nimage dims = {}x{}px\nfile size = {} bytes".format(full_image_path, 
-            img.shape[0], img.shape[1], os.path.getsize(full_image_path)))
+    cv2.imwrite(str(full_image_path), img)
+    print(f"Saved an image to '{full_image_path}'\n"
+        f"image dims = {img.shape[0]}x{img.shape[1]}px\n"
+        f"file size = {full_image_path.stat().st_size} bytes")
 
 def camera_cb(img_data):
     global waiting_for_image  
@@ -47,7 +50,7 @@ def camera_cb(img_data):
     if waiting_for_image == True:
         height, width, channels = cv_img.shape
 
-        print("Obtained an image of height {}px and width {}px.".format(height, width))
+        print(f"Obtained an image of height {height}px and width {width}px.")
 
         show_and_save_image(cv_img, img_name = "step1_original")
 
@@ -71,7 +74,7 @@ First, let's have a look at the Python libraries that we are importing for this 
 
 ```python
 import rospy
-import os
+from pathlib import Path
 
 import cv2
 from cv_bridge import CvBridge, CvBridgeError
@@ -79,20 +82,27 @@ from cv_bridge import CvBridge, CvBridgeError
 from sensor_msgs.msg import Image
 ```
 
-Of course, we always need to import `rospy` so that Python can work with ROS.  What we are also importing here is the standard Python `os` library, to allow us to do some filesystem operations.  Then, we are importing the OpenCV library for Python (remember the Python API [that we talked about earlier](Week-6#opencv)), which is called `cv2`, and *also* that ROS-to-OpenCV bridge interface that we talked about earlier too: `cv_bridge`.  From this, we are importing the `CvBridge` and `CvBridgeError` classes from the `cv_bridge` library specifically.
+Of course, we always need to import `rospy` so that Python can work with ROS.  What we are also importing here is the Python `Path` class from [the `pathlib` module](https://docs.python.org/3/library/pathlib.html), which will be used to do a few file operations.  Then, we are importing the OpenCV library for Python (remember the Python API [that we talked about earlier](Week-6#opencv)), which is called `cv2`, and *also* that ROS-to-OpenCV bridge interface that we talked about earlier too: `cv_bridge`.  From this, we are importing the `CvBridge` and `CvBridgeError` classes from the `cv_bridge` library specifically.
 
 Finally, we need to subscribe to an image topic in order to obtain the messages being published to it.  We've already identified the *type* of message that is published to the `/camera/rgb/image_raw` topic that we are interested in, so we import that message type here, from the `sensor_msgs` package, so that we can build a subscriber to the topic (*using* this message type) later.
 
 To start with we are doing a number of initialisations that should be very familiar to you by now:
-1. Give our node a name
-1. Initialise the node (i.e. register it on the ROS network using `rospy.init_node()`)
+1. Give our node a name.
+1. Initialise the node (i.e. register it on the ROS network using `rospy.init_node()`).
 1. Specify a rate at which we want the node to run:
 
 ```python
-node_name = "object_detection_exercise"
+node_name = "object_detection_node"
 rospy.init_node(node_name)
-print("Launched the '{}' node. Currently waiting for an image...".format(node_name))
+print(f"Launched the '{node_name}' node. Currently waiting for an image...")
 rate = rospy.Rate(5)
+```
+
+Then, we define a filesystem location that we will use to save images to. We use the Pathlib `Path.mkdir()` method to create this directory, if it doesn't exist already.
+
+```python
+base_image_path = Path("/home/student/myrosdata/week6_images")
+base_image_path.mkdir(parents=True, exist_ok=True)
 ```
 
 Next, we are creating an instance of the `CvBridge` class that we imported earlier, and which we will use later on to convert ROS image data into a format that OpenCV can use.  We're then also creating a flag to indicate whether the node has obtained an image yet or not.  For this exercise, we only want to obtain a single image, so we will set the `waiting_for_image` flag to `False` in our camera callback function once an image has been obtained, to avoid capturing any more:
@@ -146,7 +156,7 @@ def camera_cb(img_data):
     if waiting_for_image == True:
         height, width, channels = cv_img.shape
 
-        print("Obtained an image of height {}px and width {}px.".format(height, width))
+        print(f"Obtained an image of height {height}px and width {width}px.")
 
         show_and_save_image(cv_img, img_name = "step1_original")
 
@@ -168,21 +178,20 @@ Finally, let's talk about the `show_and_save_image()` function, and see what is 
 
 ```python
 def show_and_save_image(img, img_name):
-    base_image_path = "/home/student/myrosdata/week6_images"
-    full_image_path = os.path.join(base_image_path, "{}.jpg".format(img_name))
+    full_image_path = base_image_path.joinpath(f"{img_name}.jpg")
 
     cv2.imshow(img_name, img)
     cv2.waitKey(0)
 
-    cv2.imwrite(full_image_path, img)
-    print("Saved an image to '{}'\nimage dims = {}x{}px\nfile size = {} bytes".format(full_image_path, 
-            img.shape[0], img.shape[1], os.path.getsize(full_image_path)))
+    cv2.imwrite(str(full_image_path), img)
+    print(f"Saved an image to '{full_image_path}'\n"
+        f"image dims = {img.shape[0]}x{img.shape[1]}px\n"
+        f"file size = {full_image_path.stat().st_size} bytes")
 ```
 
 Essentially, what we are doing here is:
-1. Creating a reference to a filesystem location where we want to save some images: `base_image_path`.
-1. Constructing a full file path for an image (using the `os.path.join()` method) from:
-    1. The `base_image_path` that we defined in the step above and 
+1. Constructing a full file path for an image (using the `Path.joinpath()` method) from:
+    1. The `base_image_path` that we defined earlier and 
     1. An image name that is passed into this function via the `img_name` argument.
 
     We'll use this to save the file to our filesystem later on.

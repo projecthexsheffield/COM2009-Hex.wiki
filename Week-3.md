@@ -84,6 +84,8 @@ Last week you also learnt about [Robot Odometry](Week-2#odometry), which is publ
 
 After following a square motion path twice, your robot should now have stopped in the same place as it started. **Is this the case, or is there a difference?**  **If you have observed any discrepancies what might be the reason(s) for these?**
 
+<a name="lidar" />
+
 ## Laser Displacement Data and The LiDAR Sensor
 
 Odometry is really important for robot navigation, but it can be subject to drift and accumulated error over time, as you may have observed in the previous exercise (it's better in simulation than it is on a real robot!).  Fortunately, we have another sensor on-board our robot which provides even richer information about its environment and we can use this to supplement the odometry information to enhance its navigation capabilities.

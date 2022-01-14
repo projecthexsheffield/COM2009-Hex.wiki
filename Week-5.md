@@ -512,7 +512,7 @@ You should now have developed a good understanding of the three communication me
     
 ### Saving your work
 
-Remember to save the work you have done here today by running the `rosbackup` script in any idle WSL-ROS Terminal Instance *now*:
+Remember to save the work you have done here today by running the `wsl_ros` backup script in any idle WSL-ROS Terminal Instance *now*:
 
     $ wsl_ros backup
 

@@ -1,4 +1,5 @@
-## Week 6 Open CV Basics: Object Detection Node *Complete*
+## Week 6 OpenCV Basics:
+### Object Detection Node *Complete*
 
 Here is a complete worked example of the `object_detection.py` node that you should have developed during [The Object Detection Exercise](Week-6#ex_obj_detect).  Also included here is an illustration of how to use the `cv2.circle()` method to create a marker on an image illustrating the centroid of the detected feature, as discussed [here](Week-6#image-moments).
 
@@ -7,35 +8,38 @@ Here is a complete worked example of the `object_detection.py` node that you sho
 #### The Code
 
 ```python
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import rospy
-import os
+from pathlib import Path
 
 import cv2
 from cv_bridge import CvBridge, CvBridgeError
 
 from sensor_msgs.msg import Image
 
-node_name = "object_detection_exercise"
+node_name = "object_detection_node"
 rospy.init_node(node_name)
-print("Launched the '{}' node. Currently waiting for an image...".format(node_name))
+print(f"Launched the '{node_name}' node. Currently waiting for an image...")
 rate = rospy.Rate(5)
+
+base_image_path = Path("/home/student/myrosdata/week6_images")
+base_image_path.mkdir(parents=True, exist_ok=True)
 
 cvbridge_interface = CvBridge()
 
 waiting_for_image = True
 
 def show_and_save_image(img, img_name):
-    base_image_path = "/home/student/myrosdata/week6_images"
-    full_image_path = os.path.join(base_image_path, "{}.jpg".format(img_name))
+    full_image_path = base_image_path.joinpath(f"{img_name}.jpg")
 
     cv2.imshow(img_name, img)
     cv2.waitKey(0)
 
-    cv2.imwrite(full_image_path, img)
-    print("Saved an image to '{}'\nimage dims = {}x{}px\nfile size = {} bytes".format(full_image_path, 
-            img.shape[0], img.shape[1], os.path.getsize(full_image_path)))
+    cv2.imwrite(str(full_image_path), img)
+    print(f"Saved an image to '{full_image_path}'\n"
+        f"image dims = {img.shape[0]}x{img.shape[1]}px\n"
+        f"file size = {full_image_path.stat().st_size} bytes")
 
 def camera_cb(img_data):
     global waiting_for_image  
@@ -47,7 +51,7 @@ def camera_cb(img_data):
     if waiting_for_image == True:
         height, width, channels = cv_img.shape
 
-        print("Obtained an image of height {}px and width {}px.".format(height, width))
+        print(f"Obtained an image of height {height}px and width {width}px.")
 
         show_and_save_image(cv_img, img_name = "step1_original")
 
@@ -89,7 +93,7 @@ cv2.destroyAllWindows()
 
 #### The Code Explained:
 
-Everything here should be familiar to you from [the previous exercise](Week-6#ex_obj_detect), except for this new bit:
+Everything here should be familiar to you from [the previous exercise](Week-6#ex2), except for this new bit:
 
 ```python
 m = cv2.moments(img_mask)

@@ -7,22 +7,24 @@
 Copy **all** of the code below into your `line_follower.py` file.  Then, review the explainer [(below)](#explainer) to understand how this all works.
 
 ```python
-#!/usr/bin/env python
+#!/usr/bin/env python3
+
 import rospy
 import cv2
 from cv_bridge import CvBridge, CvBridgeError
 from sensor_msgs.msg import Image
 
-from move_tb3 import MoveTB3
+from tb3 import Tb3Move
 
 class LineFollower(object):
     def __init__(self):
-        rospy.init_node('line_follower', anonymous=True)
+        node_name = "line_follower"
+        rospy.init_node(node_name, anonymous=True)
         self.rate = rospy.Rate(5)
 
         self.cvbridge_interface = CvBridge()
         self.img_sub = rospy.Subscriber("/camera/rgb/image_raw", Image, self.camera_cb)
-        self.robot_controller = MoveTB3()
+        self.robot_controller = Tb3Move()
 
         self.ctrl_c = False
         rospy.on_shutdown(self.shutdown_ops)
@@ -38,7 +40,7 @@ class LineFollower(object):
         except CvBridgeError as e:
             print(e)
             
-        height, width, channels = cv_img.shape
+        _, width, _ = cv_img.shape
         crop_width = 500
         crop_height = 40
         crop_x = int((width / 2) - (crop_width / 2))
@@ -66,7 +68,7 @@ class LineFollower(object):
         fwd_vel = 0.1
         ang_vel = kp * y_error
         
-        print("Y-error = {:.3f} pixels, ang_vel = {:.3f} rad/s".format(y_error, ang_vel))
+        print(f"Y-error = {y_error:.3f} pixels, ang_vel = {ang_vel:.3f} rad/s")
         self.robot_controller.set_move_cmd(fwd_vel, ang_vel)
         self.robot_controller.publish()
 
@@ -75,9 +77,9 @@ class LineFollower(object):
             self.rate.sleep()
 
 if __name__ == '__main__':
-    lf_object = LineFollower()
+    lf_instance = LineFollower()
     try:
-        lf_object.main()
+        lf_instance.main()
     except rospy.ROSInterruptException:
         pass
 ```
@@ -100,12 +102,12 @@ kp = 1.0 / 50.0
 fwd_vel = 0.1
 ang_vel = kp * y_error
 
-print("Y-error = {:.3f} pixels, ang_vel = {:.3f} rad/s".format(y_error, ang_vel))
+print(f"Y-error = {y_error:.3f} pixels, ang_vel = {ang_vel:.3f} rad/s")
 self.robot_controller.set_move_cmd(fwd_vel, ang_vel)
 self.robot_controller.publish()
 ```
 
-We are implementing *proportional control* here, which you should know about from [Prof Moore's lecture on PID Control](https://staffwww.dcs.shef.ac.uk/people/R.K.Moore/campus_only/COM2009-3009/Lecture%20Recordings/COM2009-3009_L6_PID-Control.mp4).  Ideally, we want the centre of the line on the floor to be in the centre of the robot's viewpoint at all times: this is our *target position*.  The *actual position* is where the line on the floor actually is, i.e.: the `cy` centroid component.  The *position error* is then the difference between the *actual* and *target* position:
+We are implementing *proportional control* here, which (if you are a COM2009/COM3009 student) should know about from Prof Moore's lecture on PID Control (Lecture 6).  Ideally, we want the centre of the line on the floor to be in the centre of the robot's viewpoint at all times: this is our *target position*.  The *actual position* is where the line on the floor actually is, i.e.: the `cy` centroid component.  The *position error* is then the difference between the *actual* and *target* position:
 
 ```python
 y_error = cy - (width / 2)
