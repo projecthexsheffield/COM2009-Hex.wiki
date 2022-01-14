@@ -317,6 +317,8 @@ As mentioned above, the map that you created in the previous exercise can now be
 
 1. Open up this file in VS Code and copy and paste the following content:
 
+    <a name="launch_file" />
+
     ```xml
     <!-- Adapted from the Robotis "turtlebot3_navigation" package: 
     https://github.com/ROBOTIS-GIT/turtlebot3/blob/master/turtlebot3_navigation/launch/turtlebot3_navigation.launch
@@ -424,11 +426,11 @@ As mentioned above, the map that you created in the previous exercise can now be
 
     ...but to make life easier, we can use the autocomplete functionality in our terminal to help us format the message correctly:
 
-        rostopic pub {topic_name} {message_type}[SPACE][TAB][TAB]
+        rostopic pub {topic_name} {message_type}[SPACE][TAB]
 
     Do this now, (replacing `{topic_name}` and `{message_type}` accordingly) to generate the full message structure that we will use to send the navigation goal to the robot, from the terminal. *Don't press `Enter` yet though, as we will need to edit the message data in order to provide a valid navigation goal.*
 
-1. There are four things in this message that need to be changed before we can publish it:
+1. There are **four** things in this message that need to be changed before we can publish it:
     1. `frame_id: ''` should be changed to `frame_id: 'map'`
     1. The `pose.orientation.w` value needs to be changed to `1.0`:
             
@@ -436,7 +438,7 @@ As mentioned above, the map that you created in the previous exercise can now be
               orientation:
                 w: 1.0
     
-    1. The `pose.position.x` and `pose.position.y` parameters define the location that we want the robot to move to, [as determined earlier](#goal_coords)):
+    1. The `pose.position.x` and `pose.position.y` parameters define the location that we want the robot to move to, [as determined earlier](#goal_coords):
 
             pose:
               position:

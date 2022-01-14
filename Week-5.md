@@ -1,84 +1,58 @@
 # ROS Actions
 
-*You should be able to complete **most** of this week's work within the allotted 2-hour lab session, but you may wish to spend a bit more time on the final two exercises.*
-<!--
-> **Note:** *There are **two** intentional errors planted in this week's lab material!  Can you find them and work out how to fix them?!*
--->
+<p align="center"><em>You should be able to complete <strong>most</strong> of the exercises on this page within a two-hour lab session, but you might wish to spend a bit more time on Exercise 4.</em></p>
+
+### Quick Links
+
+* [Exercise 1: Launching an Action Server and calling it from the command-line](#ex1)
+* [Exercise 2: Building a Python Action Client Node with concurrency](#ex2)
+* [Exercise 3: Building a Preemptive Python Action Client Node](#ex3)
+* [Exercise 4: Developing an "Obstacle Avoidance" behaviour using an Action Server](#ex4)
+* [Advanced (and optional!) exercises](#advanced)
+
 ## Introduction
 
-This week you will learn about a third (and final) communication method available within ROS: *Actions*.  Actions are essentially an enhanced version of ROS Services, and you will learn about exactly how these two differ and why you might choose to employ an action over a service for a robotic application. 
+This week you will learn about a third (and final) communication method available within ROS: *Actions*.  Actions are essentially an advanced version of ROS Services, and you will learn about exactly how these two differ and why you might choose to employ an action over a service for a robot application. 
 
 ### Intended Learning Outcomes
 
-By the end of this week's lab session, you will be able to:
-1. Recognise how ROS Actions differ from Services and explain where this method might be useful in robot applications.
-1. Explain the structure of Action messages and identify the relevant information from them, enabling you to build Action Servers and Clients which harness them.
-1. Implement Python Action *Client* nodes that utilise concurrency and preemption.
-1. Develop Action Server & Client nodes, utilising custom action messages, to invoke a robotic search strategy.
+By the end of this session you will be able to:
+1. Recognise how ROS Actions differ from ROS Services and explain where this method might be useful in robot applications.
+1. Explain the structure of Action messages and identify the relevant information within them, enabling you to build Action Servers and Clients.
+1. Implement Python Action *Client* nodes that utilise *concurrency* and *preemption*.
+1. Develop Action Server & Client nodes, utilising custom action messages, to invoke a robotic search strategy. [UPDATE]
 
 ## Getting Started
 
-Launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu.  Remember to restore your work from last week by running the restore script in the Ubuntu terminal instance that should now be active (**TERMINAL 1**):
+Launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu.  Remember (if you haven't done so already) to restore your work from last week by running the restore script in the Ubuntu terminal instance that should now be active (**TERMINAL 1**):
 
-    [TERMINAL 1] $ rosrestore.sh
-
-### Downloading the Week 5 Package
-
-We're not going to launch a simulation just yet this week.  Firstly, you'll need to download and compile an additional ROS package that we have put together for this week's lab. 
-
-1. To do this, first make sure that you are located in your home directory:
-
-        [TERMINAL 1] $ cd ~
-
-1. Then, download the `week5.sh` build file:
-
-        [TERMINAL 1] $ wget https://raw.githubusercontent.com/tom-howard/com2009_actions/master/build/week5.sh
-
-1. Make this file executable using `chmod` and then run it:
-    1. `[TERMINAL 1] $ chmod +x week5.sh`
-    2. `[TERMINAL 1] $ ./week5.sh`
-
-1. Give this a bit of time to compile and, once it's done, verify that you can see the *custom action messages* that we have created for this week's lab session by running:
-
-        [TERMINAL 1] $ rosmsg list | grep com2009_actions/Camera
-    
-    Which should provide the following list of action messages that have been compiled from the package:
-
-        com2009_actions/CameraSweepAction
-        com2009_actions/CameraSweepActionFeedback
-        com2009_actions/CameraSweepActionGoal
-        com2009_actions/CameraSweepActionResult
-        com2009_actions/CameraSweepFeedback
-        com2009_actions/CameraSweepGoal
-        com2009_actions/CameraSweepResult
+    [TERMINAL 1] $ wsl_ros restore
 
 ## Calling an Action Server
 
-Before we talk about what actions actually are, we're going to dive straight in and see one in *action* (no pun intended).  Before you do this though, you'll need to create an additional folder in your home directory, which we'll use to store some images:
+Before we talk about what actions actually are, we're going to dive straight in and see one in *action* (no pun intended).  As you may remember from the Week 3 session, you actually used a ROS Action to make your robot navigate autonomously in [Exercise 4](Week-3#ex4), by calling an action server from the command-line. We will do a similar thing now, in a different application, but this time we will look at what is going on in a bit more detail.
 
-    [TERMINAL 1] $ mkdir -p ~/myrosdata/week5_images
+<a name="ex1" />
 
-#### Exercise 1: Launching an Action Server and Calling it from the Command Line
+#### Exercise 1: Launching an Action Server and calling it from the command-line
 
 We'll play a little game here.  We're going to launch our TurtleBot3 Waffle in a *mystery environment* now, and we're going to do this by launching gazebo *headless* i.e. Gazebo will be running behind the scenes, but there'll be no Graphical User Interface (GUI) to show us what the environment actually looks like.  Then, we'll use an *action server* to make our robot scan the environment and take pictures for us, to reveal its surroundings!
 
 1. To launch our TurtleBot3 Waffle in the mystery environment, use the following `roslaunch` command:
 
-        [TERMINAL 1] $ roslaunch com2009_actions headless_turtlebot3.launch
+        [TERMINAL 1] $ roslaunch com2009_simulations mystery_world.launch
 
     Messages in the terminal should indicate that ROS and the Gazebo simulation have been launched, but that's about it!
 
-1. Next, *open up a new instance of the Windows Terminal Application*.  To do this click the Windows Start Menu button, start typing "Windows Terminal" and click the app shortcut that should appear (we'll call this **WT(B)**):
-    <p align="center">
-      <img src="figures/wk05/win_menu_wt.png">
-    </p>
+1. Next, *open up a new instance of the Windows Terminal Application* by pressing the "New Tab" button whilst pressing the `Shift` key (we'll call this **WT(B)**):
+    
 1. In **WT(B)** have a look at all the topics that are currently active on the ROS network (you should know exactly how to do this by now!)
 
     <a name="action_launch" />
 
-1. Return to the original Windows Terminal instance (the one with the Gazebo processes running, and which we'll now refer to as **WT(A)**), open up a new tab (**WT(A) TERMINAL 2**) and launch an action server that we have already prepared for you for this exercise:
+1. Return to the original Windows Terminal instance (the one with the Gazebo processes running, and which we'll now refer to as **WT(A)**), open up a new tab (**WT(A):TERMINAL 2**) and launch an action server that we have already prepared for you for this exercise:
 
-        [WT(A) TERMINAL 2] $ roslaunch com2009_actions camera_sweep.launch
+        [WT(A):TERMINAL 2] $ roslaunch com2009_examples camera_sweep.launch
 
 1. Now, return to **WT(B)** and take a look again at all the topics that are active on the ROS network.  **What do you notice?  Anything new there now compared to when you ran the same command before?**
     
@@ -92,13 +66,14 @@ We'll play a little game here.  We're going to launch our TurtleBot3 Waffle in a
         /camera_sweep_action_server/result
         /camera_sweep_action_server/status
 
-    A ROS action therefore has *five* messages associated with it.  We'll talk about these in a bit more detail later on, but for now, all we need to know is that in order to *call* an action, we need to send the action server a ***Goal***.
+    A ROS action therefore has *five* messages associated with it.  We'll talk about these in a bit more detail later on, but for now, all we need to know is that in order to *call* an action, we need to send the action server a ***Goal*** (which you may remember doing in [Week 3](Week-3#ex4)).
 
 1. ROS Actions use *topic messages*, so we can tap into the ROS network and observe the messages being published to these in exactly the same way as we have done in previous weeks using `rostopic echo`.  In order to monitor some of these messages now, we'll launch a couple more instances of the Windows Terminal, so that we can view a few things simultaneously:
-    1. Once again, launch an additional Windows Terminal instance by clicking the Windows Start Menu button, typing "Windows Terminal" and clicking the app shortcut that should appear (this one will be called **WT(C)**):
+    1. Once again, launch an additional Windows Terminal instance by pressing the "New Tab" button whilst pressing the `Shift` key (this one will be called **WT(C)**):
     1. Do this *again* to launch *another Windows Terminal instance*, which we'll call **WT(D)**
     1. You should now have *four* Windows Terminal applications open! Arrange these so that they are all visible: 
-        <p align="center">
+        
+        <p align="center">UPDATE:<br />
           <img src="figures/wk05/four_win_terms.png">
         </p>
 
@@ -114,13 +89,13 @@ We'll play a little game here.  We're going to launch our TurtleBot3 Waffle in a
     Don't worry about this.
 
 1. Do the same in **WT(D)**, but this time to echo the messages being published to the `/result` part of the action server message.
-1. Now, going back to **WT(B)**, run the `rostopic pub` command on the `/camera_sweep_action_server/goal` topic, using the autocomplete functionality of the Linux command line to help you format the message correctly by entering:
+1. Now, going back to **WT(B)**, run the `rostopic pub` command on the `/camera_sweep_action_server/goal` topic, using the autocomplete functionality of the Linux command-line to help you format the message correctly by entering:
 
         [WT(B)] rostopic pub /camera_sweep_action_server/goal[SPACE][TAB][TAB]
 
     This should provide you with the following:
 
-        $ rostopic pub /camera_sweep_action_server/goal com2009_actions/CameraSweepActionGoal "header:
+        $ rostopic pub /camera_sweep_action_server/goal com2009_msgs/CameraSweepActionGoal "header:
           seq: 0
           stamp:
             secs: 0
@@ -135,18 +110,20 @@ We'll play a little game here.  We're going to launch our TurtleBot3 Waffle in a
           sweep_angle: 0.0
           image_count: 0"
 
-1. Edit the `Goal` portion of the message by modifying the `sweep_angle` and `image_count` parameters:
+1. Edit the `goal` portion of the message by using the left arrow button on your keyboard to scroll back through the message. Modify the `sweep_angle` and `image_count` parameters:
     * **sweep_angle** is the angle (in degrees) that the robot will rotate on the spot
     * **image_count** is the number of images it will capture from its front-facing camera while it is rotating
 1. Once you have decided on some values, hit `Enter` to actually publish the message and *call* the action server.
     ***Keep an eye on all four terminal instances.  What do you notice happening in each of them?***
 1. Now, in **WT(B)**:
     1. Cancel the `rostopic pub` command by entering `Ctrl+C`
-    1. Navigate to the image directory that we created earlier:
+    1. Once the action had completed, a message should have been published in **WT(D)** (a *"result"*), informing you of the filesystem location where the action server has stored the images that have just been captured by the robot:
             
-            [WT(B)] $ cd ~/myrosdata/week5_images
+            result:
+              image_path: "/home/student/myrosdata/action_examples/YYYYMMDD_hhmmss"
+            ---
             
-    1. Have a look at the contents of the directory using `ll` (a handy alias for the `ls` command):
+    1. Navigate to this directory in **WT(B)** (using `cd`) and have a look at the content using `ll` (a handy alias for the `ls` command):
     
             [WT(B)] $ ll
             
@@ -156,18 +133,18 @@ We'll play a little game here.  We're going to launch our TurtleBot3 Waffle in a
 
             [WT(B)] $ eog .
 
-1. To finish off, open another tab in the **WT(A)** terminal instance (**WT(A) TERMINAL 3**) and launch the *Gazebo client* to view the simulation that has, until now, been running headless:
+1. To finish off, open another tab in the **WT(A)** terminal instance (**WT(A):TERMINAL 3**) and launch the *Gazebo client* to view the simulation that has, until now, been running headless:
 
-        [WT(A) TERMINAL 3] $ gzclient
+        [WT(A):TERMINAL 3] $ gzclient
 
 1. The actual simulated environment should now be revealed!!  To finish off, close down all the active processes (of which there are now many!):
-    1. Close down the `eog` window and close the **WT(B)** Windows Terminal instance.
-    1. Stop the `rostopic echo` commands that are running in **WT(C)** and **WT(D)** by entering `Ctrl+C` in each of them and then close each of the Windows Terminal instances.
-    1. Then, enter `Ctrl+C` in **WT(A) TERMINAL 3**, **2** and **1** to stop the Gazebo GUI, the Action Server *and* the Gazebo simulation processes respectively, but leave all the tabs in **WT(A)** open.
+    1. Close down the `eog` window and the **WT(B)** Windows Terminal instance.
+    1. Stop the `rostopic echo` commands that are running in **WT(C)** and **WT(D)** by entering `Ctrl+C` in each of them and then close each of these Windows Terminal instances too.
+    1. Then, enter `Ctrl+C` in **WT(A):TERMINAL 3**, **2** and **1** to stop the Gazebo GUI, the Action Server *and* the Gazebo simulation processes respectively, but leave all the tabs in **WT(A)** open.
 
 **Summary:**
 
-Phew, that was a long one!  Essentially what we have done here is launched an action server and then called it from the command line using `rostopic pub`.  Hopefully, while the action server was performing the task that we had requested, you also noticed that it was providing us with some *real-time feedback* on how it was getting on (in **WT(C)**).  In the same way as a ROS Service, it should also have provided us with a *result* (in **WT(D)**), once the action had been completed.  *Feedback* is one of the key features that differentiates a ROS Action from a ROS Service, but there are other interesting features too, and we'll explore these in more detail now.
+Phew, that was a long one!  Essentially what we have done here is launched an action server and then called it from the command-line using `rostopic pub`.  Hopefully, while the action server was performing the task that we had requested, you also noticed that it was providing us with some *real-time feedback* on how it was getting on (in **WT(C)**).  In the same way as a ROS Service, it should also have provided us with a *result* (in **WT(D)**), once the action had been completed.  *Feedback* is one of the key features that differentiates a ROS Action from a ROS Service, but there are other interesting features too, and we'll explore these in more detail now.
 
 ## What is a ROS Action?
 
@@ -186,9 +163,9 @@ The top item there hints at the most important feature of ROS Actions: they can 
 <a name="rostopic_for_actions" />
 
 The other thing to note is that - where we used the `rosservice` command to interrogate the ROS Services that were active on our ROS network last week - Actions use ROS Topics, so we use `rostopic` commands to interrogate action servers:
-1. `rostopic list`: to identify the action servers that are available on the network
-1. `rostopic echo`: to view the messages being published by a given action server
-1. `rostopic pub`: to call an action from the command line 
+1. `rostopic list`: to identify the action servers that are available on the network.
+1. `rostopic echo`: to view the messages being published by a given action server.
+1. `rostopic pub`: to call an action from the command-line. 
 
 <p align="center">
   <img src="figures/wk05/action_msgs.png">
@@ -212,16 +189,16 @@ We ran `rostopic list` to identify our action server in the previous exercise, w
 If we were to then run the `rostopic info` command on any of these (`goal` for instance), this would provide us with the following:
 
     [TERMINAL 1] $ rostopic info /camera_sweep_action_server/goal
-    Type: com2009_actions/CameraSweepActionGoal
+    Type: com2009_msgs/CameraSweepActionGoal
 
     Publishers: None
 
     Subscribers:
     * /camera_sweep_action_server (http://localhost:#####/)
 
-The `Type` field tells us that the action message belongs to the `com2009_actions` package, and we could find out more about the `goal` message by using `rosmsg show`
+The `Type` field tells us that the action message belongs to the `com2009_msgs` package (the same package that contained the service messages that we used last week), and we could find out more about the `goal` message by using `rosmsg info`
 
-    [TERMINAL 1] $ rosmsg show com2009_actions/CameraSweepActionGoal
+    [TERMINAL 1] $ rosmsg info com2009_msgs/CameraSweepActionGoal
     std_msgs/Header header
       uint32 seq
       time stamp
@@ -229,19 +206,19 @@ The `Type` field tells us that the action message belongs to the `com2009_action
     actionlib_msgs/GoalID goal_id
       time stamp
       string id
-    com2009_actions/CameraSweepGoal goal
+    com2009_msgs/CameraSweepGoal goal
       float32 sweep_angle
       int32 image_count
 
-In order to call this action server, we need to send a ***goal***, and `rosmsg show` has just told us that there are *two* ***goal*** parameters that we must provide (see the bottom section of the output):
+In order to call this action server, we need to send a ***goal***, and `rosmsg info` has just told us that there are *two* ***goal*** parameters that we must provide (see the bottom section of the output):
 
-    com2009_actions/CameraSweepGoal goal
+    com2009_msgs/CameraSweepGoal goal
       float32 sweep_angle
       int32 image_count
 
-For an action, the ***cancel*** and ***status*** messages are standardised, so the format will always be the same.  The ***feedback***, ***goal*** and ***result*** messages will be designed specifically for any given action server though, and so we need to know about the format of all of these before we attempt to make a call to the action server.  A more convenient way to look at all these message portions at once is to navigate to the package directory and look at the actual message definition.  We know that the messages belong to the `com2009_actions` package, so we can navigate to this using `roscd`:
+For an action, the ***cancel*** and ***status*** messages are standardised, so the format will always be the same.  The ***feedback***, ***goal*** and ***result*** messages will be designed specifically for any given action server though, and so we need to know about the format of all of these before we attempt to make a call to the action server.  A more convenient way to look at all these message portions at once is to navigate to the package directory and look at the actual message definition.  We know that the messages belong to the `com2009_msgs` package, so we can navigate to this using `roscd`:
 
-    [TERMINAL 1] $ roscd com2009_actions
+    [TERMINAL 1] $ roscd com2009_msgs
 
 Actions are always contained within an `action` folder inside the package directory, so we can then navigate into this folder using `cd`:
 
@@ -267,18 +244,31 @@ And there we have it.  You will learn how we use this information to develop Pyt
 
 An Action Server provides ***feedback*** messages at regular intervals whilst performing an action and working towards its ***goal***.  This is one way that an Action Client can monitor the progress of the action that it has requested.  Another way it can do this is by monitoring the ***status*** of an action.  Both of these features enable *concurrency*, allowing an action client to work on other things whilst waiting for the requested behaviour to be completed by the action server.
 
-#### Exercise 2: Building a Python Action Client Node with Concurrency
+<a name="ex2" />
 
-1. You should only have one Windows Terminal application instance open now, and this should have three WSL-ROS terminal instances sat idle, waiting for something to do! In **TERMINAL 1** create a new package called `action_exercises` using the `catkin_create_pkg` tool [as you have done previously](Week-4#exercise-1-creating-a-service-server-in-python-and-calling-it-from-the-command-line).  This time, define `rospy`, `actionlib` and `com2009_actions` as dependencies. (Remember to do this in your `~/catkin_ws/src/` folder).
+#### Exercise 2: Building a Python Action Client Node with concurrency
+
+1. You should only have one Windows Terminal application instance open now, and this should have three WSL-ROS terminal instances sat idle, waiting for something to do! In **TERMINAL 1** create a new package called `week5_actions` using the `catkin_create_pkg` tool [as you have done previously](Week-4#ex1).  This time, define `rospy`, `actionlib` and `com2009_msgs` as dependencies. (Remember to do this in your `~/catkin_ws/src/` folder).
+1. Once again, run `catkin build` on this and then re-source your environment:
+
+        [TERMINAL 1] $ catkin build week5_actions
+        [TERMINAL 1] $ src
+
 1. Navigate to the `src` folder of this package, create a file called `action_client.py` (using `touch`) and set this to be executable (using `chmod`).        
 1. Review the code provided [here](Week-5-Action-Client), and the [explainer](Week-5-Action-Client#explainer), then copy and paste the code into your newly created `action_client.py` file.
-1. Then, in **TERMINAL 2**,  use the following launch file to launch the Gazebo simulation (this time in GUI mode) and the `camera_sweep_action_server` at the same time:
+1. Then, in **TERMINAL 2**, execute the same launch file as before but this time with a couple of additional arguments:
 
-        [TERMINAL 2] $ roslaunch com2009_actions turtlebot3.launch
+        [TERMINAL 2] $ roslaunch com2009_simulations mystery_world.launch gui:=true camera_search:=true
+    
+    ... which will launch the Gazebo simulation in GUI mode this time, as well as the `camera_sweep_action_server` too.
 
 1. In **TERMINAL 1**, use `rosrun` to call the action server with the `action_client.py` node that you have just created.
 
     The node we have just created, in its current form, uses a *feedback callback function* to perform some operations while the action server is working. In this case, it simply prints the feedback from the server to the terminal.  That's it though, and the `client.wait_for_result()` line still essentially just makes the node wait until the action server has finished doing what we asked it to (by using the `client.send_goal()` function to send a goal).  This still therefore looks a lot like a service, so let's modify this now to really build concurrency into the client node.
+
+1. First, create a copy of your `action_client.py` node and call it `concurrent_action_client.py` (you will need to make sure you are still in the `src` directory of your `week5_actions` package before you run this command):
+
+        [TERMINAL 1] $ cp action_client.py concurrent_action_client.py
 
 1. We want to use the ***status*** message from the action server now, and we can find out a bit more about this as follows:
     1. Use `rostopic info camera_sweep_action_server/status` to find the message type.
@@ -295,19 +285,19 @@ An Action Server provides ***feedback*** messages at regular intervals whilst pe
         ...
 
     We can setup the action client to monitor these status codes in a `while` loop, and then perform other operations inside this loop until the action has completed (or has been stopped for another reason).
-1. To do this, replace the `client.wait_for_result()` line in the `action_client.py` file with the following code:
+1. To do this, replace the `client.wait_for_result()` line in the `concurrent_action_client.py` file with the following code:
 
     ```python
     rate = rospy.Rate(1)
     i = 1
     print("While we're waiting, let's do our seven-times tables...")
     while client.get_state() < 2:
-        print("STATE: Current state code is {}".format(client.get_state()))
-        print("TIMES TABLES: {} times 7 is {}".format(i, i*7))
+        print(f"STATE: Current state code is {client.get_state()}")
+        print(f"TIMES TABLES: {i} times 7 is {i*7}")
         i += 1
         rate.sleep()
     ```
-1. Run the node again and see what happens this time.  Essentially, we know that we can carry on doing other things as long as the status code is less than 2 (either `PENDING` or `ACTIVE`), otherwise either our goal has been achieved, or something else has happened...
+1. Run the `concurrent_action_client.py` node and see what happens this time.  Essentially, we know that we can carry on doing other things as long as the status code is less than 2 (either `PENDING` or `ACTIVE`), otherwise either our goal has been achieved, or something else has happened...
 
 ### Cancelling (or *Preempting*) an Action
 
@@ -315,9 +305,11 @@ Actions are extremely useful for invoking robotic behaviours or processes that m
 
 <a name="preemptive_client" />
 
+<a name="ex3" />
+
 #### Exercise 3: Building a Preemptive Python Action Client Node
 
-1. In **TERMINAL 1** you should still be located within the `src` folder of your `action_exercises` package.  If not, then go back there now!  Create a new file called `preemptive_action_client.py` and make this executable.
+1. In **TERMINAL 1** you should still be located within the `src` folder of your `week5_actions` package.  If not, then go back there now!  Create a new file called `preemptive_action_client.py` and make this executable.
 1. Have a look at the code [here](Week-5-Preemptive-Action-Client), then copy and paste it into the `preemptive_action_client.py` node that you have just created.
     Here, we have built an action client that will cancel the call to the action server if we enter `Ctrl+C` into the terminal.  This is useful, because otherwise the action server would continue to run, even if we had terminated the client.  A lot of the code is similar to the [previous Action Client code](Week-5-Action-Client), but we have built a class structure around this now for more flexibility.  Have a look at [the explainer](Week-5-Preemptive-Action-Client#explainer) and make sure that you understand how it all works.
 1. Run this using `rosrun`, let the server take a couple of images and then enter `Ctrl+C` to observe the goal cancelling in action.
@@ -340,11 +332,11 @@ This mechanism is therefore useful for robotic operations that may take a long t
 
 So far we have looked at how to call an action server, but what about if we actually want to set up our own?  We have been working with an action server in the previous exercises, but so far we haven't really considered how it actually works. First, let's do some detective work... We launched the Action Server using `roslaunch` in [Exercise 1](#action_launch):
 
-    roslaunch com2009_actions camera_sweep.launch
+    roslaunch com2009_examples camera_sweep.launch
 
 **What does this tell us about the *package* that the action server node is located in?** **Where, in the package directory, is this node likely to be located?**  **How might we find out the name of the Python node from the `camera_sweep.launch` file?**
 
-There are plenty of clues there, so once you have identified the name and the location of the source code, open it up in the IDE (Atom, or Visual Studio Code) and have a look through it to see how it all works.
+There are plenty of clues there, so once you have identified the name and the location of the source code, open it up in VS Code and have a look through it to see how it all works.
 
 Don't worry too much about all the content associated with obtaining and manipulating camera images in there, we'll learn more about this [next week](Week-6).  Instead, focus on the general overall structure of the code and the way that the action server is implemented.
 
@@ -356,14 +348,22 @@ self.actionserver = actionlib.SimpleActionServer("/camera_sweep_action_server",
 self.actionserver.start()
 ```
 
-Look at how a `/cmd_vel` publisher and an `/odom` subscriber have been built into the Server as external self-contained modules to simplify the process of obtaining odometry data and controlling the robot, whilst keeping the actual action server code itself more concise:
+<a name="tb3_module" />
+
+Look at how a `/cmd_vel` publisher and an `/odom` subscriber are defined in external classes:
 
 ```python
-self.robot_controller = MoveTB3()
-self.robot_odom = TB3Odometry()
+self.robot_controller = Tb3Move()
+self.robot_odom = Tb3Odometry()
 ```
 
-These modules are also located in the same directory as the Action Server node.  Open these up too and have a look what's going on there.
+Which are imported (at the start of the code) from an external `tb3.py` module that lives in the same package `src` directory as the ation server itself:
+
+```python
+from tb3 import Tb3Move, Tb3Odometry
+```
+
+This is to simplify the process of obtaining odometry data and controlling the robot, whilst keeping the actual action server code itself more concise. Have a look at the `tb3.py` module to discover exactly how these Python classes work.
 
 Look inside the action server callback function to see how the camera sweep operation is performed once the action has been called:
 
@@ -386,10 +386,11 @@ if not success:
     return
 ```
 
-Consider how preemption is implemented in the server, and how an Action is stopped on receipt of a preempt request:
+Consider how preemption is implemented in the server, and how the Action is stopped on receipt of a preempt request:
 
 ```python    
 if self.actionserver.is_preempt_requested():
+    ...
 ```
 
 Also have a look at the way a `feedback` message is constructed and published by the server:
@@ -407,49 +408,54 @@ self.result.image_path = self.base_image_path
 self.actionserver.set_succeeded(self.result)
 self.robot_controller.stop()
 ```
-#### Exercise 4: Developing an Obstacle Avoidance Behaviour using an Action Server
 
-Knowing what you now know about ROS Actions, **do you think the Service Server/Client systems that we developed last week were actually appropriate use cases for ROS Services?**  Probably not!  In fact, *Action* Server/Client methods would have probably been more appropriate! 
+<a name="ex4" />
 
-Over the next two exercises, using everything you have learnt so far and improving on what we did in Exercise 4 last week, you are now going to construct your own Action Server and Client nodes to make your robot perform a search of its environment.
+#### Exercise 4: Developing an "Obstacle Avoidance" behaviour using an Action Server
+
+Knowing what you now do about ROS Actions, **do you think the Service Server/Client systems that we developed last week were actually appropriate use cases for ROS Services?**  Probably not!  In fact, *Action* Server/Client methods would have probably been more appropriate! 
+
+[Over the next two exercises, using everything you have learnt so far and improving on what we did in Exercise 4 last week, you are now going to construct your own Action Server and Client nodes to make your robot perform a search of its environment.]
 
 **Step 1**
 
-In **TERMINAL 1** navigate to the `src` folder of your `action_exercises` package, create two Python scripts: one called `search_server.py` and the other called `search_client.py` and then make sure these files are both executable.
+In **TERMINAL 1** navigate to the `src` folder of your `week5_actions` package, create two Python scripts:
+1. `search_server.py`
+1. `search_client.py`
+
+... and make sure these files are both executable.
 
 **Step 2**
 
 Start by programming your `search_server.py` action server node:
 1. The action server should make the robot move forwards until an obstacle is detected ahead of it.
 1. Similarly to the *Service Server* that you created last week, your *Action Server* here should be configured to accept two ***goal*** parameters:
-    1. The speed (in m/s) at which to move forwards when the action server is called.  Consider doing some error checking on this to make sure a velocity request is less than the maximum speed that the robot can move (0.26 m/s)!
-    1. The distance (in meters) at which the robot should stop ahead of any objects or boundary walls that it has detected in front of it. To do this you will need to subscribe to the `/scan` topic.  Be aware that an object may not be directly in front of your robot, so you may need to monitor a range of LaserScan data-points to make the collision avoidance behaviour effective (use `numpy` to help you with this, and keep reading for more info...).
+    1. The speed (in m/s) at which the robot must move forwards when the action server is called.  Consider doing some error checking on this to make sure a velocity request is less than the maximum speed that the robot's wheel motors can actually achieve (0.26 m/s)!
+    1. The distance (in meters) at which the robot should stop ahead of any objects or boundary walls that it has detected in front of it. To do this you will need to subscribe to the `/scan` topic.  Be aware that an object may not be directly in front of your robot, so you may need to monitor a range of LaserScan data-points to make the collision avoidance behaviour effective (recall the [LaserScan callback example from last week](Week-4-Scan-Callback-Function) and also have a look at a further class within the `com2009_examples` `tb3.py` module that might help you with this).
 1. Whilst your server performs its task it should provide the following ***feedback*** to the Action Caller:
     1. The distance travelled (in meters) since the current action was initiated.
 
-    To do this you will need to subscribe to the `/odom` topic.  Remember that your robot's orientation shouldn't change in the course of a single action call, only its `linear.x` and `linear.y` positions should vary.  Bear in mind however that the robot won't necessarily be moving along the `X` or `Y` axis, so you will need to consider the total distance travelled in the `X-Y` plane.  You should have done this in the [Week 3 Move Square Exercise](Week-3#exercise-1-make-your-robot-follow-a-square-motion-path), so refer to this if you need a reminder. 
+    To do this you will need to subscribe to the `/odom` topic. Remember from earlier that [there is a `Tb3Odometry()` class within the `com2009_examples` `tb3.py` module](#tb3_module) that might help you with obtaining this data.
+    
+    Remember also that your robot's orientation shouldn't change over the course of a single action call, only its `linear.x` and `linear.y` positions should vary.  Bear in mind however that the robot won't necessarily be moving along the `X` or `Y` axis, so you will need to consider the total distance travelled in the `X-Y` plane.  You should have done this in the [Week 3 Move Square Exercise](Week-3#ex1), so refer to this if you need a reminder.
+
 1. Finally, on completion of the action, your server should provide the following ***result***:
     1. The *total* distance travelled (in meters) over the course of the action.
     1. The distance to the nearest obstacle up ahead, as detected by the LiDAR sensor (this should be the same, or very close to, the distance that was provided by the Action Client in the ***goal***).
     1. The angle at which the nearest obstacle is situated in front of the robot.
-1. An action message has been created for you for this exercise, which is available in the `com2009_actions` package and is called `Search.action`.  Navigate to the `action` folder of the `com2009_actions` package directory to find out everything you need to know about this action message in order to develop your Action Server (and Client) nodes appropriately.
-1. Use [the Camera Sweep Action Server that you reviewed earlier](#cam_swp_act_srv) to help you build this node in the right way:
-    1. To begin with, copy the contents of the `camera_sweep.py` node into your `search_server.py` file then modify it to your own needs...
-    1. Take a similar approach: use the same class structure and use the same `actionlib` calls, modified to your own requirements.  
-    1. Use the `move_tb3.py` and `tb3_odometry.py` modules from the `com2009_actions` package for this too.  You'll need to copy them across to your `action_exercises/src` folder though, so that your `search_server.py` node can use them.  In **TERMINAL 1** you should already be located in the `src` folder of your `action_exercises` package so, from there, copy the files as follows:
+
+1. An action message has been created for you for this exercise, available in the `com2009_msgs` package, called `Search.action`.  Navigate to the `action` folder of the `com2009_msgs` package directory to find out everything you need to know about this action message in order to develop your Action Server (and Client) nodes appropriately.
+1. Use [the Camera Sweep Action Server that you reviewed earlier](#cam_swp_act_srv) to help you build your server node in the right way. To begin with, copy the contents of the `camera_sweep.py` node into your `search_server.py` file then modify it to your own needs by taking a similar approach:
+
+    1. Use the same class structure and the same `actionlib` calls, modified to your own requirements.  
+    1. Use the `tb3.py` module from the `com2009_examples` package as discussed above.  To use this, you will need to copy the module across to your own `week5_actions/src` folder though, so that your `search_server.py` node can import it. In **TERMINAL 1** you should already be located in the `src` folder of your `week5_actions` package so, from there, copy the `.py` file as follows:
             
-            [TERMINAL 1] $ cp ~/catkin_ws/src/com2009_actions/src/move_tb3.py ./
-
-        and:
-
-            [TERMINAL 1] $ cp ~/catkin_ws/src/com2009_actions/src/tb3_odometry.py ./
-    
-    1. The `camera_sweep.py` code contains a subscriber to a camera image topic... you could modify this to subscribe to the `/scan` topic instead, to obtain your LaserScan data.  Use [this code example](Week-5-LaserScan-Callback-Function) to help you modify the callback function.
+            [TERMINAL 1] $ cp ~/catkin_ws/src/COM2009/com2009_examples/src/tb3.py ./
 
 **Step 3**
 
 Next, program your `search_client.py` action client:
-1. Use the Client node that you developed in [Exercise 3](#preemptive_client) as a guide to help you with this: copy the code across from your `preemptive_action_client.py` node into your new `search_client.py` file and start editing from there.
+1. Use the Client node that you developed in [Exercise 3](#ex3) as a guide to help you with this: copy the code across from your `preemptive_action_client.py` node into your new `search_client.py` file and start editing from there.
 1. The client needs to issue a correctly formatted goal to the server.
 1. The client should be programmed to monitor the feedback data from the Server.  If it detects from this that the robot has travelled a distance greater than 2 meters without coming into contact with an obstacle, then it should cancel the current action call using the `cancel_goal()` `actionlib` method.
 1. Be sure to return to your `search_server.py` server node to also program the correct behaviours on receipt of a preempt request too. 
@@ -457,7 +463,7 @@ Next, program your `search_client.py` action client:
 
 **Testing**
 
-As you develop your action server/client nodes for this exercise there are two simulated environments that you might wish to use.  The following command will launch into the simulated world that you will already be familiar with from earlier on:
+As you develop your action server/client nodes for this exercise there are two simulated environments that you might wish to use. The first is similar to the *mystery world* that we were working in earlier:
 
     $ roslaunch turtlebot3_gazebo turtlebot3_stage_2.launch
 
@@ -465,20 +471,35 @@ Or, for something a bit more challenging, you might want to try this one instead
 
     $ roslaunch turtlebot3_gazebo turtlebot3_stage_4.launch
 
-#### Exercise 5: Implementing a Search Strategy (Advanced)
+<a name="advanced" />
 
-> **Note:** *By now you may be worn out from everything you have done so far this week! This next exercise builds on what you have done in Exercise 4, turning it into a true and autonomous robotic search behaviour.  This will take a bit more time, and we don't expect you to complete this during the lab, but we'd encourage you to give it a go in your own time if you can (go on, you can do it!)*
+### Some advanced exercises (if you're feeling adventurous!)
 
-What you have developed in the previous exercise can be used as the basis for an effective robot search strategy.  Up to now, your Action Client node should have the capability to call your `Search.action` server to make the robot move forwards by 2 meters, or until it reaches an obstacle (whichever occurs first).  Now you need to modify your search client node so that it makes successive calls to the action server:
-1. In between action calls, the client should make the robot turn on the spot to face a different direction, and then issue a further action call to make the robot move forwards in this new direction until an object is detected again.
-1. The client could select an angular position at random, or it could use information from the ***result*** of the last action call to inform it of where to turn next, i.e. if the action has completed and has informed the client that it detected an object at an angle of 10&deg; *anti-clockwise* from the front of the robot, then the client may then choose to turn the robot *clockwise* to move away from this before it issues its next action call.
-1. Through this process the robot will (somewhat randomly) travel around its environment safely, stopping before it crashes into any obstacles and reorienting itself every time it stops moving forwards.  This is effectively an implementation of a basic robot search strategy: consider if you had SLAM active throughout this - your robot could be building up a map of its environment in the background as it slowly explored every part of it!
-1. (Optional) For convenience, create a launch file in your package called `search.launch` to launch both the action server and the client simultaneously.
-1. **Can you program this behaviour robustly so that your robot can search an environment for at least 1 minute without coming into contact with any obstacles?**
+Want to do more with the ROS skills that you have now developed?! Consider the following advanced exercises that you could try out now that you know how to use ROS Actions!
+
+> **Note:** *We know that you have done a lot this week already, and these are really just suggestions for more advanced things that you may want to explore in your own time, or to help with the further work that you will do on the COM2009 course.*
+
+<a name="adv_ex1" />
+
+#### Advanced Exercise 1: Implementing a Search strategy
+
+What you developed in [the previous exercise](#ex4) could be used as the basis for an effective robot search strategy.  Up to now, your Action Client node should have the capability to call your `Search.action` server to make the robot move forwards by 2 meters, or until it reaches an obstacle (whichever occurs first), but you could enhance this further:
+* Between action calls, the client could make the robot turn on the spot to face a different direction and then issue a further action call to make the robot move forwards in this new direction until an object is detected again.
+* The turning process could be done at random, or it could be informed by the ***result*** of the last action call, i.e.: if (on completion) the server has informed the client that it detected an object at an angle of, say, 10&deg; *anti-clockwise* from the front of the robot, then the client might then decide to turn the robot *clockwise* in an attempt to turn away from the object before issuing its next action call to make the robot move forwards again.
+* Repeating this process over and over again, the robot would (somewhat randomly) travel around its environment safely, stopping before it crashes into any obstacles and reorienting itself every time it stops moving forwards, which is effectively an implementation of a basic robot search strategy! (Imagine SLAM was running during this process - your robot could be building up a map of its environment in the background as it slowly explored every part of it!)
+
+<a name="adv_ex2" />
+
+#### Advanced Exercise 2: Autonomous Navigation using waypoint markers
+
+In the Week 3 session you used [SLAM to construct a map of an environment](Week-3#ex3) and then [issued navigation requests to the `move_base` action server (via the command-line)](Week-3#ex4) to make your robot move to a zone marker, based on coordinates that you had established beforehand. Now that you know [how to build Action Client Nodes in Python](#ex2) you could return to your `week2_navigation` package and build a new node that makes the robot move sequentially between each zone marker programmatically.
+* Your node could cycle through the coordinates of all four of the zone markers (or "waypoints") that you established whilst [using SLAM to build a map of the environment](Week-3#ex3).
+* Your node could monitor the status of the `move_base_simple` action call to know when the robot has reached a zone marker, so that it knows when to issue a further action call to move to the next.
+* You could refer to [the launch file that you created in the Week 3 session](Week-3#launch_file) to launch all the Navigation processes that need to be running in order to enable and configure the ROS Navigation Stack appropriately for the TurtleBot3 robot.
 
 ## Wrapping Up
 
-In this week's session you have learnt how ROS Actions work and why they are useful.  You have learnt how to develop Action Client Nodes in Python which can perform other tasks concurrently to the action they have requested, and can also cancel the requested action as required.  You have learnt how to use standard ROS tools to interrogate the topic messages used by an action server, allowing you to build clients to call them, and to also allow you to build standalone action servers yourself using bespoke Action messages.  Finally, you have harnessed this communication method to implement a genuine robotic search behaviour. 
+In this week's session you have learnt how ROS Actions work and why they are useful.  You have learnt how to develop Action Client Nodes in Python which can perform other tasks concurrently to the action they have requested, and can also cancel the requested action as required.  You have learnt how to use standard ROS tools to interrogate the topic messages used by an action server, allowing you to build clients to call them, and to also allow you to build standalone action servers yourself using bespoke Action messages.  Finally, you have harnessed this communication method to implement a behaviour that could be used as the basis for a genuine robotic search strategy. 
 
 ### Topics, Services or Actions: *Which to Choose?*
 
@@ -493,7 +514,7 @@ You should now have developed a good understanding of the three communication me
 
 Remember to save the work you have done here today by running the `rosbackup` script in any idle WSL-ROS Terminal Instance *now*:
 
-    $ rosbackup.sh
+    $ wsl_ros backup
 
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />

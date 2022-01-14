@@ -4,26 +4,29 @@
 
 #### The Code
 
-Copy **all** of the code below into your `action_client.py` file.  Then, review the explainer [(below)](#explainer) to understand how this all works.
+Copy **all** of the code below into your `action_client.py` file.  Then, review [the explainer below](#explainer) to understand how this all works.
 
 ```python
-#! /usr/bin/env python
+#!/usr/bin/env python3
 
 import rospy
 import actionlib
 
-from com2009_actions.msg import CameraSweepAction, CameraSweepGoal
+from com2009_msgs.msg import CameraSweepAction, CameraSweepGoal
+
+node_name = "camera_sweep_action_client"
+action_server_name = "/camera_sweep_action_server"
 
 captured_images = 0
 def feedback_callback(feedback_data):
     global captured_images
     captured_images = feedback_data.current_image
-    print('FEEDBACK: Current yaw: {:.1f} degrees. Image(s) captured so far: {}...'.format(feedback_data.current_angle, 
-        captured_images))
+    print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. " \
+        f"Image(s) captured so far: {captured_images}...")
 
-rospy.init_node('camera_sweep_action_client')
+rospy.init_node(node_name)
 
-client = actionlib.SimpleActionClient('/camera_sweep_action_server', 
+client = actionlib.SimpleActionClient(action_server_name, 
             CameraSweepAction)
 client.wait_for_server()
 
@@ -35,8 +38,8 @@ client.send_goal(goal, feedback_cb=feedback_callback)
 
 client.wait_for_result()
 
-print("RESULT: Action State = {}".format(client.get_state()))
-print("RESULT: {} images saved to {}".format(captured_images, client.get_result()))
+print(f"RESULT: Action State = {client.get_state()}")
+print(f"RESULT: {captured_images} images saved to {client.get_result()}")
 
 ```
 
@@ -46,13 +49,13 @@ print("RESULT: {} images saved to {}".format(captured_images, client.get_result(
 
 [DFTS, of course](Week-1-Subscriber-Node#dfts)!
 
-As you know by now, in order to develop ROS nodes using Python we need to use the `rospy` library.  If we want to work with ROS Actions, we also need to import `actionlib`.  We already know the type of messages that we need to use to interact with the `/camera_sweep_action_server`, so we import that message type too (from the `com2009_actions` package where that message type is defined).  We need to import the full message definition: `CameraSweepAction` and well as the `Goal` message (which we use to actually make a call to the server):
+As you know by now, in order to develop ROS nodes using Python we need to use the `rospy` library.  If we want to work with ROS Actions, we also need to import `actionlib`.  We already know the type of messages that we need to use to interact with the `/camera_sweep_action_server`, so we import that message type too (from the `com2009_msgs` package where that message type is defined).  We need to import the full message definition: `CameraSweepAction` and well as the `Goal` message (which we use to actually make a call to the server):
 
 ```python
 import rospy
 import actionlib
 
-from com2009_actions.msg import CameraSweepAction, CameraSweepGoal
+from com2009_msgs.msg import CameraSweepAction, CameraSweepGoal
 ```
 
 ROS Actions provide ***feedback***, so we need to define a callback function for when we call the server, which will process that feedback data as it is published:
@@ -62,21 +65,33 @@ captured_images = 0
 def feedback_callback(feedback_data):
     global captured_images
     captured_images = feedback_data.current_image
-    print('FEEDBACK: Current yaw: {:.1f} degrees. Image(s) captured so far: {}...'.format(feedback_data.current_angle, 
-        captured_images))
+    print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. " \
+        f"Image(s) captured so far: {captured_images}...")
 ```
 
 As is standard practice when we construct ROS nodes, we must initialise them with a node name:
 
 ```python
-rospy.init_node('camera_sweep_action_client')
+rospy.init_node(node_name)
+```
+
+Where the `node_name` variable was assigned earlier on in the code as:
+
+```python
+node_name = "camera_sweep_action_client"
 ```
 
 Then, we connect to the action server using the `actionlib` `SimpleActionClient()` method, provide this with the name of the server that we wish to connect to and the type of messages that are used on the server (in this case `CameraSweepAction` messages):
 
 ```python
-client = actionlib.SimpleActionClient('/camera_sweep_action_server', 
+client = actionlib.SimpleActionClient(action_server_name, 
             CameraSweepAction)
+```
+
+Where the `action_server_name` variable was also assigned earlier on in the code too:
+
+```python
+action_server_name = "/camera_sweep_action_server"
 ```
 
 After that, the node simply waits until the action server is activated (if it isn't already):
@@ -100,6 +115,6 @@ Then, we simply wait for the action to complete, by using the `wait_for_result()
 ```python
 client.wait_for_result()
 
-print("RESULT: Action State = {}".format(client.get_state()))
-print("RESULT: {} images saved to {}".format(captured_images, client.get_result()))
+print(f"RESULT: Action State = {client.get_state()}")
+print(f"RESULT: {captured_images} images saved to {client.get_result()}")
 ```
