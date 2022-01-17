@@ -222,9 +222,20 @@ We can use the `rostopic pub` command to *publish* data to a topic from a termin
 
 As we discovered earlier, the `/cmd_vel` topic is expecting *linear* and *angular* data, each with an `x`, `y` and `z` component. We can get further help with formatting this message by using the autocomplete functionality within the terminal. *Type* the following into **TERMINAL 3** (copying and pasting won't work):
 
-    [TERMINAL 3] rostopic pub /cmd_vel geometry_msgs/Twist[SPACE][TAB][TAB]
+    [TERMINAL 3] rostopic pub /cmd_vel geometry_msgs/Twist[SPACE][TAB]
 
-1. Use this to help you enter velocity commands in the terminal. Enter values to make the robot *rotate on the spot*.  **Make a note of the command that you used**.
+The full message should then be presented to us:
+
+    $ rostopic pub /cmd_vel geometry_msgs/Twist "linear:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    angular:
+      x: 0.0
+      y: 0.0
+      z: 0.0"
+
+1. Scroll back through the message using the &larr; key on your keyboard and then edit the values of the various parameters, as appropriate. First, define some values that would make the robot *rotate on the spot*.  **Make a note of the command that you used**.
 1. Enter `Ctrl+C` in **TERMINAL 3** to stop the message from being published.
 1. Next, enter a command in **TERMINAL 3** to make the robot *move in a circle*.  **Again, make a note of the command that you used**.
 1. Enter `Ctrl+C` in **TERMINAL 3** to again stop the message from being published.
@@ -246,7 +257,7 @@ You will now create another node to control the motion of your TurtleBot3 by pub
 
         [TERMINAL 2] $ touch move_circle.py
 
-    And make this file executable using the `chmod` command.
+    ... and make this file executable using the `chmod` command.
 1. Open up this file in VS Code, then copy and paste the contents of [the publisher node from last week](Week-1-Publisher-Node) into the new `move_circle.py` file to get you started. Then edit the code to achieve the following:
     * Make your TurtleBot3 move in a circle with a path radius of approximately 0.5m.
     * The Python node needs to publish `Twist` messages to the `/cmd_vel` topic in order to make the TurtleBot move. Have a look at [this usage example](Week-2-Twist-Example).
