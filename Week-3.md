@@ -67,7 +67,7 @@ Last week you also learnt about [Robot Odometry](Week-2#odometry), which is publ
 
         [TERMINAL 2] $ chmod +x move_square.py
 
-1. Launch VS Code inside yur home directory and open the `move_square.py` file in the editor at the same time:
+1. Launch VS Code inside your home directory and open the `move_square.py` file in the editor at the same time:
 
         [TERMINAL 2] $ code ~ && code move_square.py
 
@@ -77,18 +77,18 @@ Last week you also learnt about [Robot Odometry](Week-2#odometry), which is publ
     * The robot's odometry will tell you how much the robot has moved and/or rotated, and so you should use this information to achieve the desired motion path. 
     * Your Python node will therefore need to *subscribe* to the `/odom` topic as well as *publish* to `/cmd_vel`.
 
-***Advanced features:***
+**Advanced features:**
 
 1. Adapt the node further to make the robot automatically stop once it has performed two complete loops.
 1. Make a launch file for this node, launch it using `roslaunch` and observe the outcome!
 
-After following a square motion path twice, your robot should now have stopped in the same place as it started. **Is this the case, or is there a difference?**  **If you have observed any discrepancies what might be the reason(s) for these?**
+After following a square motion path a few times, your robot should return to the same location that it started from. **Is this the case, or is there a difference? If you have observed any discrepancies what might be the reason(s) for these?**
 
 <a name="lidar" />
 
 ## Laser Displacement Data and The LiDAR Sensor
 
-Odometry is really important for robot navigation, but it can be subject to drift and accumulated error over time, as you may have observed in the previous exercise (it's better in simulation than it is on a real robot!).  Fortunately, we have another sensor on-board our robot which provides even richer information about its environment and we can use this to supplement the odometry information to enhance its navigation capabilities.
+Odometry is really important for robot navigation, but it can be subject to drift and accumulated error over time, as you may have observed in the previous exercise (although it *is* better in simulation than it is on a real robot though!)  Fortunately, we have another sensor on-board our robot which provides even richer information about its environment and we can use this to supplement the odometry information and enhance the robot's navigation capabilities.
 
 <a name="rviz" />
 
@@ -96,7 +96,7 @@ Odometry is really important for robot navigation, but it can be subject to drif
 
 #### Exercise 2: Using *RViz* to *Visualise* Robot Data
 
-We're going to place the robot in a more interesting environment now, so you'll need to make sure that you close down the Gazebo simulation that is currently running.  The best way to do this is to go to **TERMINAL 1** and enter `Ctrl+C` to close down all the Gazebo processes.  It may take a bit of time, but the Gazebo window will close down after 30 seconds or so of doing this.  You should also stop your `move_square` node, if that's still running too. 
+We're going to place the robot in a more interesting environment now, so you'll need to make sure that you close down the Gazebo simulation that is currently running.  The best way to do this is to go to **TERMINAL 1** and enter `Ctrl+C` to close down all the Gazebo processes.  It may take a bit of time, but the Gazebo window will close down after 30 seconds or so of doing this.  You should also stop your `move_square.py` node, if that's still running too. 
 
 1. Return to **TERMINAL 1** and enter the following to launch a new simulation:
 
@@ -214,9 +214,12 @@ In combination, the data from the LiDAR sensor and the robot's odometry (the rob
 
 #### Exercise 3: Building a map of an environment with SLAM
 
-1. Close down all ROS processes that are running now by entering `Ctrl+C` in each terminal: The Gazebo processes in **TERMINAL 1**, the *Bringup* processes in **TERMINAL 2** and the RViz processes running in **TERMINAL 3**.
+1. Close down all ROS processes that are running now by entering `Ctrl+C` in each terminal:
+    1. The Gazebo processes in **TERMINAL 1**.
+    1. The *Bringup* processes in **TERMINAL 2**.
+    1. The RViz processes running in **TERMINAL 3**.
 
-1. We're going to launch our robot into *another* new simulated environment now. We'll be creating a map of this environment using SLAM. To launch the simulation enter the following command in **TERMINAL 1**:
+1. We're going to launch our robot into *another* new simulated environment now, which we'll be creating a map of using SLAM! To launch the simulation enter the following command in **TERMINAL 1**:
 
         [TERMINAL 1] $ roslaunch com2009_simulations nav_world.launch
     
@@ -232,13 +235,13 @@ In combination, the data from the LiDAR sensor and the robot's odometry (the rob
         
     This will launch RViz again, and you should be able to see a model of your TurtleBot3 from a top-down view, this time with green dots representing the real-time LiDAR data. The SLAM tools will already have begun processing this data to start building a map of the boundaries that are currently visible to your robot based on its position in the environment.
 
-1. In **TERMINAL 3** launch the `turtlebot3_telop` node (you should know how to do this by now).  Re-arrange and re-size your windows so that you can see Gazebo, RViz *and* the `turtlebot3_teleop` terminal instance all at the same time:
+1. In **TERMINAL 3** launch the `turtlebot3_teleop` node (you should know how to do this by now).  Re-arrange and re-size your windows so that you can see Gazebo, RViz *and* the `turtlebot3_teleop` terminal instance all at the same time:
     
     <p align="center">
       <img src="figures/wk03/window_arrangement.png">
     </p>
 
-1. Drive the robot around the arena slowly, using the `turtlebot3_telop` node, and observe the map being updated in the RViz window as you do so. Drive the robot around until a map of the full environment has been generated.
+1. Drive the robot around the arena slowly, using the `turtlebot3_teleop` node, and observe the map being updated in the RViz window as you do so. Drive the robot around until a map of the full environment has been generated.
     
     <p align="center">
       <img src="figures/wk03/slam.png">
@@ -286,7 +289,7 @@ In combination, the data from the LiDAR sensor and the robot's odometry (the rob
       <img src="figures/wk03/slam_map.png">
     </p>
     
-    White regions represent the area that your robot has determined is open space and that it can freely move within.  Black regions on the other hand represent boundaries or objects that have been detected.  Any grey area on the map represents regions that remain unexplored, or that were inaccessible to the robot.
+    White regions represent the area that your robot has determined is open space and that it can freely move within.  Black regions, on the other hand, represent boundaries or objects that have been detected.  Any grey area on the map represents regions that remain unexplored, or that were inaccessible to the robot.
     
 1. Compare the map generated by SLAM to the real simulated environment.  **How accurately has the environment been mapped?** In a simulated environment this process should be pretty accurate, and the map should represent the simulated environment very well (unless you didn't allow your robot to travel around and see the whole thing!)  In a real environment this is often not the case.  **Have a think about why this might be.**
 1. Close the image using the `x` button on the right-hand-side of the *eog* window.
@@ -377,10 +380,12 @@ As mentioned above, the map that you created in the previous exercise can now be
     1. Change `{map name}` to the name of *your map file* as created in the previous exercise.
     1. Change the `initial_pose_x` and `initial_pose_y` default values. Current these are both set to `"0.0"`, but they need to be set to match the coordinates of the start zone of the `com2009_simulations/nav_world` environment (we may have given you a clue about these in the table earlier!) 
 
-1. Once you've made these changes, save the file and then launch it as follows:
+1. Once you've made these changes, save the file and then launch it:
 
-        [TERMINAL 2]: $ roslaunch week2_navigation navigation.launch
-    
+        [TERMINAL 2]: $ {BLANK} week2_navigation navigation.launch
+
+    > **FILL IN THE {BLANK}!** Which ROS command do we use to execute launch files?
+
 1. RViz and Gazebo should be launched, both windows looking something like this:
 
     <p align="center">
@@ -393,9 +398,9 @@ As mentioned above, the map that you created in the previous exercise can now be
 
     Finally, the green dots illustrate the real-time LaserScan data coming from the LiDAR sensor, as we saw earlier. This should be nicely overlaid on top of the boundaries in our map.
 
-1. To send a navigation goal to our robot we need to issue a request to the *move_base action server*. We will cover ROS actions later in this course, but for now, all you really need to know is that we can send a navigation goal by essentially publishing a message to a topic on the ROS network. In **TERMINAL 2** run `rostopic list` and filter this to show only topic related to `/move_base`:
+1. To send a navigation goal to our robot we need to issue a request to the *move_base action server*. We will cover ROS actions later in this course, but for now, all you really need to know is that we can send a navigation goal by publishing a message to a topic on the ROS network. In **TERMINAL 2** run `rostopic list` and filter this to show only topics related to `/move_base`:
 
-        [TERMINAL 2] $ rostopic list | grep move_base
+        [TERMINAL 2] $ rostopic list | grep /move_base
 
     This will be quite a long list, but right at the bottom you should see the following item:
 
@@ -418,9 +423,9 @@ As mentioned above, the map that you created in the previous exercise can now be
 
     **What type of message does this topic use, and which ROS package provides this message type?**
 
-1. Run another command now to find out wat structure this message type takes (you did this earlier for the [`LaserScan` messages published to the `/scan` topic](#rosmsg_info)).
+1. Run another command now to find out what the structure of this message is (you did this earlier for the [`LaserScan` messages published to the `/scan` topic](#rosmsg_info)).
 
-1. Knowing all this information now, we can use the `rostopic pub` command to issue a navigation goal to our robot, via the `/move_base_simple/goal` topic. This works exactly the same way as it did when we [published messages to the `/cmd_vel` topic last week](Week-2#rostopic_pub) to make the robot move at a velocity of our choosing.
+1. Knowing all this information now, we can use the `rostopic pub` command to issue a navigation goal to our robot, via the `/move_base_simple/goal` topic. This command works exactly the same way as it did when we [published messages to the `/cmd_vel` topic last week](Week-2#rostopic_pub) (when we made the robot move at a velocity of our choosing).
 
     Remember that the `rostopic pub` command takes the following format:
 
@@ -440,7 +445,7 @@ As mentioned above, the map that you created in the previous exercise can now be
               orientation:
                 w: 1.0
     
-    1. The `pose.position.x` and `pose.position.y` parameters define the location that we want the robot to move to, [as determined earlier](#goal_coords):
+    1. The `pose.position.x` and `pose.position.y` parameters define the location, in the environment, that we want the robot to move to, [as determined in the previous exercise](#goal_coords):
 
             pose:
               position:
@@ -461,12 +466,12 @@ As mentioned above, the map that you created in the previous exercise can now be
 
 **Summary:**
 
-We have just made a robot move by issuing navigation goal requests to an *Action Server* on our ROS Network. You will learn more about ROS Actions in [Week 5](Week-5), where you will start to understand how this communication method actually works. You will also learn how to create *Action Client Nodes* in Python, so that - in theory - everything that you have been doing on the command line in this exercise could be done programmatically instead.
+We have just made a robot move by issuing navigation goal requests to an *Action Server* on our ROS Network. You will learn more about ROS Actions in [Week 5](Week-5), where you will start to understand how this communication method actually works. You will also learn how to create *Action Client Nodes* in Python, so that - in theory - everything that you have been doing on the command-line in this exercise could be done programmatically instead.
 
 As you have observed in this exercise, in order to use ROS navigation tools to make a robot move autonomously around an environment there are a few important things that we need to provide to the Navigation Stack:
 
-1. We need **a map of the environment that we want to navigate around**. This means that our robot needs to have already explored the environment once beforehand to know what the environment actually looks like. We drove our robot around manually in this case but, often, soe sort of basic exploratory behaviour would be required in the first instance so that the robot can safely move around and create a map (using SLAM) without crashing into things! You will learn more about robotic search/exploration strategies in your lectures.
-1. We needed to tell the robot **its location within this environment to begin with**, so that it could compare the map file that we supplied to it with what it actually observes in the environment. If we didn't know where the robot's was to begin with, then some further exploration would be required to start with, in order for the robot to build confidence in its actual pose in the environment, prior to navigating it.
+1. We need **a map of the environment that we want to navigate around**. This means that our robot needs to have already explored the environment once beforehand to know what the environment actually looks like. We drove our robot around manually in this case but, often, some sort of basic exploratory behaviour would be required in the first instance so that the robot can safely move around and create a map (using SLAM) without crashing into things! You will learn more about robotic search/exploration strategies in your lectures.
+1. We needed to tell the robot **its location within this environment to begin with**, so that it could compare the map file that we supplied to it with what it actually observes in the environment. If we didn't know where the robot was to begin with, then some further exploration would be required to start with, in order for the robot to build confidence in its actual pose in the environment, prior to navigating it.
 1. We need to know **the coordinates of the locations that we want to move to**, before we can navigate to them! This may seem obvious, but it's an extra thing that we need to establish before we are able to navigate autonomously.
 
 ## Further Reading

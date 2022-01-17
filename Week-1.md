@@ -409,7 +409,7 @@ At the beginning of this lab session we launched our Gazebo Simulation and the `
     </launch>
     ```
 
-    > **Fill in the {BLANK}s!** Referring to [what we learned about the format of launch files earlier](#package_attributes), replace each `{BLANK}` above with the correct text to launch [the publisher node that you created in Exercise 6](#ex6).
+    > **FILL IN THE {BLANK}(s)!** Referring to [what we learned about the format of launch files earlier](#package_attributes), replace each `{BLANK}` above with the correct text to launch [the publisher node that you created in Exercise 6](#ex6).
 
 1. Use `roslaunch` to launch this file and test it out as it is (remember: `roslaunch {package name} {launch file}`). If everything looks OK then carry on to the next step.
 1. The launch file that you have just created should launch the `publisher.py` node, but not the `subscriber.py` node.  Add another `<node>` tag to launch the subscriber node as well.

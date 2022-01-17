@@ -34,7 +34,7 @@ if __name__ == '__main__':
     subscriber_instance.main_loop()
 ```
 
-> **Fill in the {BLANK}!** Replace the `{BLANK}` in the code above with the name of the topic that our [`publisher.py` node](Week-1-Publisher-Node) was set up to publish to! 
+> **FILL IN THE {BLANK}!** Replace the `{BLANK}` in the code above with the name of the topic that our [`publisher.py` node](Week-1-Publisher-Node) was set up to publish to! 
 
 <a name="explainer" />
 

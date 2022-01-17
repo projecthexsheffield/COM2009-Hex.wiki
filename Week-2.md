@@ -264,7 +264,7 @@ You will now create another node to control the motion of your TurtleBot3 by pub
     * Remember (as mentioned [earlier](#tb3_max_vels)) that for our robot, the maximum linear velocity (`linear.x`) is 0.26 m/s, and the maximum angular velocity (`angular.z`) is 1.82 rad/s. 
     * Make sure that you code your `shutdownhook()` correctly so that the robot stops moving when the node is shutdown (via `Ctrl+C` in the terminal that launched it).
 
-***Advanced features:***
+**Advanced features:**
 
 1. Create a launch file to launch this *and* your `odom_subscriber.py` node simultaneously with a single `roslaunch` command. Refer to the launch file that you created [last week](Week-1#ex8) for a reminder on how to do this.
 

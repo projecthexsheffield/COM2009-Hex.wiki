@@ -2,10 +2,10 @@
 
 ### Building a single publisher-subscriber node to achieve odometry-based control
 
-Below you will find a template Python script to show you how you can both publish to `cmd_vel` and subscribe to `/odom` in the same node.  This will help you to build a *closed-loop* controller to make your robot follow a **square motion path**: you can publish velocity commands to `/cmd_vel` to make the robot move, monitor the robot's *position* and *orientation* in real-time, determine when the desired movement has been completed, and then update the velocity commands accordingly.  
+Below you will find a template Python script to show you how you can both publish to `/cmd_vel` and subscribe to `/odom` in the same node.  This will help you to build a *closed-loop* controller to make your robot follow a **square motion path**: you can publish velocity commands to `/cmd_vel` to make the robot move, monitor the robot's *position* and *orientation* in real-time, determine when the desired movement has been completed, and then update the velocity commands accordingly.  
 
 ```python
-#{don't forget the shebang!!}
+#{BLANK}
 # a template for the move_square exercise
 
 import rospy
@@ -61,8 +61,8 @@ class Square:
         self.turn = False
 
         # setup a cmd_vel publisher and an odom subscriber:
-        self.pub = rospy.Publisher('cmd_vel', Twist, queue_size=10)
-        self.sub = rospy.Subscriber('odom', Odometry, self.callback_function)
+        self.pub = rospy.Publisher("cmd_vel", Twist, queue_size=10)
+        self.sub = rospy.Subscriber("odom", Odometry, self.callback_function)
 
         rospy.init_node(node_name, anonymous=True)
         self.rate = rospy.Rate(10) # hz
@@ -126,3 +126,5 @@ if __name__ == '__main__':
     except rospy.ROSInterruptException:
         pass
 ```
+
+> **FILL IN THE {BLANK}!** Remember that there is [something that we must include at the start of every Python Node that we create](Week-1-Publisher-Node#dfts)!
