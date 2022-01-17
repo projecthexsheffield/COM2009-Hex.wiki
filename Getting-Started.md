@@ -162,7 +162,7 @@ If you don't see the `$` symbol, then this means that the terminal is actively r
       <strong><em>Make sure that this is always the case!</em></strong>
     </p>
 
-1. You can close VS Code down again now, we'll launch it again as soon as we need it on the Week 1 page.
+1. You can close VS Code down again now, we'll launch it again when we need it.
 
 <a name="rdp" />
 

@@ -53,7 +53,9 @@ ROS applications are organised into *packages*.  ROS packages are collections of
       <img src="figures/wk01/wt_new_tab.png">
     </p>
     
-    (or, alternatively, press the `Ctrl+Shift+T` keyboard shortcut).  In the new terminal instance enter the following command:
+    (or, alternatively, press the `Ctrl+Shift+T` keyboard shortcut).
+    
+1. In the new terminal instance enter the following command:
         
         [TERMINAL 2] $ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
 
@@ -125,10 +127,10 @@ Within that, we also have (amongst other things) a `<node>` tag which tells ROS 
 ```
 
 The attributes here have the following meaning:
-* __pkg__: The name of the *ROS package* containing the functionality that we want to launch.
-* __type__: The full name of the script (i.e. *ROS Node*) that we want to execute within that package.
-* __name__: A descriptive name that we want to give to the ROS node, which will be used to register it on the ROS Network.
-* __output__: The place where any output from the node will be printed (either *screen* where the output will be printed to our terminal window, or *log* where the output will be printed to a log file).
+* `pkg`: The name of the *ROS package* containing the functionality that we want to launch.
+* `type`: The full name of the script (i.e. *ROS Node*) that we want to execute within that package (including the file extension, if it has one).
+* `name`: A descriptive name that we want to give to the ROS node, which will be used to register it on the ROS Network.
+* `output`: The place where any output from the node will be printed (either *screen* where the output will be printed to our terminal window, or *log* where the output will be printed to a log file).
 
 <a name="nodes" />
 
@@ -241,19 +243,25 @@ It is important to work in a specific filesystem location when we create and wor
 
 1. Navigate into this new package directory and use `ls` to list the content that has been created by the `catkin_create_pkg` tool.
 
-Catkin packages are typically organised in the following way, and have a few essential features that **must** be present in order for the package to be valid.  These items are highlighted with [*]:
+    Catkin packages are typically organised in the following way, and have a few essential features that **must** be present in order for the package to be valid.  These items are highlighted with [*]:
 
-    package_folder/      -- All packages must be self-contained within their own root folder [*]
-      |-launch/          -- A folder for launch files (optional)
-      |-src/             -- A folder for source files (python scripts etc)
-      |-CMakeLists.txt   -- Rules for compiling the package [*]
-      `-package.xml      -- Information about the package [*]
+        package_folder/    -- All packages must be self-contained within their own root folder [*]
+        |-launch/          -- A folder for launch files (optional)
+        |-src/             -- A folder for source files (python scripts etc)
+        |-CMakeLists.txt   -- Rules for compiling the package [*]
+        `-package.xml      -- Information about the package [*]
 
-You will have noticed that the `catkin_create_pkg` tool made sure that the essential features of a Catkin Package were created when we asked it to build the `week1_pubsub` package above.
+    You will have noticed that the `catkin_create_pkg` tool made sure that the essential features of a Catkin Package were created when we asked it to build the `week1_pubsub` package above.
 
-1. Finally, we will run `CMake` on the package (using `catkin build`) to register it on our ROS system and make sure there are no errors with its definition so far:
+1. Before we do anything else, it's good practice to now run `CMake` on the package (using `catkin build`) to register it on our ROS system and make sure there are no errors with its definition so far:
 
         [TERMINAL 1] $ catkin build week1_pubsub
+    
+    Finally, "re-source" your environment using the following alias:
+
+        [TERMINAL 1] $ src
+
+    ... and we're good to go.
 
 <a name="ex6" />
 
@@ -294,7 +302,7 @@ You will have noticed that the `catkin_create_pkg` tool made sure that the essen
     
     (Remember that `~` is an alias for your home directory (`/home/student/`), and so the above command tells VS Code to launch inside this directory so that you can use the VS Code file explorer to browse all the files and folders within it).
 
-1. Once VS Code launches ***[make sure that the "Remote - WSL" VS Code extension is enabled](Getting-Started#remote_wsl)!!***
+1. Once VS Code launches **[make sure that the "Remote - WSL" VS Code extension is enabled](Getting-Started#remote_wsl)!!**
 
 1. You should see a file explorer pane on the left-hand-side of the app (use the `Ctrl+Shift+E` keyboard shortcut to launch the file explorer if it's not visible). Use the file explorer to navigate to your `week1_pubsub` package directory (`~/catkin_ws/src/week1_pubsub/`), locate the `publisher.py` file that you have just created in the `/week1_pubsub/src/` folder and click on the file to open it. 
 
@@ -310,12 +318,12 @@ You will have noticed that the `catkin_create_pkg` tool made sure that the essen
     
     If you see a message in the terminal similar to the following then the node has been launched successfully:
         
-        publisher node is active...
+        [INFO] [#####]: The 'simple_publisher' node is active...
 
     We can further verify that our publisher node is running using a number of different tools. Try the following in **TERMINAL 3**:
 
-1. `$ rosnode list`: This will provide a list of all the nodes that are currently active on the system. Verify that the `/publisher_node` is visible in this list.
-1. `$ rostopic list`: This will provide a list of the topics that are currently being used by nodes on the system. Verify that the `/chatter` topic is present within this list.
+1. `$ rosnode list`: This will provide a list of all the nodes that are currently active on the system. Verify that the name of our publisher node is visible in this list.
+1. `$ rostopic list`: This will provide a list of the topics that are currently being used by nodes on the system. Verify that the name of the topic that our publisher is publishing messages to is present within this list.
 
 <a name="rostopic" />
 
@@ -362,7 +370,7 @@ You should then be presented with a list of the available arguments for the `ros
 
 #### Exercise 7: Creating a subscriber node
 
-You will now create another node to *subscribe* to the `/chatter` topic and access the information that our publisher node is outputting.
+You will now create another node to *subscribe* to the topic that our publisher node is broadcasting messages to, to access the information within the topic messages.
 
 1. In **TERMINAL 3** use the filesystem commands that were introduced earlier (`cd`, `ls` and `roscd`) to navigate to the `src` folder of the `week1_pubsub` package that we created earlier.
 1. Use the same procedure as before to create a new empty Python file called `subscriber.py` and make it executable.
@@ -370,8 +378,8 @@ You will now create another node to *subscribe* to the `/chatter` topic and acce
 
 1. Use `rosrun` (remember: `rosrun {package name} {script name}`) to run your newly created `subscriber.py` node. If your publisher and subscriber nodes are working correctly you should see an output like this:
     
-    <p align="center">CHANGE TO GIF<br />
-      <img src="figures/wk01/subscriber_output.png">
+    <p align="center">
+      <img src="figures/wk01/subscriber_output.gif">
     </p>
 
 1. As before, we can find out what nodes are running on our system by using the `$ rosnode list` command. Open a new terminal window (**TERMINAL 4**), run this and see if you can identify the nodes that you have just launched.
@@ -396,10 +404,12 @@ At the beginning of this lab session we launched our Gazebo Simulation and the `
 
     ```xml
     <launch>
-      <node pkg="week1_pubsub" type="publisher.py" name="pub_node"  output="screen">
+      <node pkg={BLANK} type={BLANK} name="pub_node"  output="screen">
       </node>
     </launch>
     ```
+
+    > **Fill in the {BLANK}s!** Referring to [what we learned about the format of launch files earlier](#package_attributes), replace each `{BLANK}` above with the correct text to launch [the publisher node that you created in Exercise 6](#ex6).
 
 1. Use `roslaunch` to launch this file and test it out as it is (remember: `roslaunch {package name} {launch file}`). If everything looks OK then carry on to the next step.
 1. The launch file that you have just created should launch the `publisher.py` node, but not the `subscriber.py` node.  Add another `<node>` tag to launch the subscriber node as well.
