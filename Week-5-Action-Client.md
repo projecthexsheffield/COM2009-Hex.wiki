@@ -1,4 +1,5 @@
-## Week 5 ROS Actions: Client Node
+## Week 5 ROS Actions
+### Client Node
 
 <a name="code" />
 
@@ -21,7 +22,7 @@ captured_images = 0
 def feedback_callback(feedback_data):
     global captured_images
     captured_images = feedback_data.current_image
-    print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. " \
+    print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. "
         f"Image(s) captured so far: {captured_images}...")
 
 rospy.init_node(node_name)
@@ -65,7 +66,7 @@ captured_images = 0
 def feedback_callback(feedback_data):
     global captured_images
     captured_images = feedback_data.current_image
-    print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. " \
+    print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. "
         f"Image(s) captured so far: {captured_images}...")
 ```
 

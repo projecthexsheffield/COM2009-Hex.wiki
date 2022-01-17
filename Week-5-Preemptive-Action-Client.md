@@ -1,4 +1,5 @@
-## Week 5 ROS Actions: Preemptive Client Node
+## Week 5 ROS Actions
+### Preemptive Client Node
 
 <a name="code" />
 
@@ -18,7 +19,7 @@ class preemptiveActionClient():
    
     def feedback_callback(self, feedback_data):
         self.captured_images = feedback_data.current_image
-        print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. " \
+        print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. "
             f"Image(s) captured so far: {self.captured_images}...")
 
     def __init__(self):
@@ -68,12 +69,10 @@ class preemptiveActionClient():
         print(f"RESULT: {self.captured_images} images saved to {self.client.get_result()}")
 
 if __name__ == '__main__':
-    client_instance = preemptiveActionClient()
-    try:
-        client_instance.main()
-    except rospy.ROSInterruptException:
-        pass
+    {BLANK}
 ```
+
+> **FILL IN THE {BLANK}!** We have contained all our code inside a nice Python Class now, but how do we actually instantiate it and invoke the Action Call? ([We have been doing this from the very beginning](Week-1-Publisher-Node), and the process is very much the same here!)
 
 <a name="explainer" />
 
@@ -89,11 +88,11 @@ The *feedback callback function* is exactly the same, except we are now making t
 ```python
 def feedback_callback(self, feedback_data):
     self.captured_images = feedback_data.current_image
-    print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. " \
+    print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. "
         f"Image(s) captured so far: {self.captured_images}...")
 ```
 
-We now have an `__init__()` method inside the class, which will be executed as soon as the class is instantiated (later in the code).  Here, we do all our initialisations:
+We now have an `__init__()` method inside the class, which will be executed as soon as the class is instantiated.  Here, we do all our initialisations:
 * Initialise some variables (`captured_images`, `action_complete`) and make them available throughout the class by assigning them to `self`.
 * Initialise the node (with a name).
 * Create the action ***goal*** object, which will be populated later.
@@ -162,13 +161,9 @@ def main(self):
 
 The only difference is that we set the `action_complete` flag to `True` if the action manages to complete successfully.
 
-Finally, this bit at the end actually launches the action server by instantiating the class (as `client_instance`) and then running the `main()` class method within it, all of which we have defined above.
+Finally, at the very bottom we need to actually launch the action server by instantiating the class and running the right class method from within it (taking care to do some error checking at the same time...
 
 ```python
 if __name__ == '__main__':
-    client_instance = preemptiveActionClient()
-    try:
-        client_instance.main()
-    except rospy.ROSInterruptException:
-        pass
+    ...
 ```

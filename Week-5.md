@@ -20,7 +20,7 @@ By the end of this session you will be able to:
 1. Recognise how ROS Actions differ from ROS Services and explain where this method might be useful in robot applications.
 1. Explain the structure of Action messages and identify the relevant information within them, enabling you to build Action Servers and Clients.
 1. Implement Python Action *Client* nodes that utilise *concurrency* and *preemption*.
-1. Develop Action Server & Client nodes, utilising custom action messages, to invoke a robotic search strategy. [UPDATE]
+1. Develop Action Server & Client nodes that could be used as the basis for a robotic search strategy.
 
 ## Getting Started
 
@@ -30,7 +30,7 @@ Launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows S
 
 ## Calling an Action Server
 
-Before we talk about what actions actually are, we're going to dive straight in and see one in *action* (no pun intended).  As you may remember from the Week 3 session, you actually used a ROS Action to make your robot navigate autonomously in [Exercise 4](Week-3#ex4), by calling an action server from the command-line. We will do a similar thing now, in a different application, but this time we will look at what is going on in a bit more detail.
+Before we talk about what actions actually are, we're going to dive straight in and see one in *action* (no pun intended).  As you may remember from the Week 3 session, you actually used a ROS Action to make your robot navigate autonomously in [Exercise 4](Week-3#ex4), by calling an action server from the command-line. We will do a similar thing now, in a different application, and this time we'll look at what is going on in a bit more detail.
 
 <a name="ex1" />
 
@@ -42,7 +42,7 @@ We'll play a little game here.  We're going to launch our TurtleBot3 Waffle in a
 
         [TERMINAL 1] $ roslaunch com2009_simulations mystery_world.launch
 
-    Messages in the terminal should indicate that ROS and the Gazebo simulation have been launched, but that's about it!
+    Messages in the terminal should indicate that *something* has happened, but that's about all you will see!
 
 1. Next, *open up a new instance of the Windows Terminal Application* by pressing the "New Tab" button whilst pressing the `Shift` key (we'll call this **WT(B)**):
     
@@ -73,7 +73,7 @@ We'll play a little game here.  We're going to launch our TurtleBot3 Waffle in a
     1. Do this *again* to launch *another Windows Terminal instance*, which we'll call **WT(D)**
     1. You should now have *four* Windows Terminal applications open! Arrange these so that they are all visible: 
         
-        <p align="center">UPDATE:<br />
+        <p align="center">
           <img src="figures/wk05/four_win_terms.png">
         </p>
 
@@ -160,16 +160,16 @@ Recall the [five messages associated with the action server in the exercise abov
     
 The top item there hints at the most important feature of ROS Actions: they can be cancelled (or *"preempted"*), which we'll learn more about later.  
 
+<p align="center">
+  <img src="figures/wk05/action_msgs.png">
+</p>
+
 <a name="rostopic_for_actions" />
 
 The other thing to note is that - where we used the `rosservice` command to interrogate the ROS Services that were active on our ROS network last week - Actions use ROS Topics, so we use `rostopic` commands to interrogate action servers:
 1. `rostopic list`: to identify the action servers that are available on the network.
 1. `rostopic echo`: to view the messages being published by a given action server.
 1. `rostopic pub`: to call an action from the command-line. 
-
-<p align="center">
-  <img src="figures/wk05/action_msgs.png">
-</p>
 
 ### The Format of Action Messages
 
@@ -318,9 +318,9 @@ Actions are extremely useful for invoking robotic behaviours or processes that m
 ### A Summary of ROS Actions
 
 ROS Actions work a lot like ROS Services, but they have the following key differences:
-1. They are *asynchronous*: a client can do other things while it waits for an action to complete.
-1. They can be *cancelled* (or *preempted*): If something is taking too long, or if something else has happened, then an Action Client can cancel an Action whenever it needs to.
-1. They provide feedback to the client, so that it can monitor what is happening and act accordingly (i.e. preempt an action, if necessary).
+1. **They are asynchronous**: a client can do other things while it waits for an action to complete.
+1. **They can be cancelled** (or *preempted*): If something is taking too long, or if something else has happened, then an Action Client can cancel an Action whenever it needs to.
+1. **They provide feedback** to the client, so that it can monitor what is happening and act accordingly (i.e. preempt an action, if necessary).
 
 This mechanism is therefore useful for robotic operations that may take a long time to execute, or where intervention might be necessary.
 
@@ -340,7 +340,7 @@ There are plenty of clues there, so once you have identified the name and the lo
 
 Don't worry too much about all the content associated with obtaining and manipulating camera images in there, we'll learn more about this [next week](Week-6).  Instead, focus on the general overall structure of the code and the way that the action server is implemented.
 
-As a starting point, consider the way in which the action server is initialised and the way a callback function is defined to contain all the code that will be executed when the action is called:
+As a starting point, consider the way in which the action server is initialised and the way a callback function is defined to encapsulate all the code that will be executed when the action is called:
 
 ```python
 self.actionserver = actionlib.SimpleActionServer("/camera_sweep_action_server", 
@@ -357,13 +357,13 @@ self.robot_controller = Tb3Move()
 self.robot_odom = Tb3Odometry()
 ```
 
-Which are imported (at the start of the code) from an external `tb3.py` module that lives in the same package `src` directory as the ation server itself:
+Which are imported (at the start of the code) from an external `tb3.py` module that lives in the same directory as the action server itself:
 
 ```python
 from tb3 import Tb3Move, Tb3Odometry
 ```
 
-This is to simplify the process of obtaining odometry data and controlling the robot, whilst keeping the actual action server code itself more concise. Have a look at the `tb3.py` module to discover exactly how these Python classes work.
+We do this to simplify the process of obtaining odometry data and controlling the robot, whilst keeping the actual action server code itself more concise. Have a look at the `tb3.py` module to discover exactly how these Python classes work.
 
 Look inside the action server callback function to see how the camera sweep operation is performed once the action has been called:
 
@@ -413,9 +413,9 @@ self.robot_controller.stop()
 
 #### Exercise 4: Developing an "Obstacle Avoidance" behaviour using an Action Server
 
-Knowing what you now do about ROS Actions, **do you think the Service Server/Client systems that we developed last week were actually appropriate use cases for ROS Services?**  Probably not!  In fact, *Action* Server/Client methods would have probably been more appropriate! 
+Knowing what you now do about ROS Actions, do you think the Service Server/Client systems that we developed last week were actually appropriate use cases for ROS Services?  Probably not!  In fact, *Action* Server/Client methods would have probably been more appropriate! 
 
-[Over the next two exercises, using everything you have learnt so far and improving on what we did in Exercise 4 last week, you are now going to construct your own Action Server and Client nodes to make your robot perform a search of its environment.]
+You are now going to construct your own Action Server and Client nodes to implement a more effective obstacle avoidance behaviour that could form the basis of an effective search strategy.
 
 **Step 1**
 
@@ -431,13 +431,13 @@ Start by programming your `search_server.py` action server node:
 1. The action server should make the robot move forwards until an obstacle is detected ahead of it.
 1. Similarly to the *Service Server* that you created last week, your *Action Server* here should be configured to accept two ***goal*** parameters:
     1. The speed (in m/s) at which the robot must move forwards when the action server is called.  Consider doing some error checking on this to make sure a velocity request is less than the maximum speed that the robot's wheel motors can actually achieve (0.26 m/s)!
-    1. The distance (in meters) at which the robot should stop ahead of any objects or boundary walls that it has detected in front of it. To do this you will need to subscribe to the `/scan` topic.  Be aware that an object may not be directly in front of your robot, so you may need to monitor a range of LaserScan data-points to make the collision avoidance behaviour effective (recall the [LaserScan callback example from last week](Week-4-Scan-Callback-Function) and also have a look at a further class within the `com2009_examples` `tb3.py` module that might help you with this).
+    1. The distance (in meters) at which the robot should stop ahead of any objects or boundary walls that it has detected in front of it. To do this you will need to subscribe to the `/scan` topic.  Be aware that an object may not be directly in front of your robot, so you may need to monitor a range of LaserScan data points to make the collision avoidance effective (recall the [LaserScan callback example from last week](Week-4-Scan-Callback-Function) and also have a look at a further class within the `com2009_examples` `tb3.py` module that might help you with this).
 1. Whilst your server performs its task it should provide the following ***feedback*** to the Action Caller:
     1. The distance travelled (in meters) since the current action was initiated.
 
-    To do this you will need to subscribe to the `/odom` topic. Remember from earlier that [there is a `Tb3Odometry()` class within the `com2009_examples` `tb3.py` module](#tb3_module) that might help you with obtaining this data.
-    
-    Remember also that your robot's orientation shouldn't change over the course of a single action call, only its `linear.x` and `linear.y` positions should vary.  Bear in mind however that the robot won't necessarily be moving along the `X` or `Y` axis, so you will need to consider the total distance travelled in the `X-Y` plane.  You should have done this in the [Week 3 Move Square Exercise](Week-3#ex1), so refer to this if you need a reminder.
+        To do this you will need to subscribe to the `/odom` topic. Remember from earlier that [there is a `Tb3Odometry()` class within the `com2009_examples` `tb3.py` module](#tb3_module) that might help you with obtaining this data.
+        
+        Remember also that your robot's orientation shouldn't change over the course of a single action call, only its `linear.x` and `linear.y` positions should vary.  Bear in mind however that the robot won't necessarily be moving along the `X` or `Y` axis, so you will need to consider the total distance travelled in the `X-Y` plane.  You should have done this in the [Week 3 `move_square` exercise](Week-3#ex1), so refer to this if you need a reminder.
 
 1. Finally, on completion of the action, your server should provide the following ***result***:
     1. The *total* distance travelled (in meters) over the course of the action.
@@ -459,7 +459,6 @@ Next, program your `search_client.py` action client:
 1. The client needs to issue a correctly formatted goal to the server.
 1. The client should be programmed to monitor the feedback data from the Server.  If it detects from this that the robot has travelled a distance greater than 2 meters without coming into contact with an obstacle, then it should cancel the current action call using the `cancel_goal()` `actionlib` method.
 1. Be sure to return to your `search_server.py` server node to also program the correct behaviours on receipt of a preempt request too. 
-1. Have a go at reorienting your robot in between successive action calls (using the `turtlebot3_teleop` node), to make sure that it is robustly stopping in front of obstacles when approaching them from a range of different angles, and to ensure that your preemption functionality works correctly.
 
 **Testing**
 
@@ -470,6 +469,12 @@ As you develop your action server/client nodes for this exercise there are two s
 Or, for something a bit more challenging, you might want to try this one instead:
 
     $ roslaunch turtlebot3_gazebo turtlebot3_stage_4.launch
+
+Once you have everything in place, have a go at launching the action server and making successive calls to it using your client node. Reorient your robot between successive calls (using the `turtlebot3_teleop` node), to make sure that it is robustly stopping in front of obstacles when approaching them from a range of different angles. 
+
+Make sure that your preemption functionality works correctly too, so that the robot never moves any further that 2 meters during a given action call. 
+
+
 
 <a name="advanced" />
 
