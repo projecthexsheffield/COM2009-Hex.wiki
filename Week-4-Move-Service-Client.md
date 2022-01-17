@@ -10,7 +10,7 @@ Copy **all** of the code below into your `move_client.py` file.  Then, review [t
 #! /usr/bin/env python3
 
 import rospy
-from com2009_msgs.srv import SetBool, SetBoolRequest
+from com2009_msgs.srv import SetBool, {BLANK}
 import sys
 
 service_name = "/move_service"
@@ -22,12 +22,14 @@ rospy.wait_for_service(service_name)
 
 service = rospy.ServiceProxy(service_name, SetBool)
 
-service_request = SetBoolRequest()
+service_request = {BLANK}()
 service_request.request_signal = True
 
 service_response = service(service_request)
 print(service_response)
 ```
+
+> **FILL IN THE {BLANK}!** Consider the `import` statement for [the service *Server* that we created earlier](Week-4-Move-Server) and fill in the `{BLANK}` above based on the portion of the `SetBool` service message that a service *Client* might need to use instead. (Note: the same `{BLANK}` appears in two places in the code above).
 
 <a name="explainer" />
 
@@ -38,7 +40,7 @@ print(service_response)
 #! /usr/bin/env python3
 ```
 
-Again, the first step when building a Python node is to import the `rospy` library so that Python and ROS can interact. This service client will use the `SetBool` service message from the `com2009_msgs` package, so we then need to import the full definition of the `SetBool` Service Message, as well as the ***Request*** portion (`SetBoolRequest`), which we will need to use to actually issue a service call. Finally, we import the Python `sys` module for some error handling, which we don't need to worry about too much:
+Again, the first step when building a Python node is to import the `rospy` library so that Python and ROS can interact. This service client will use the `SetBool` service message from the `com2009_msgs` package, so we then need to import the full definition of the `SetBool` Service Message, as well as the  portion of the message that we will need to use to actually issue a service call. Finally, we import the Python `sys` module for some error handling, which we don't need to worry about too much:
 
 After the imports we define the service that we want to call and assign this to a variable called `service_name` (we do this for convenience, since we will use this a couple of times). We also define the node name too and assign this to the variable `node_name`:
 
@@ -65,10 +67,10 @@ Once it *is* running, we create a connection to it and specify the service messa
 service = rospy.ServiceProxy(service_name, SetBool)
 ```
 
-We then create an instance of the ***Request*** part of the service message and assign it to a variable called `service_request`. We then populate this with the data that we need to provide to the Server in order to make the service call. As you should know from earlier, the only parameter within the ***Request*** portion of the `SetBool` service message is a boolean called `request_signal`:
+We then create an instance of the {BLANK} part of the service message, and assign it to a variable called `service_request`. We then populate this with the data that we need to provide to the Server in order to make the service call.
 
 ```python
-service_request = SetBoolRequest()
+service_request = {BLANK}()
 service_request.request_signal = True
 ```
 

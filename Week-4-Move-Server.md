@@ -10,7 +10,7 @@ Copy **all** of the code below into your `move_server.py` file.  Then, review [t
 #! /usr/bin/env python3
 
 import rospy
-from geometry_msgs.msg import Twist
+from {BLANK}.msg import Twist
 from com2009_msgs.srv import SetBool, SetBoolResponse
 
 node_name = "move_service_server"
@@ -23,7 +23,7 @@ def callback_function(service_request):
     service_response = SetBoolResponse()
 
     if service_request.request_signal == True:
-        print("the move_service server received a 'true' request and the robot will now move for 5 seconds...")
+        print(f"The '{node_name}' received a 'true' request and the robot will now move for 5 seconds...")
 
         StartTime = rospy.get_rostime()
 
@@ -31,7 +31,7 @@ def callback_function(service_request):
         pub.publish(vel)
 
         rospy.loginfo('Published the velocity command to /cmd_vel')
-        while rospy.get_rostime().secs - StartTime.secs < 5:
+        while (rospy.get_rostime().secs - StartTime.secs) < 5:
             continue
 
         rospy.loginfo('5 seconds have elapsed, stopping the robot...')
@@ -47,10 +47,12 @@ def callback_function(service_request):
     return service_response
 
 rospy.init_node(node_name)
-my_service = rospy.Service('/move_service', SetBool, callback_function)
+my_service = rospy.Service("/move_service", SetBool, callback_function)
 rospy.loginfo(f"the '{node_name}' is ready to be called...")
 rospy.spin()
 ```
+
+> **FILL IN THE {BLANK}!** Which message package does [the `Twist` message](Week-2-Twist-Example) belong to?
 
 <a name="explainer" />
 
@@ -92,7 +94,7 @@ We'll come back to this in more detail in a bit and first jump to the part of th
 
 ```python
 rospy.init_node(node_name)
-my_service = rospy.Service('/move_service', SetBool, callback_function)
+my_service = rospy.Service("/move_service", SetBool, callback_function)
 rospy.loginfo(f"the '{node_name}' is ready to be called...")
 rospy.spin()
 ```
@@ -133,7 +135,7 @@ If the `service_request.request_signal` value is `True`, then we perform the fol
 1. Print a status message to tell the Service *caller* that a `True` value has been received:
     
     ```python
-    print("the move_service server received a 'true' request and the robot will now move for 5 seconds...")
+    print(f"The '{node_name}' received a 'true' request and the robot will now move for 5 seconds...")
     ```
     
 1. Get the current ROS time using the `rospy.get_rostime()` function:
@@ -154,7 +156,7 @@ If the `service_request.request_signal` value is `True`, then we perform the fol
 1. Setup a while loop to act as a timer, and wait until 5 seconds has elapsed before doing anything else:
 
     ```python
-    while rospy.get_rostime().secs - StartTime.secs < 5:
+    while (rospy.get_rostime().secs - StartTime.secs) < 5:
         continue
     ```
     

@@ -11,7 +11,7 @@
 
 ## Introduction
 
-In this session you will learn about another communication method that can be used to transmit data/information and invoke actions across a ROS Network: ROS *Services*. You will learn how ROS Services can be used in combination with the standard publisher/subscriber principles that you already know about to control a robot more effectively for certain actions or operations.
+In this session you will learn about another communication method that can be used to transmit data/information and invoke actions across a ROS Network: ROS *Services*. You will learn how ROS Services can be used in combination with the standard publisher/subscriber principles that you already know about to control a robot more effectively for certain operations.
 
 ### Intended Learning Outcomes
 
@@ -59,7 +59,7 @@ Another way to pass data between ROS Nodes is by using **Services**.  These are 
   <img src="figures/wk04/topic_vs_service.png">
 </p>
 
-Services are therefore *Synchronous*: When a ROS node sends a request to a service (as a Service *Client*) it can't do anything else until the service has been completed and the Service *Server* has sent a response.  This can be useful for a number of different scenarios:
+Services are therefore *Synchronous*: When a ROS node sends a request to a service (as a Service *Client*) it can't do anything else until the service has been completed and the Service *Server* has sent a response back.  This can be useful for a number of different scenarios:
 * **Discrete, short-duration actions:**
     * A robot might need to do something before it can move on to something else, i.e.: it needs to see something before it can move towards it.
     * High definition cameras generate large amounts of data and consume battery power, so you may wish to turn a camera on for a specific amount of time (e.g. until an image has been captured) and then turn it off again.
@@ -251,18 +251,22 @@ The service should respond to four different movement commands to invoke four di
 
 The Server should make the robot perform the desired action for a duration that is also specified within the service message (in seconds).
 
+**Procedure:**
+
 1. Close down the Service Server that is currently running in **TERMINAL 2**.
-1. Create a new node in the `week4_services` package that you have been working in so far. Navigate to the `week4_services/src` folder using `roscd`:
+1. Create a new node in the `week4_services` package that you have been working in so far.
+    
+    1. Navigate to the `week4_services/src` folder using `roscd`:
 
-        [TERMINAL 2] $ roscd week4_services/src
+            [TERMINAL 2] $ roscd week4_services/src
         
-1. You can use the `move_server.py` node that you created earlier as a starting point if you want to. Copy the file and rename it `timed_move_server.py` using the `cp` command:
+    1. You can use the `move_server.py` node that you created earlier as a starting point if you want to. Copy the file and rename it `timed_move_server.py` using the `cp` command:
 
-        [TERMINAL 2] $ cp move_server.py timed_move_server.py
+            [TERMINAL 2] $ cp move_server.py timed_move_server.py
 
-1. Launch this new file in VS Code and modify it as follows:
-    1. Change the imports to utilise the correct service message type (`com2009_msgs/TimedMovement`)
-    1. Modify the `rospy.Service` call to use the `TimedMovement` service message type
+1. Launch your new `timed_move_server.py` file in VS Code and modify it as follows:
+    1. Change the imports to utilise the correct service message type (`com2009_msgs/TimedMovement`).
+    1. Modify the `rospy.Service` call to use the `TimedMovement` service message type.
     1. Develop the `callback_function()` to:
         1. Process the **two** bits of data that will be provided to it via the `service_request` input argument (see the ***Request*** portion of the `TimedMovement` service message).
         1. Make the robot perform the correct action.
@@ -275,7 +279,7 @@ You should now understand how to use the ROS Service architecture and understand
 
 > **Remember:** *Services are **Synchronous** and are useful for one-off, quick actions; or for offloading jobs or computations that might need to be done before something else can happen.  (Think of it as a transaction that you might make in a shop: You hand over some money, and in return you get a chocolate bar, for example!)*
 
-Over the last four weeks you have learnt how to use a range of key ROS tools, and you should now understand some of the ways that ROS works and how you might approach a Robot Programming task using this framework.  In the final exercise for this session we will consolidate some of the things that you should now know...
+Over the last four weeks you have learnt how to use a range of key ROS tools, and you should now understand some of the ways that ROS works and how you might approach a robot programming task using this framework.  In the final exercise this week we will consolidate some of the things that you should now know:
 * How to publish and subscribe to topics.
 * How to make a robot move.
 * How to interpret Laser Displacement Data from the LiDAR sensor.
@@ -314,11 +318,11 @@ For this exercise you will build another Python *Server* node which must perform
 1. The server node must then *stop* the robot before it hits the obstacle that you have placed in front of it by subscribing to the `/scan` topic and monitoring distance information from the LiDAR sensor telling us how far away the object is. 
 1. The server must do this by considering *two inputs* received from a *Service Request*:
     1. The speed (in m/s) at which to approach the object.
-    1. The distance (in meters) at which the robot must stop in front of the object.
+    1. The distance (in meters) at which the robot must stop in front of it.
 1. A service message called `com2009_msgs/Approach` is available for you to use for this exercise. Use this to build your service server. Remember, you can find out more about this message using `rossrv info`.
 1. You haven't really had to work with the LiDAR data published to the `/scan` topic yet, so you might want to consider [this suggested approach for building a `/scan` callback function](Week-4-Scan-Callback-Function).
 
-> **Note:** *You should use a class structure in your Python code here.  Consider the design of the [subscriber node from Week 1](Week-1-Subscriber-Node) or the [odometry-based navigation (`move_square`) node from Week 3](Week-3-Move-Square-Template) to give you an idea of how to approach this.*
+> **Note:** *You should use a class structure in your Python code here.  Consider the design of the [subscriber node from Week 1](Week-1-Subscriber-Node) or the [`move_square` node from Week 3](Week-3-Move-Square-Template) to give you an idea of how to approach this.*
 
 ## Wrapping Up
 
