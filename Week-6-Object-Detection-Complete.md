@@ -1,4 +1,4 @@
-## Week 6 OpenCV Basics:
+## Week 6 OpenCV Basics
 ### Object Detection Node *Complete*
 
 Here is a complete worked example of the `object_detection.py` node that you should have developed during [The Object Detection Exercise](Week-6#ex_obj_detect).  Also included here is an illustration of how to use the `cv2.circle()` method to create a marker on an image illustrating the centroid of the detected feature, as discussed [here](Week-6#image-moments).

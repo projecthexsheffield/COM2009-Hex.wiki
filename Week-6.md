@@ -11,7 +11,7 @@
 
 ## Introduction
 
-This week we are *finally* going to make use of that camera that has been sat on top of our robot staring at us for the last 5 weeks!  Last week you got a bit of a sneak preview of how we work with images within ROS nodes and this week you will explore this in more depth.  You will learn how to capture images and process them, and build further intelligence into your robot by using the information that is obtain from its camera to inform decision making and control.  
+This week we are *finally* going to make use of that camera that has been sat on top of our robot staring at us for the last 5 weeks!  Last week you got a bit of a sneak preview of how we work with images within ROS nodes and this week you will explore this in more depth.  You will learn how to capture images and process them, and build further intelligence into your robot by using the information that is obtained from its camera to inform decision making and control.  
 
 ### Intended Learning Outcomes
 
@@ -24,17 +24,15 @@ By the end of this session you will be able to:
 
 ## Getting Started
 
-Launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu.  Remember to restore your work from last week by running the **restore** script in the Ubuntu terminal instance that should now be active (**TERMINAL 1**):
+Launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu.  Remember to restore your work from last week by running the restore script in the Ubuntu terminal instance that should now be active (**TERMINAL 1**):
 
     [TERMINAL 1] $ wsl_ros restore
 
 ### Launching the Robot Simulation
 
-This week we will start by working with a simulation located in the `com2009_vision` package that we have just downloaded.  In **TERMINAL 1**, use the following launch file to load Gazebo, the TurtleBot3 Waffle and the simulated world:
+This week we will start by working with the *mystery world* environment from last week! This time, in **TERMINAL 1**, use the following `roslaunch` command to load this:
 
     [TERMINAL 1] $ roslaunch com2009_simulations coloured_pillars.launch
-
-This will launch your robot into the *mystery world* from last week!
 
 <p align="center" >
   <img src="figures/wk06/gz_coloured_pillars.png">
@@ -69,7 +67,7 @@ This should provide the following filtered list:
     /camera/rgb/image_raw/theora/parameter_descriptions
     /camera/rgb/image_raw/theora/parameter_updates
 
-The [real TurtleBot3 Waffles that we have at the university](Home#tb3) have a slightly different camera module to that used in the *simulated robots* that we are working with here.  Despite this though, the camera data on our real robots is published to topics using the same ROS message formats as used in simulation, making it fairly straight-forward to transfer nodes that we develop in simulation here onto the real robots.
+The [real TurtleBot3 Waffles that we have at the university](Home#tb3) have a slightly different camera module to that used by the *simulated robots* that we are working with here.  Despite this though, the camera data on our real robots is published to topics using the same ROS message formats as used in simulation, making it fairly straight-forward to transfer nodes that we develop in simulation here onto the real robots, when the time comes.
 
 The first items in the list of camera topics above indicate that we have *depth* information available here.  Much like the real robots, the simulated versions that we are working with here also have a camera module capable of determining depth information as well as simply capturing images.  Remember from Week 3 though, that we also have [a very capable LiDAR sensor to give us this type of information too](Week-3#lidar), and so we won't really be using the depth capabilities of our camera for this session.
 
@@ -130,7 +128,7 @@ Another tool we can use to view camera data-streams is the `rqt_image_view` node
       <img src="figures/wk06/rqt_img_view.png">
     </p>
 
-    This is a nice tool that allows us to easily view images that are being published to any camera topic on the ROS network.  Another useful features is the ability to capture those images and save them (as `.jpg` files) to the filesystem: See the "Save as image" button highlighted in the figure above.  This might be useful to us later on in this week's session.
+    This is a nice tool that allows us to easily view images that are being published to any camera topic on the ROS network.  Another useful feature is the ability to capture those images and save them (as `.jpg` files) to the filesystem: See the "Save as image" button highlighted in the figure above.  This might be useful later on in this week's session.
 
 1. Click the drop-down box in the top left of the window to select an image topic to display.  Select `/camera/rgb/image_raw` (if it's not already selected).
 
@@ -159,6 +157,9 @@ One common job that we often want a robot to perform is object detection, and we
 1. In the `src` folder of the package you have just created, create a new Python file called `object_detection.py`.  **What else do we need to do to this file before we can run it?!  *Do it now!***
 1. Copy the code [here](Week-6-Object-Detection), save the file, then review the code [explainer](Week-6-Object-Detection#explainer) so that you understand how this node works and what should happen when you run it.
 1. Run the node using `rosrun`.
+
+    > **MAKE SURE YOU CLOSE THE POP-UP WINDOW!** *This node should capture an image and display it in a pop-up window. The node will wait until you close the pop-up window down before doing anything else (such as saving the image to the filesystem)!*
+
 1. As you should know from reading the explainer, the node has just obtained an image and saved it to a location on the filesystem.  Navigate to this filesystem location and view the image using `eog`.
 
 What you may have noticed from the terminal output when you ran the `object_detection.py` node is that the robot's camera captures images at a native size of 1080x1920 pixels (you should already know this from interrogating the `/camera/rgb/image_raw/width` and `/height` messages using `rostopic echo` earlier).  That's over 2 million pixels in total in a single image (2,073,600 pixels per image, to be exact), each pixel having a blue, green and red value associated with it - so that's a lot of data in a single image file! **The size of the image file (in bytes) was actually printed to the terminal when you ran the `object_detection.py` node... *how big was it exactly?***
@@ -192,7 +193,7 @@ We're going to modify the `object_detection.py` node now to:
 
 1. Run the node again.  
     
-    > **Note:** *Images are only saved once you close down the corresponding pop-up window.  Make sure you close all of these pop-up windows down after viewing them  (i.e. don't just minimise them) to ensure that your images are saved to the filesystem and the node executes successfully.*
+    > **Remember:** *Images are only saved once you close down the corresponding pop-up window.  Make sure you close all of these pop-up windows down after viewing them  (i.e. don't just minimise them) to ensure that your images are saved to the filesystem and the node executes successfully.*
 
     The code that you have just added here has created a new image object called `cropped_img`, from a subset of the original by specifying a desired `crop_height` and `crop_width` relative to the original image dimensions.  Additionally, we have also specified *where* in the original image (in terms of pixel coordinates) we want this subset to start, using `crop_y0` and `crop_z0`. This process is illustrated in the figure below:
 
@@ -202,7 +203,7 @@ We're going to modify the `object_detection.py` node now to:
     
     <a name="img_cropping" />
 
-    The original image (`cv_img`) is cropped using a process called slicing:
+    The original image (`cv_img`) is cropped using a process called *"slicing"*:
 
     ```python
     cropped_img = cv_img[crop_z0:crop_z0+crop_height, crop_y0:crop_y0+crop_width]
@@ -219,11 +220,11 @@ As discussed above, an image is essentially a series of pixels each with a blue,
 
 This process is called *masking* and, to achieve this, we need to set some colour thresholds.  This can be difficult to do in a standard Blue-Green-Red (BGR) or Red-Green-Blue (RGB) colour space, and you can see a good example of this in [this article from RealPython.com](https://realpython.com/python-opencv-color-spaces/).  We will apply some of the steps discussed in this article to convert our cropped image into a [Hue-Saturation-Value (HSV)](https://en.wikipedia.org/wiki/HSL_and_HSV) colour space instead, which makes the process of colour masking a bit easier.
 
-1. First, analyse the *Hue* and *Saturation* values of the cropped image.  To do this, run the following ROS Node, located in the `com2009_vision` package, supplying the path to your cropped image as an additional argument:
+1. First, analyse the *Hue* and *Saturation* values of the cropped image.  To do this, run the following ROS Node, located in the `com2009_examples` package, supplying the path to your cropped image as an additional argument:
 
     <a name="img_cols_node" />
 
-        [TERMINAL 2] $ rosrun com2009_vision image_colours.py /home/student/myrosdata/week6_images/step2_cropping.jpg
+        [TERMINAL 2] $ rosrun com2009_examples image_colours.py /home/student/myrosdata/week6_images/step2_cropping.jpg
 
 1. The node should produce a scatter plot, illustrating the Hue and Saturation values of each of the pixels in the image. Each data point in the plot represents a single image pixel and each is coloured to match its RGB value:
 
@@ -231,7 +232,7 @@ This process is called *masking* and, to achieve this, we need to set some colou
       <img src="figures/wk06/od2_hs_scatter.png">
     </p>
 
-1. You should see from the image that all the pixels related to the coloured pillar in the arena that we want to detect are clustered together.  We can use this information to specify a range of Hue and Saturation values that can be used to mask our image: filtering out any colours that sit outside of this range and thus allowing us to isolate the pillar.  The pixels also have a *Value* (or *"Brightness"*), which isn't shown in this plot.  As a rule of thumb, a range of brightness values between 100 and 255 generally works quite well.
+1. You should see from the image that all the pixels related to the coloured pillar that we want to detect are clustered together.  We can use this information to specify a range of Hue and Saturation values that can be used to mask our image: filtering out any colours that sit outside of this range and thus allowing us to isolate the pillar.  The pixels also have a *Value* (or *"Brightness"*), which isn't shown in this plot.  As a rule of thumb, a range of brightness values between 100 and 255 generally works quite well.
 
     <p align="center" >
       <img src="figures/wk06/od3_hs_thresholds.png">
@@ -289,7 +290,7 @@ Finally, we can apply this mask to the cropped image, generating a final version
 
     show_and_save_image(filtered_img, img_name = "step4_filtered_image")
     ```
-1. Run this node again, and a fourth image should also be generated now, this time showing the cropped image taken from the robot's camera, but only containing data related to coloured pillar, with all other background image data removed (and rendered in black):
+1. Run this node again, and a fourth image should also be generated now, this time showing the cropped image taken from the robot's camera, but only containing data related to coloured pillar, with all other background image data removed (and rendered black):
 
     <p align="center" >
       <img src="figures/wk06/od5_filtering.png">
@@ -350,14 +351,17 @@ Inside the `com2009_examples` package there is a node that has been developed to
     1. Once detected, the centroid of the blue blob representing the pillar is calculated to obtain its current *location* in the robot's viewpoint.
     1. As soon as the blue pillar comes into view the robot starts to turn more ***slowly*** instead.
     1. The robot ***stops*** turning as soon as it determines that the pillar is situated directly in front of it, using the `cy` component of the blue blob centroid to determine this.
-    1. The robot then ***waits*** for a while and then starts to turn again
+    1. The robot then ***waits*** for a while and then starts to turn again.
     1. The whole process repeats until it finds the blue pillar once again.
 1. Run the node as it is to see this in action.  Observe the messages that are printed to the terminal throughout execution.
 1. **Your task** is to then modify the node so that it stops in front of *every coloured pillar* in the arena (there are four in total).  For this, you may need to use some of the methods that we have explored so far this week.
-    1. You might first want to use some of the methods that we have used so far this week to obtain and analyse some images from your robot's camera:
+    1. You might first want to use some of the methods that we used to obtain and analyse some images from your robot's camera:
         1. Use the `turtlebot3_teleop` node to manually move the robot, making it look at every coloured pillar in the arena individually.
-        1. Run the `object_detection.py` node that you developed in the previous exercise to capture an image, crop it, save it to the filesystem and then feed this cropped image into the `image_colours.py` node from the `com2009_examples` package (as you did [earlier](#img_cols_node))
-        1. Alternatively, you could use the `rqt_image_view` node to obtain some images and save these to your filesystem too.  **Note:** *If you chose this option, it might be better to capture images from the `/camera/rgb/image_raw/compressed` topic, to make the files more manageable and slightly quicker to analyse.*
+        1. Run the `object_detection.py` node that you developed in the previous exercise to capture an image, crop it, save it to the filesystem and then feed this cropped image into the `image_colours.py` node from the `com2009_examples` package ([as you did earlier](#img_cols_node))
+        1. Alternatively, you could use the `rqt_image_view` node to obtain some images and save these to your filesystem too.
+        
+            > **Note:** *If you chose this option, it might be better to capture images from the `/camera/rgb/image_raw/compressed` topic, to make the files more manageable and slightly quicker to analyse.*
+        
         1. From the plot that is generated by the `image_colours.py` node, determine some appropriate HSV thresholds to apply for each coloured pillar in the arena.
     1. Once you have the right thresholds, then you can add these to your `colour_search.py` node so that it has the ability to detect *every* pillar in the same way that it currently detects the blue one.
 
@@ -403,7 +407,7 @@ In this session you have learnt how to use data from a robot's camera to extract
 
 ### Saving your work
 
-Remember to save the work you have done here today by run the `wsl_ros` backup script in any idle WSL-ROS Terminal Instance *now*:
+Remember to save the work you have done here today by run the `wsl_ros` backup script in any idle WSL-ROS Terminal Instance now:
 
     $ wsl_ros backup
 

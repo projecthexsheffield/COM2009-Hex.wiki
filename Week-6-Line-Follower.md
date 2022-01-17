@@ -1,4 +1,5 @@
-## Week 6 Machine Vision: Line Following
+## Week 6 Machine Vision
+### Line Following
 
 <a name="code" />
 

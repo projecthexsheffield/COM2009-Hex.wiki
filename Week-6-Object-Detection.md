@@ -1,4 +1,5 @@
-## Week 6 Open CV Basics: Object Detection
+## Week 6 OpenCV Basics
+### Object Detection Node
 
 <a name="code" />
 
