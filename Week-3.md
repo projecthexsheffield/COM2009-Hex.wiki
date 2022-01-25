@@ -73,7 +73,10 @@ Last week you also learnt about [Robot Odometry](Week-2#odometry), which is publ
 
 1. We have put together a template to help you with this exercise.  Copy and paste the code from [here](Week-3-Move-Square-Template) into the new file to get you started.
 1. Run the code as it is to see what happens.
-1. Now adapt the code to make your robot follow a **square motion path of 0.5m x 0.5m dimensions**:
+
+    > **Oops!** *Something not quite working as expected? We may have missed out something very crucial in [the code template](Week-3-Move-Square-Template), can you work out what it is?!*
+
+1. Fix the code and then adapt it to make your robot follow a **square motion path of 0.5m x 0.5m dimensions**:
     * The robot's odometry will tell you how much the robot has moved and/or rotated, and so you should use this information to achieve the desired motion path. 
     * Your Python node will therefore need to *subscribe* to the `/odom` topic as well as *publish* to `/cmd_vel`.
 

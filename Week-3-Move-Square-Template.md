@@ -5,7 +5,6 @@
 Below you will find a template Python script to show you how you can both publish to `/cmd_vel` and subscribe to `/odom` in the same node.  This will help you to build a *closed-loop* controller to make your robot follow a **square motion path**: you can publish velocity commands to `/cmd_vel` to make the robot move, monitor the robot's *position* and *orientation* in real-time, determine when the desired movement has been completed, and then update the velocity commands accordingly.  
 
 ```python
-#{BLANK}
 # a template for the move_square exercise
 
 import rospy
@@ -126,5 +125,3 @@ if __name__ == '__main__':
     except rospy.ROSInterruptException:
         pass
 ```
-
-> **FILL IN THE {BLANK}!** Remember that there is [something that we must include at the start of every Python Node that we create](Week-1-Publisher-Node#dfts)!
