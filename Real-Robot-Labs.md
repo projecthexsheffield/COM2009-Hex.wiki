@@ -4,13 +4,27 @@
 
 So far in this Wiki you have worked in simulation only. The material in *this section* however is here to help you apply your simulation-based ROS knowledge to our *Real TurtleBot3 Waffle Robots!* We start off on this page with the fundamentals: how to get started with the robots and our dedicated *Robot Laptops*, and how to get ROS up and running between the two. After that, the following pages take you through some exercises that you can have a go at to get more familiar with the hardware, to support the real-robot based assignments that you will need to complete for your course. 
 
+### Handling the Robots
+
+You'll be very familiar with the simulated version of our TurtleBot3 Waffle robots by now, but the real ones are even better! You may recall [the overview of the robots from the Home Page](Home#tb3), but here is the figure again, to remind you what the real ones look like:
+
+<p align="center">
+  <img width=600 src="figures/home/tuos_waffle.png">
+</p>
+
+As you can see, the robots have lots of exposed sensors and electronics and so you must take great care when handling them to avoid the robots becoming damaged in any way.  When handling a robot, always hold it by either the black waffle layers, or the vertical support pillars.
+
+> *Do not pick the robot up or carry it by the camera or LiDAR sensor! These are delicate devices that could be easily damaged!*
+
+A lot of the electronics are housed on the middle waffle layer. Try not to touch any of the circuit boards, and take care not to pull on any of the cabling or try to remove or rehouse any of the connections. If you have any concerns with any of the electronics or cabling, if something has come loose, or if your robot doesn't seem to be working properly then ask a member of the teaching team to have a look for you.
+
+The robots will be provided to you with a battery already installed and ready to go. Don't try to disconnect or remove the battery yourselves! The robot will beep when the battery is low, and if this happens ask a member of the team to get you a replacement (we have plenty).
+
 ### Health and Safety
 
 TODO
 
-### Handling the Robots
 
-TODO
 
 ## Working with the *Robot Laptops*
 
