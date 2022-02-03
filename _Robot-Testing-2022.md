@@ -24,6 +24,10 @@ Record test results in [this spreadsheet](https://docs.google.com/spreadsheets/d
 
         [TERMINAL 1: TMUX 0]: echo "$(hostname)" > ~/.tb3_tools/dia_laptop
 
+1. Re-source the environment!
+
+        [TERMINAL 1: TMUX 0]: src
+
 1. Then, launch ROS on the robot:
 
         [TERMINAL 1: TMUX 0]: tb3_bringup
