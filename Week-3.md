@@ -25,7 +25,8 @@ By the end of this session you will be able to:
 
 ## Getting Started
 
-Launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu (if you haven't already done so). Once installed, the *Windows Terminal* app should launch with an *Ubuntu terminal instance* ready to go (**TERMINAL 1**).
+1. Launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu (if you haven't already done so). Once installed, the *Windows Terminal* app should launch with an *Ubuntu terminal instance* ready to go (**TERMINAL 1**).
+1. Also launch VS Code now by [following the steps here to launch it correctly for the WSL-ROS environment](Launching-VS-Code).
 
 ### Restoring your Environment
 
@@ -67,10 +68,7 @@ Last week you also learnt about [Robot Odometry](Week-2#odometry), which is publ
 
         [TERMINAL 2] $ chmod +x move_square.py
 
-1. Launch VS Code inside your home directory and open the `move_square.py` file in the editor at the same time:
-
-        [TERMINAL 2] $ code ~ && code move_square.py
-
+1. Use the VS Code File Explorer to navigate to the `move_square.py` file and open it up, ready for editing.
 1. We have put together a template to help you with this exercise.  Copy and paste the code from [here](Week-3-Move-Square-Template) into the new file to get you started.
 1. Run the code as it is to see what happens.
 

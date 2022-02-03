@@ -296,15 +296,11 @@ It is important to work in a specific filesystem location when we create and wor
     
     We have now granted permission for the file to be e**X**ecuted too. Job done!
     
-1. We now need to open this file to edit it. As discussed on [the Getting Started page](Getting-Started#vscode), we will be using Visual Studio Code as our IDE for this work, so launch this now from the command line by typing:
+1. We now need to open this file to edit it. As discussed on [the Getting Started page](Getting-Started#vscode), we will be using Visual Studio Code as our IDE for this work. It's important to launch this in a very specific way in order for it to work properly with the WSL-ROS environment, [so follow the instructions here to get this up and running now](Launching-VS-Code)!
 
-        [TERMINAL 1] $ code ~
-    
-    (Remember that `~` is an alias for your home directory (`/home/student/`), and so the above command tells VS Code to launch inside this directory so that you can use the VS Code file explorer to browse all the files and folders within it).
+1. **[Make sure that the "Remote - WSL" VS Code extension is enabled within the WSL-ROS environment](Launching-VS-Code#remote_wsl_on)!!**
 
-1. Once VS Code launches **[make sure that the "Remote - WSL" VS Code extension is enabled](Getting-Started#remote_wsl)!!**
-
-1. You should see a file explorer pane on the left-hand-side of the app (use the `Ctrl+Shift+E` keyboard shortcut to launch the file explorer if it's not visible). Use the file explorer to navigate to your `week1_pubsub` package directory (`~/catkin_ws/src/week1_pubsub/`), locate the `publisher.py` file that you have just created in the `/week1_pubsub/src/` folder and click on the file to open it. 
+1. Using the VS Code File Explorer, navigate to your `week1_pubsub` package directory (`~/catkin_ws/src/week1_pubsub/`), locate the `publisher.py` file that you have just created in the `/week1_pubsub/src/` folder and click on the file to open it. 
 
 1. Once opened, copy the code provided [here](Week-1-Publisher-Node) into the empty file and save it.
     

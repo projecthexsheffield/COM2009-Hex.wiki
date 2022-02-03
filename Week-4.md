@@ -25,7 +25,8 @@ By the end of this session you will be able to:
 
 ## Getting Started
 
-Once again, launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu, which will build the WSL-ROS environment and launch an *Ubuntu terminal instance* in the Windows Terminal (**TERMINAL 1**).
+1. Once again, launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu, which will build the WSL-ROS environment and launch an *Ubuntu terminal instance* in the Windows Terminal (**TERMINAL 1**).
+1. Also [get VS Code up and running correctly](Launching-VS-Code).
 
 ### Restoring your Environment
 

@@ -113,19 +113,17 @@ If you don't see the `$` symbol, then this means that the terminal is actively r
 
 ## Configuring Visual Studio Code
 
-*Visual Studio Code* should be installed on all of the University of Sheffield Managed Desktop Computers in the Diamond Building. This is a great *Integrated Development Environment (IDE)* that will help us with all the Python programming that we will do throughout this course. It's important that it is set up correctly though, in order for it to work properly for what we will be doing. Essentially, we need to make sure that an additional extension is installed, so follow the steps below ***now*** to get this up and running ***before you start on any of the lab material***! 
+*Visual Studio Code* (or *'VS Code'*, for short) should be installed on all of the University of Sheffield Managed Desktop Computers in the Diamond Computer Rooms. This is a great *Integrated Development Environment (IDE)* that we will rely on quite a lot for this course. We need to make sure it's set up correctly to begin with though, so follow the steps below ***now*** to install the **Remote - WSL** extension, in preparation for later.
 
-1. With the WSL-ROS environment up and running, enter the following in the terminal to launch VS Code:
+> **Note:** *You should only ever need to do this bit once: the configurations should be saved to your user profile, and should be carried over to any University Desktop Machine that you log into!*
 
-        code ~
-
-1. Once VS Code launches, you may be presented with a popup like the one below:
+1. Click the Windows Start Menu button ![](figures/gs/win_start_button.png), type `"vscode"` and the Visual Studio Code application shortcut should then appear in the list:
 
     <p align="center">
-      <img width=800 src="figures/gs/vscode_trust_dialog1.png">
+      <img src="figures/gs/win_menu_vscode.png" >
     </p>
 
-    Click the checkbox and then click the blue "Yes, I trust the authors" button.
+    Click on it to launch the application.
 
 1. In the left-hand toolbar click the "Extensions" icon (or use the `Ctrl+Shift+X` keyboard shortcut):
 
@@ -139,30 +137,15 @@ If you don't see the `$` symbol, then this means that the terminal is actively r
       <img width=600 src="figures/gs/vscode_remotewsl_install.png" >
     </p>
 
-    Once installed, you should see a page similar to the one below (it should state that "This extension is enabled globally"):
+    Once installed, you should see a page similar to the one below:
 
     <p align="center">
       <img width=600 src="figures/gs/vscode_remotewsl_installed.png" >
     </p>
 
-1. Now, close down Visual Studio Code and launch it again by typing `code ~` in the terminal as you did before. You should be presented with a trust popup again, which should now list the directory in question as: `/home/student [WSL: WSL-ROS]`. 
+    On this page, it should state that "This extension is enabled globally" (as shown in red), and you should also see a green icon with two arrows in the bottom left-hand corner of the application window.
 
-    <p align="center">
-      <img src="figures/gs/vscode_trust_dialog2.png">
-    </p>
-
-    Once again, tick the check box and click on the blue "Yes, I trust the authors" button.
-
-    <a name="remote_wsl" />
-
-1. The Remote-WSL extension has now been enabled, and you should ensure that this is always the case, every time you launch VS Code from a WSL-ROS terminal instance. To confirm that the extension is running, a green box should be visible in the bottom-left-hand corner of the application window, as shown below:
-
-    <p align="center">
-      <img src="figures/gs/vscode_remotewsl_enabled.png"><br />
-      <strong><em>Make sure that this is always the case!</em></strong>
-    </p>
-
-1. You can close VS Code down again now, we'll launch it again when we need it.
+1. You can close down VS Code now, we'll launch it again when we need it.
 
 <a name="rdp" />
 

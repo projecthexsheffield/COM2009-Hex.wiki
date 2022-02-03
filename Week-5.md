@@ -24,9 +24,12 @@ By the end of this session you will be able to:
 
 ## Getting Started
 
-Launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu.  Remember (if you haven't done so already) to restore your work from last week by running the restore script in the Ubuntu terminal instance that should now be active (**TERMINAL 1**):
+1. Launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu.
+1. Restore your work from last week (if you haven't done so already) by running the restore script in the Ubuntu terminal instance that should now be active (**TERMINAL 1**):
 
-    [TERMINAL 1] $ wsl_ros restore
+        [TERMINAL 1] $ wsl_ros restore
+
+1. [Launch VS Code](Launching-VS-Code).
 
 ## Calling an Action Server
 

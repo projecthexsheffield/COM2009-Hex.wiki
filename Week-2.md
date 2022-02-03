@@ -23,7 +23,9 @@ By the end of this session you will be able to:
 
 ## Getting Started
 
-If you haven't done so already, launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu. As you will now know, this may take a couple of minutes, but once it's ready this will open up the Windows Terminal and an *Ubuntu terminal instance* (which we'll refer to as **TERMINAL 1**).
+1. If you haven't done so already, launch your WSL-ROS environment by running the WSL-ROS shortcut in the Windows Start Menu. As you will now know, this may take a couple of minutes, but once it's ready this will open up the Windows Terminal and an *Ubuntu terminal instance* (which we'll refer to as **TERMINAL 1**).
+
+1. It's also worth launching VS Code now, so that it's ready to go for when you need it later on. [Follow the steps here to launch it correctly](Launching-VS-Code).
 
 ### Restoring your Environment
 
@@ -188,11 +190,7 @@ In the previous session you learnt how to create a package and build simple node
         [TERMINAL 2] $ touch odom_subscriber.py
 
 1. [In the same way as last week](Week-1#chmod), make this file executable using the Linux `chmod` command.
-1. Launch VS Code, pointing it to your home directory again:
-
-        [TERMINAL 2] $ code ~
-
-1. In the VS Code file explorer navigate to the `~/catkin_ws/src/week2_navigation/src` folder and open the `odom_subscriber.py` file that you have just created. Then, copy the [subscriber code from last week](Week-1-Subscriber-Node).
+1. In the VS Code File Explorer navigate to the `~/catkin_ws/src/week2_navigation/src` folder and open the `odom_subscriber.py` file that you have just created. Then, copy the [subscriber code from last week](Week-1-Subscriber-Node).
 
 1. Now, edit the code to *subscribe to* and *print out* odometry data to the terminal:
     * You will need to make sure that you are importing the correct message type at the start of your code so that you can work with the Odometry data. In the Week 1 Subscriber we were working with a `String` type message from the `std_msgs` package, whereas this time we need to use an `Odometry` message from the `nav_msgs` package instead. If you need help, have a look at [this explainer](Week-2-Odometry-Explained). 
