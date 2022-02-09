@@ -61,12 +61,12 @@ Unfortunately, the way in which we need to launch Visual Studio Code in order fo
       <img width=600 src="figures/vscode/wsl_filesystem.png" >
     </p>
 
-    <a name="remote_wsl_on" />
-
 1. It is important to make sure that the WSL - Remote extension is enabled inside the WSL-ROS environment, so ***make sure you can always see this icon in the bottom left-hand corner of your VS Code screen***:
 
-    <p align="center">
-      <img width=600 src="figures/vscode/vscode_remote_wsl_on.png" >
-    </p>
+<a name="remote_wsl_on" />
+
+<p align="center">
+  <img width=600 src="figures/vscode/vscode_remote_wsl_on.png" >
+</p>
 
 <p align="center"><strong><em>If you don't see this then <a href="#the_top">start again from the top</a>!</strong></em></p>
