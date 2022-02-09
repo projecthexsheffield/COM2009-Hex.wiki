@@ -4,6 +4,8 @@
 
 Unfortunately, the way in which we need to launch Visual Studio Code in order for it to work properly with WSL-ROS is a bit convoluted. This seems to be something to do with the setup on the University Managed Desktops. Apologies that this isn't more straight forward, but as long as you follow the steps below at the start of each session, you *should* have no issues (hopefully!)
 
+<a name="the_top" />
+
 #### Procedure:
 
 1. Launch VS Code from **the Windows Application Menu** by clicking the Windows Start Menu button ![](figures/gs/win_start_button.png), typing `"vscode"` (or just typing `"code"` works as well) and clicking on the application shortcut that should then appear in the list:
@@ -36,7 +38,7 @@ Unfortunately, the way in which we need to launch Visual Studio Code in order fo
       <img width=800 src="figures/vscode/new_vscode_window.png">
     </p>
 
-    Keep this new VS Code instance open, but close down the original one behind it.
+1. Keep this new VS Code instance open, but close down the original one behind it.
 
 1. Next, access the WSL-ROS filesystem by:
     1. Clicking the "Explorer" icon in the left-hand toolbar (or use the `Ctrl+Shift+E` keyboard shortcut),
@@ -67,3 +69,4 @@ Unfortunately, the way in which we need to launch Visual Studio Code in order fo
       <img width=600 src="figures/vscode/vscode_remote_wsl_on.png" >
     </p>
 
+<p align="center"><strong><em>If you don't see this then <a href="#the_top">start again from the top</a>!</strong></em></p>
