@@ -400,7 +400,7 @@ At the beginning of this lab session we launched our Gazebo Simulation and the `
 
     ```xml
     <launch>
-      <node pkg={BLANK} type={BLANK} name="pub_node"  output="screen">
+      <node pkg={BLANK} type={BLANK} name="pub_node" output="screen">
       </node>
     </launch>
     ```
