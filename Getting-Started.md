@@ -146,7 +146,7 @@ Enter `Y` to continue where you left things previously, or `N` to start from a f
 
 Every time you do any work in the WSL-ROS Environment it's *really important* that you run a backup script before you close it down and log out of the University Machine that you are working on.  To do so is very easy, simply run the command below from any WSL-ROS Terminal Instance:
 
-    wsl_ros rosbackup
+    wsl_ros backup
 
 This will create an archive of your [Linux Home Directory](#home_dir) and save it to your University U: Drive. Remember, that your work ***will not be preserved within the WSL-ROS Environment between sessions*** (unless you happen to log back in to the same computer again within a couple of hours). As such, whenever you launch a *fresh* WSL-ROS Environment again, simply run the following command to restore your work to it:
 
