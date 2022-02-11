@@ -1,4 +1,4 @@
-We have set up the WSL-ROS environment specifically for this COM2009 lab course, to ensure that you have all the right packages and tools available to you and ready to go. Of course, this requires you to work on a University Managed Computer and - naturally - you may want to be able to work through this course material (and explore further) on your own device instead.
+We have set up the WSL-ROS environment specifically for this COM2009 lab course to ensure that you have all the right packages and tools available to you. Of course, this requires you to work on a University Managed Computer and - naturally - you may want to be able to work through this course material (and explore further) on your own device instead.
 
 ## Quick Links
 
