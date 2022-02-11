@@ -104,9 +104,9 @@ If you already have Ubuntu 20.04 running on a machine then follow the steps belo
     1. And then add some environment variables to your `~/.bashrc` too, in order for ROS and the TurtleBot3 packages to launch correctly:
 
         ```bash
-        export TURTLEBOT3_MODEL=waffle" >> ~/.bashrc
-        export ROS_MASTER_URI=http://localhost:11311" >> ~/.bashrc
-        export ROS_HOSTNAME=localhost" >> ~/.bashrc
+        export TURTLEBOT3_MODEL=waffle
+        export ROS_MASTER_URI=http://localhost:11311
+        export ROS_HOSTNAME=localhost
         ```
 
 1. Finally, install the COM2009 ROS packages:
