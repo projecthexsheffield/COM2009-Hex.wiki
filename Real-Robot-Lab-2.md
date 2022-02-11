@@ -1,13 +1,12 @@
 # Lab Exercises for Pros!
 
-*You've been here before haven't you? If you didn't finish all the exercises on your first visit then head back to the ["Lab Exercises for Beginners"](Real-Robot-Lab-1) page. If you're looking for something else to do, then continue reading...*
+## Quick Links
+* [Pre-requisites](#prereqs)
+* [Exercise 1: Odometry-based navigation](#ex1)
+* [Exercise 2: Object detection](#ex2)
+* [Finishing Up](#end)
 
-## Lab 2 Contents
-1. [Pre-requisites](#prereqs)
-1. [Exercise 1: Autonomous Navigation](#ex1)
-1. [Exercise 2: Odometry-Based Navigation](#ex2)
-1. [Exercise 3: Object Detection](#ex3)
-1. [Finishing Up](#end)
+<!-- * [Exercise 3: Autonomous Navigation](#ex3) -->
 
 <a name="prereqs" />
 
@@ -15,14 +14,63 @@
 
 Before you start, please review the [Getting Started](Real-Robot-Labs) page and make sure that:
 
-1. [The laptop is in *Waffle Mode*](Real-Robot-Labs#waffle_mode)
-1. [The laptop time has been synchronised](Real-Robot-Labs#ntp)
-1. [The laptop is connected to the correct WiFi network](Real-Robot-Labs#dialab) 
-1. [You have completed *all* of the **Getting Connected** steps](Real-Robot-Labs#connect) 
+1. The laptop is in [*'Waffle Mode'*](Real-Robot-Labs#waffle_mode) and [*'Real-Robot Mode'*](Real-Robot-Labs#robot_mode).
+1. You have [paired the laptop with the robot you are working with](Real-Robot-Labs#pairing).
+1. The laptop is [connected to the correct WiFi network](Real-Robot-Labs#dialab).
+1. You have [launched ROS on the Robot](Real-Robot-Labs#robot_bringup).
 
 <a name="ex1" />
 
-## Exercise 1: Autonomous Navigation
+## Exercise 1: Odometry-based navigation
+
+[The first exercise in Week 3](Week-3#ex1) required you to develop an odometry-based controller for your simulated robot, with the aim of making the robot follow a *square motion path*. Have a go at implementing this on a real robot now.
+
+1. You should have created a package on one of the laptops in the previous session to develop your `move_circle.py` node. If you are working on the same laptop now then great, you can skip the rest of this step! If not, create a new package on your current laptop now:
+
+    1. Follow [the steps from last time](Real-Robot-Labs-1#ex3) to create a new package on the laptop in front of you.
+
+1. With your ROS package sorted, start programming your node:
+
+    1. Perhaps a member of your team created a decent `move_square.py` node in the WSL-ROS environment in Week 3 that you could use for this?
+    
+    1. Failing that, use the [`move_square` template from Week 3](Week-3-Move-Square-Template) to help you get started on programming a new one from scratch.
+
+<a name="ex2" />
+
+## Exercise 2: Object detection
+
+In [Week 6](Week-6) we developed some ROS nodes to analyse images from our simulated robot's camera, and we then enhanced this to allow our robot to detect coloured pillars in its simulated environment. Why not try doing a similar thing here and this time see if you can get your robot to detect some coloured pillars that we have here in the lab instead?!
+
+There are a few things that you'll need to do (and a few things to be aware of) before you get started on this exercise:
+
+1. First, you'll need to launch the camera nodes on the robot:
+
+    1. Go to **TERMINAL 1** and open a new `tmux` tab on the robot using the `Ctrl+B`, `C` key combination (**TERMINAL 1: TMUX 1**).
+    1. Then, launch the camera nodes on the robot:
+
+            [TERMINAL 1: TMUX 1] $ roslaunch realsense2_camera rs_camera.launch
+
+        (or [use the alias](Real-Robot-Tips#aliases))
+    
+1. When programming, remember to develop your ROS nodes inside the package that you created on the laptop (called `{your Sheffield username}`).
+
+1. Use the [Object Detection Template](Week-6-Object-Detection) from Week 6 as a guide to help you. You'll need to modify this a bit for the real robot/laptop setup though:
+
+    1. The real robot publishes its camera images to a topic with a slightly different name to that used in simulation. Use `rostopic list` to identify the correct camera image topic on the real robot, and adapt the `rospy.Subscriber()` in the Object Detection Node accordingly.
+
+    1. Change the code to save images to an `images` directory in your `{your Sheffield username}` package, rather than the `~/myrosdata/week6_images/` folder that the template uses by default. 
+
+    1. Determine the native dimensions of the images obtained by the real robot camera. The images are smaller than the ones we obtained in simulation, so you might want to adjust your crop dimensions accordingly.
+
+1. Obtain some images and analyse them using the `image_colours.py` node from the `com2009_examples` package. This package is installed on the laptop, so you can execute it in exactly the same way as in Week 6, using `rosrun`.
+
+1. Try to [define some image masks](Week-6#bw_and) so that your robot can detect one (or more) of the coloured pillars in the robot arena.
+
+1. Copy across the `colour_search.py` node from the `com2009_examples` package into your own package `src` directory and see if you can get this working so that it makes the robot stop turning once it is facing a coloured pillar in the robot arena!
+
+<!-- <a name="ex3" />
+
+## Exercise 3: Autonomous Navigation
 
 In [Week 3 of Lab Assignment 1](Week-3#auto_nav) you may have had a go at implementing Autonomous Navigation in a simulated environment using the *ROS Navigation Stack*.  You can now give this a go on a real robot too!
 
@@ -54,70 +102,7 @@ You may remember that the navigation stack requires a map of an environment befo
     1. Release the mouse button to set the goal and your robot will then try its best to navigate to the destination autonomously.
     1. Watch how the robot gets on in the arena!
 
-1. **How did your robot get on?**  **Did it reach the goal that you set?** **If not, why?** **Have a few more goes!** 
-
-<a name="ex2" />
-
-## Exercise 2: Odometry-Based Navigation
-
-The first exercise in [Week 3 of Lab Assignment #1](Week-3#move_square) required you to develop an odometry-based controller for your simulated robot, with the aim of making the robot follow a *square motion path*. Have a go at implementing this in reality.
-
-You may have created your own package on one of the laptops last time you were here to develop your `move_circle.py` node. You may not be working on the same laptop this time however, so you might need to create a new package on the laptop that you are currently working on before you can start programming your odometry-based control node. Follow [the steps from last time](Real-Robot-Labs-1#ex4) to create a new package on your current laptop.
-
-Then start programming your node, perhaps using a `move_square.py` node that you may have already created during Lab Assignment #1, or using the [`move_square` template from Week 3](Week-3-Move-Square-Template) to help you get started.
-
-<a name="ex3" />
-
-## Exercise 3: Object Detection
-
-In [Week 6 of Lab Assignment #1](Week-6) we developed some ROS nodes to analyse images from the robot's camera, and developed some algorithms to detect coloured pillars in a simulated environment. Why not try doing a similar thing here and this time see if you can get your robot to detect some coloured balls tat we have here in the lab instead?!
-
-> **Note:** *Let us know when you are ready to have a go at this: we have a range of coloured balls for you to use to develop and test out your object detection algorithms.*
-
-There are a few things that you'll need to do (and a few things to be aware of) before you get started on this exercise:
-1. Don't worry about creating a new package, the one that you created in [Exercise 2 earlier](#ex2) will be fine: it doesn't matter that you won't have defined `cv_bridge`, `sensor_msgs` and `geometry_msgs` as dependencies.
-1. You may wish to use the [Object Detection Template](Week-6-Object-Detection) from Week 6 as a guide to help you obtain and analyse images and get your image masking correct. As it is however, this node assumes that a directory is available on the filesystem that *does not exist on the laptop* that you are working on. You should use the directory that you will have created in [Exercise 1 earlier](#ex1) to store images on this laptop, ut you will need to change the file path definition in the `object_detection.py` node accordingly though.
-1. The `image_colours.py` node from the `com2009_vision` package won't be available to you on the laptop either. You can however download and run it (using `rosrun`) from your own package (as created in [exercise 2 above](#ex2)) instead:
-    1. The laptop will need to be connected back on to the *eduroam* WiFi network in order to access the internet, so you'll need to close down all the ROS processes that are running on the robot and laptop temporarily and break the connection to the robot while you do this. 
-    1. Once connected to *eduroam*, navigate to the `src` folder of your package directory on the laptop:
-
-            $ cd ~/catkin_ws/src/[your sheffield username]/src 
-
-    1. Download the `image_colours.py` file into the `src` folder of your package directory using the following command:
-
-            $ wget https://raw.githubusercontent.com/tom-howard/com2009_vision/master/src/image_colours.py
-
-    1. While you're at it, it would also be worth grabbing the `colour_search.py` and `move_tb3.py` nodes from this package too:
-        
-            $ wget https://raw.githubusercontent.com/tom-howard/com2009_vision/master/src/colour_search.py
-            $ wget https://raw.githubusercontent.com/tom-howard/com2009_vision/master/src/move_tb3.py
-        
-    1. Then, make sure that these are all executable on the laptop:
-
-            $ chmod +x image_colours.py colour_search.py move_tb3.py
-
-1. Once you've done all that then you're good to go again, so reconnect the laptop to *DIA-LAB* and follow [the steps above](#prereqs) to re-establish a connection to your robot.
-1. You'll need to then enable the robot's camera by opening a new `tmux` tab on the robot (in **[TERMINAL 1]**) using the `Ctrl+B`, `C` key combination (this will be **[TERMINAL 1][TMUX 1]**).  Then, use the following `roslaunch` command to launch the camera nodes on the robot (and activate all the relevant camera image topics on the ROS network):
-
-        [TERMINAL 1][TMUX 1] $ roslaunch turtlebot3_bringup turtlebot3_realsense.launch
-
-    The message:
-
-        [ INFO] [###.###]: RealSense Node Is Up!
-
-    indicates that the camera nodes are up and running and image data is being streamed to ROS topics on the network.
-
-1. One further thing to be aware of when working on this exercise is that the camera image topic *names* used by the robot here are slightly different to those used on the simulated robot. The topics that you will probably be most interested in here are: 
-
-        /camera/color/image_raw
-
-    or perhaps:
-
-        /camera/color/image_raw/compressed
-
-    Run `rostopic info` on these to check the message types used by these topics - ***do these look familiar?***
-
-Using all the resources that you should now have available to you on the laptop, and using the [Week 6 Lab Material](Week-6) as a guide, see if you can get the `colour_search.py` node (that now exists in your package's `src` directory) working so that it makes the robot stop turning once it is facing a coloured ball.
+1. **How did your robot get on?**  **Did it reach the goal that you set?** **If not, why?** **Have a few more goes!**  -->
 
 <p align="center">
   <strong>That's all we've got for now. Please follow the steps below to shutdown your robot correctly before leaving.</strong>
@@ -128,12 +113,13 @@ Using all the resources that you should now have available to you on the laptop,
 ## Finishing Up
 
 1. First, close down all the active processes that are still running on both the laptop and the robot by checking through all of your open terminal windows/tabs (including all the active windows in `tmux`) and closing them down using `Ctrl+C`.
-1. Disconnect from the `tmux` session running in **[TERMINAL 1]** by going to any of your `tmux` windows in **[TERMINAL 1]** and entering the `Ctrl+B`,`D` keyboard combination to disconnect and return to the `ssh` session.
-1. Then, shutdown your robot by entering the following command in the ssh session in **[TERMINAL 1]**:
 
-        [TERMINAL 1]: $ sudo shutdown -P now
+1. Then, shutdown your robot by entering the following command in the `tmux` session running in **TERMINAL 1**:
 
-    Enter the password when asked then wait for the `"Connection to dia-waffleY closed"` message.
+        [TERMINAL 1: TMUX 0] $ off
 
-1. Ask a GTA to then turn off your robot for you.
-1. Finally, shutdown the laptop and leave it where it is on the workstation that you have been working at today.
+    Enter the password when asked then wait for the `"Connection to dia-waffleX closed"` message.
+
+1. Return your robot to a member of the teaching team.
+
+1. Finally, shutdown the laptop and return that too.

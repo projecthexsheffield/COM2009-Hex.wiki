@@ -133,7 +133,7 @@ We will be accessing the robot over the DIA-LAB WiFi network via a *secure shell
 
 1. Open up a terminal instance on the laptop, which we will refer to as **TERMINAL 1**. Then, enter the following to establish a connection to your robot via `ssh`:
 
-        [TERMINAL 1]: $ ssh robot@dia-waffleX
+        [TERMINAL 1] $ ssh robot@dia-waffleX
 
     ... replacing `X` with the number of the robot that you are working with. Enter the password when requested (we'll tell you what this is in the lab).
 
@@ -145,15 +145,15 @@ We will be accessing the robot over the DIA-LAB WiFi network via a *secure shell
 
 1. Then, launch a `tmux` session to provide some advanced functionality for the remote session:
 
-        [TERMINAL 1]: $ tmux
+        [TERMINAL 1] $ tmux
 
     Any text in the terminal should now clear and a green banner should appear across the bottom of the terminal window indicating that you are now working within a `tmux` session. [tmux](https://github.com/tmux/tmux/wiki) gives us a more robust connection to the robot and you can find a (very quick) guide for how to work with it [here](Real-Robot-Tips#tmux). We will refer to this terminal window as **TERMINAL 1: TMUX 0** for the remainder of these instructions.
 
 1. We need to launch the ROS Master and all the core packages on the robot that provide its basic functionality. We can do this using a single launch file located within a convenience package called `turtlebot3_bringup`, which is installed locally on the robot. Enter the following in **TERMINAL 1: TMUX 0**:
 
-        [TERMINAL 1: TMUX 0]: $ roslaunch turtlebot3_bringup turtlebot3_robot.launch
+        [TERMINAL 1: TMUX 0] $ roslaunch turtlebot3_bringup turtlebot3_robot.launch
 
-    > **Pro Tip:** *Alternatively, you could use one of [our handy bash aliases](Robot-Lab-Tips#aliases) for this command instead.*
+    > **Pro Tip:** *Alternatively, you could use one of [our handy bash aliases](Real-Robot-Tips#aliases) for this command instead.*
 
     Once you see a message containing the text:
         

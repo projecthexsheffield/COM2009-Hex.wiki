@@ -2,10 +2,11 @@
 
 ## Quick Links
 * [Pre-requisites](#prereqs)
-* [Exercise 1: Observing your Robot's Environment](#ex1)
+* [Exercise 1: Observing your robot's environment](#ex1)
 * [Exercise 2: Driving your robot around using the keyboard](#ex2)
-* [Exercise 3: Using SLAM to Create a Map of the Environment](#ex3)
+* [Exercise 3: Creating a ROS package on the Laptop](#ex3)
 * [Exercise 4: Writing your own ROS Nodes](#ex4)
+* [Exercise 5: Using SLAM to create a map of the environment](#ex5)
 * [Finishing Up](#end)
 
 <a name="prereqs" />
@@ -21,7 +22,7 @@ Before you start, please review the [Getting Started](Real-Robot-Labs) page and 
 
 <a name="ex1" />
 
-## Exercise 1: Observing your Robot's Environment
+## Exercise 1: Observing your robot's environment
 
 You may not be able to see the robot arena, or your robot, from where you are sitting in the computer room, so it's important to use some of the ROS tools that you will now be familiar with in order to keep an eye on the environment as you move the robot around.  Remember that there may well be lots of other robots in the arena, so take care at all times!
 
@@ -42,7 +43,7 @@ You may not be able to see the robot arena, or your robot, from where you are si
 
 1. Then, open up another terminal instance (**TERMINAL 3**) and launch RViz with the following command (or, [if you're catching on by now](Real-Robot-Tips#aliases)):
 
-        [TERMINAL 3]: $ rosrun rviz rviz -d `rospack find turtlebot3_description`/rviz/model.rviz
+        [TERMINAL 3] $ rosrun rviz rviz -d `rospack find turtlebot3_description`/rviz/model.rviz
 
     <p align="center">
       <img src="figures/f2f/rviz.png">
@@ -64,61 +65,21 @@ In simulation you used the `turtlebot3_teleop` package to drive your robot aroun
 
 1. Open a new tab in **[TERMINAL 2]** (which we will call **TERMINAL 2: TAB 2**) and enter exactly the same `roslaunch` command as you used in simulation to launch the `turtlebot3_teleop` node:
 
-        [TERMINAL 2: TAB 2]: $ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
+        [TERMINAL 2: TAB 2] $ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
 
 1. Drive your robot around using the laptop keyboard (as you did in simulation) taking care to avoid any obstacles as you do!
-1. Once you've spent a bit of time on this, close the teleop node down by entering `Ctrl+C` in **TERMINAL 2: TAB 2**, but leave the tab open.
+
+1. Once you've spent a bit of time on this, close the teleop node down by entering `Ctrl+C` in **TERMINAL 2: TAB 2** and close down **TAB 2** so you are just left with a single terminal instance open in **TERMINAL 2**.
+
+1. Close down RViz and the `rqt_image_view` nodes running in **TERMINAL 3** and **TERMINAL 4** as well, we won't need these for the next exercises.
+
+1. Back in **TERMINAL 2** the `turtlebot3_remote` bringup processes should still be running. You can close these down as well now.
 
 <a name="ex3" />
 
-## Exercise 3: Using SLAM to Create a Map of the Environment
+## Exercise 3: Creating a ROS package on the Laptop
 
-Remember how [we used SLAM in Week 3 to create a map of a simulated environment](Week-3#slam)? We'll do this now on a *real robot* in a *real environment*!
-
-1. Make sure that the robot packages are still running in the two `tmux` instances in **TERMINAL 1**.
-1. Return to **TERMINAL 2: TAB 1** and enter `Ctrl+C` to stop the bringup processes that should still be running there (if they aren't then that's fine, just leave it as it is).
-1. Close down RViz and the `rqt_image_view` nodes running in **TERMINAL 3** and **TERMINAL 4** as well, you shouldn't need these for this.
-1. Return to **TERMINAL 2: TAB 1** and enter the following command to launch all the necessary SLAM nodes on the laptop:
-
-        [TERMINAL 2: TAB 1]: $ roslaunch turtlebot3_slam turtlebot3_slam.launch
-
-    This will launch RViz again, where you should now be able to see a model of the TurtleBot3 from a top-down view surrounded by green dots representing the real-time LiDAR data. The SLAM tools will already have begun processing this data to start building a map of the boundaries that are currently visible to your robot based on its position in the environment.
-
-    <p align="center">
-      <img src="figures/f2f/slam_start.png">
-    </p>
-
-    > **Note:** *To begin with your robot may just appear as a white shadow (similar to the left-hand image). It may take some time for the robot to render correctly (like the right-hand image) as the SLAM processes and data communications catch up with one another. This can sometimes take up to a minute or so, so please be patient! If - after a minute - nothing has happened, then speak to a member of the teaching team.*
-
-1. Return to **TERMINAL 2: TAB 2**, launch the `turtlebot3_teleop` node again and start to drive the robot around *slowly* and *carefully* to build up a complete map of the area.
-
-    > **Note:** *It's best to do this slowly and perform multiple circuits of the whole area to build up a more accurate map.*
-
-1. Once you are happy that your robot has built up a good map of its environment, you can save this map using the `map_server` package (again, in exactly the same way as you did in [Week 3](Week-3#slam)):
-
-    TODO from here:::
-
-    1. First, create a new directory on the laptop to store your data in. Stop the `teleop` node in **TERMINAL 2: TAB 2** and stay in the same terminal instance to do this:
-
-            [TERMINAL 2: TAB 2]: $ mkdir -p ~/myrosdata/{your sheffield username}
-
-    1. Then, use `rosrun` to *run* the `map_saver` node from the `map_server` package to save a copy of your map:
-
-            [TERMINAL 2: TAB 2]: $ rosrun map_server map_saver -f ~/myrosdata/{your sheffield username}/{map name}
-        
-        Replacing `{map name}` with an appropriate name for your map. This will create two files: a `{map name}.pgm` and a `{map name}.yaml` file, both of which contain data related to the map that you have just created.
-
-    1. The `.pgm` file can be opened in `eog` on the laptop. Either navigate to the file in the Ubuntu File Explorer and double click it, or navigate to the file in the terminal and open it using `eog` that way. to view an image of the map you have just created.
-
-1. Return to **TERMINAL 2: TAB 1** and close down SLAM by pressing `Ctrl+C`. The process should stop and RViz should close down.
-
-<a name="ex4" />
-
-## Exercise 4: Writing your own ROS Nodes
-
-Have a go at writing a ROS node (in Python) to control your robot now. Why not try recreating [the `move_circle.py` node that you developed in Week 2](Week-2#ex4)? 
-
-First, you will need to create a new ROS package on the laptop using `catkin_create_pkg`. As you should know by now, you need to build ROS packages in the *Catkin Workspace* and develop your nodes within these packages. A Catkin Workspace exists on the laptop here:
+As you'll know by now, before we can create any of our own ROS nodes we need to create a *ROS package*. Let's do this now on the laptop using `catkin_create_pkg`. As you should also know by now, you need to build ROS packages in the *Catkin Workspace*, which - on the laptop - exists here:
 
     /home/student/catkin_ws/
 
@@ -128,25 +89,98 @@ First, you will need to create a new ROS package on the laptop using `catkin_cre
 
 > **Note:** *For simplicity, we recommend that you create and execute ROS nodes on the laptop, but [it is also possible to work directly on the robot too](Real-Robot-Tips#running_on_robot).*
 
-1. In **TERMINAL 2: TAB 2** navigate to the Catkin Workspace `src` directory:
+1. In **TERMINAL 2** navigate to the Catkin Workspace `src` directory:
 
-        [TERMINAL 2: TAB 2]: $ cd ~/catkin_ws/src/
+        [TERMINAL 2] $ cd ~/catkin_ws/src/
 
 1. Use the `catkin_create_pkg` tool (as you have done in simulation) to create a new ROS package:
 
-        [TERMINAL 2: TAB 2]: $ catkin_create_pkg {your package name} rospy
+        [TERMINAL 2] $ catkin_create_pkg {your Sheffield username} rospy
+    
+    ... replacing `{your Sheffield username}` with the username of one of your team members. 
 
 1. Run CMake on this:
 
-        [TERMINAL 2: TAB 2]: $ catkin build {your package name}
+        [TERMINAL 2] $ catkin build {your Sheffield username}
 
     ... and then re-source your environment:
 
-        [TERMINAL 2: TAB 2]: $ src
+        [TERMINAL 2] $ src
 
-1. Navigate to the `src` directory of the package that you have just created. Create a new Python file, make it executable, and start programming!
+<a name="ex4" />
 
-When you are ready, you can launch your node using the `rosrun` command (remember: `rosrun {your package name} {script name}`), or you could *even* create a launch file to launch your node using `roslaunch` too.
+## Exercise 4: Writing your own ROS Nodes
+
+Have a go at writing a ROS node (in Python) to control your robot now. Why not try recreating [the `move_circle.py` node that you developed in Week 2](Week-2#ex4)? 
+
+1. Make sure that the robot packages are still running in the two `tmux` instances in **TERMINAL 1**.
+
+1. Navigate to the `src` directory of the package that you created in the previous exercise (if you're not already there):
+
+        [TERMINAL 2] $ roscd {your Sheffield username}/src
+
+1. Create a new Python file (using `touch`) and make it executable (using `chmod`)
+
+1. Start programming! You can launch VS Code on the laptop by simply typing:
+
+        [TERMINAL 2] $ code .
+
+    ... which will launch VS Code inside your package `src` directory (the `.` in the above command basically means *'open here'*).
+
+1. When you're ready, you can launch your node using the `rosrun` command (remember: `rosrun {your package name} {script name}`), or you could *even* create a launch file to launch your node using `roslaunch` too.
+
+<a name="ex5" />
+
+## Exercise 5: Using SLAM to create a map of the environment
+
+Remember how [we used SLAM in Week 3 to create a map of a simulated environment](Week-3#ex3)? We'll do this now on a *real robot* in a *real environment*!
+
+
+1. In **TERMINAL 2** enter the following command to launch all the necessary SLAM nodes on the laptop:
+
+        [TERMINAL 2] $ roslaunch turtlebot3_slam turtlebot3_slam.launch
+
+    (... or [use another alias](Real-Robot-Tips#some-handy-bash-aliases))!
+
+    This will launch RViz again, where you should now be able to see a model of the TurtleBot3 from a top-down view surrounded by green dots representing the real-time LiDAR data. The SLAM tools will already have begun processing this data to start building a map of the boundaries that are currently visible to your robot based on its position in the environment.
+
+    <p align="center">
+      <img src="figures/f2f/slam_start.png">
+    </p>
+
+    > **Note:** *To begin with your robot may just appear as a white shadow (similar to the left-hand image). It may take some time for the robot to render correctly (like the right-hand image) as the SLAM processes and data communications catch up with one another. This can sometimes take up to a minute or so, so please be patient! If - after a minute - nothing has happened, then speak to a member of the teaching team.*
+
+1. Return to **TERMINAL 3**, and launch the `turtlebot3_teleop` node again. Start to drive the robot around *slowly* and *carefully* to build up a complete map of the area.
+
+    > **Note:** *It's best to do this slowly and perform multiple circuits of the whole area to build up a more accurate map.*
+
+1. Once you are happy that your robot has built up a good map of its environment, you can save this map using the `map_server` package (again, in exactly the same way as you did in [Week 3](Week-3#ex3)):
+
+    1. First, create a new directory within your `{your Sheffield username}` package on the laptop. We'll use this to save maps in. Stop the `teleop` node in **TERMINAL 3** and stay in the same terminal instance to do this:
+
+        1. Navigate to the source directory of your package:
+
+                [TERMINAL 3] $ roscd {your Sheffield username}
+        
+        1. Create a directory in here called `maps`: 
+            
+                [TERMINAL 3] $ mkdir maps
+
+        1. Navigate into this directory:
+
+                [TERMINAL 3] $ cd maps/
+
+    1. Then, use `rosrun` to *run* the `map_saver` node from the `map_server` package to save a copy of your map:
+
+            [TERMINAL 3] $ rosrun map_server map_saver -f {map name}
+        
+        Replacing `{map name}` with an appropriate name for your map. This will create two files: a `{map name}.pgm` and a `{map name}.yaml` file, both of which contain data related to the map that you have just created.
+
+    1. The `.pgm` file can be opened in `eog` on the laptop: 
+    
+            [TERMINAL 3] $ eog {map name}.pgm
+
+1. Return to **TERMINAL 2** and close down SLAM by pressing `Ctrl+C`. The process should stop and RViz should close down.
 
 <p align="center">
   <strong>Beginner Lab Exercises Complete, move on to the <a href="Real-Robot-Lab-2">"Lab Exercises for Pros!"</a> page or follow the steps below to shutdown your robot correctly.</strong>
@@ -160,7 +194,7 @@ When you are ready, you can launch your node using the `rosrun` command (remembe
 
 1. Then, shutdown your robot by entering the following command in the `tmux` session running in **TERMINAL 1**:
 
-        [TERMINAL 1: TMUX 0]: $ off
+        [TERMINAL 1: TMUX 0] $ off
 
     Enter the password when asked then wait for the `"Connection to dia-waffleX closed"` message.
 
