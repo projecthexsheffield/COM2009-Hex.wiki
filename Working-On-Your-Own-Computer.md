@@ -65,7 +65,7 @@ If you already have Ubuntu 20.04 running on a machine then follow the steps belo
 
             $ catkin build
     
-        ... **otherwise**, it would be:
+        ... if not, then its:
 
             $ catkin_make
     
