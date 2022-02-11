@@ -10,10 +10,7 @@
 * [Week 5: ROS Actions](Week-5)
 * [Week 6: Cameras, Machine Vision & OpenCV](Week-6)  
 ### Working with the Real Robots
-* [Coming Soon](Coming-Soon)
-<!--
 * [Getting Started](Real-Robot-Labs)
 * [Lab Exercises for Beginners](Real-Robot-Lab-1)
 * [Lab Exercises for Pros!](Real-Robot-Lab-2)
-* [How-Tos](Real-Robot-Lab-How-Tos)
--->
+* [How-Tos](Real-Robot-Tips)
