@@ -53,7 +53,7 @@ If you already have Ubuntu 20.04 running on a machine then follow the steps belo
 
 1. Create and build a Catkin Workspace:
 
-    1. Make the directorys:
+    1. Make the directories:
 
             $ mkdir -p ~/catkin_ws/src
     
@@ -90,7 +90,7 @@ If you already have Ubuntu 20.04 running on a machine then follow the steps belo
             ros-noetic-compressed-image-transport ros-noetic-rqt* ros-noetic-rviz \
             ros-noetic-gmapping ros-noetic-navigation ros-noetic-interactive-markers
 
-    1. Then, install the Turtlebot3 packages themmselves:
+    1. Then, install the Turtlebot3 packages themselves:
 
             $ sudo apt install ros-noetic-dynamixel-sdk
             $ sudo apt install ros-noetic-turtlebot3-msgs
