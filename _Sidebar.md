@@ -9,6 +9,9 @@
 * [Week 4: ROS Services](Week-4) 
 * [Week 5: ROS Actions](Week-5)
 * [Week 6: Cameras, Machine Vision & OpenCV](Week-6)  
+### Additional Resources
+* [Working on Your Own Computer](Working-On-Your-Own-Computer)
+* [Launching VS Code (in WSL-ROS)](Launching-VS-Code)
 ### Working with the Real Robots
 * [Getting Started](Real-Robot-Labs)
 * [Lab Exercises for Beginners](Real-Robot-Lab-1)
