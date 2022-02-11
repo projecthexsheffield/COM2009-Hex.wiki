@@ -30,7 +30,9 @@ If you already have Ubuntu 20.04 running on a machine then follow the steps belo
 
 1. Set up your environment. A script must be sourced in every bash terminal you use ROS in, so it's best to add a line to the end of your `~/.bashrc`:
 
-        $ echo "source /opt/ros/noetic/setup.bash" >> ~/.bashrc
+    ```bash
+    source /opt/ros/noetic/setup.bash
+    ```
 
 1. Re-source your environment for the changes to take effect:
 
@@ -71,7 +73,9 @@ If you already have Ubuntu 20.04 running on a machine then follow the steps belo
     
     1. Then you need to add this to the end of your `~/.bashrc` as well:
 
-            $ echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
+        ```bash
+        source ~/catkin_ws/devel/setup.bash
+        ```
     
     1. And finally, re-source:
 
@@ -99,10 +103,11 @@ If you already have Ubuntu 20.04 running on a machine then follow the steps belo
     
     1. And then add some environment variables to your `~/.bashrc` too, in order for ROS and the TurtleBot3 packages to launch correctly:
 
-            $ echo "export TURTLEBOT3_MODEL=waffle" >> ~/.bashrc
-            $ echo "export ROS_MASTER_URI=http://localhost:11311" >> ~/.bashrc
-            $ echo "export ROS_HOSTNAME=localhost" >> ~/.bashrc
-
+        ```bash
+        export TURTLEBOT3_MODEL=waffle" >> ~/.bashrc
+        export ROS_MASTER_URI=http://localhost:11311" >> ~/.bashrc
+        export ROS_HOSTNAME=localhost" >> ~/.bashrc
+        ```
 
 1. Finally, install the COM2009 ROS packages:
 
