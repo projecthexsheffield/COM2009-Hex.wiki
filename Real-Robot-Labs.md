@@ -20,9 +20,9 @@ A lot of the electronics are housed on the middle waffle layer. Try not to touch
 
 The robots will be provided to you with a battery already installed and ready to go. Don't try to disconnect or remove the battery yourselves! The robot will beep when the battery is low, and if this happens ask a member of the team to get you a replacement (we have plenty).
 
-### Health and Safety
+<!-- ### Health and Safety
 
-TODO
+TODO -->
 
 
 
