@@ -28,25 +28,27 @@ If you already have Ubuntu 20.04 running on a machine then follow the steps belo
 
             $ sudo apt install ros-noetic-desktop-full
 
-1. Set up your environment. A script must be sourced in every bash terminal you use ROS in, so it's best to add a line to the end of your `~/.bashrc`:
+1. Set up your environment.
 
-    ```bash
-    source /opt/ros/noetic/setup.bash
-    ```
+    1. A script must be sourced in every bash terminal you use ROS in, so it's best to add a line to the end of your `~/.bashrc`:
 
-1. Re-source your environment for the changes to take effect:
+        ```bash
+        source /opt/ros/noetic/setup.bash
+        ```
 
-        $ source ~/.bashrc
+    1. Re-source your environment for the changes to take effect:
+
+            $ source ~/.bashrc
 
 1. Install dependencies for building packages
 
-    > Up to now you have installed what you need to run the core ROS packages. To create and manage your own ROS workspaces, there are various tools and requirements that are distributed separately. For example, rosinstall is a frequently used command-line tool that enables you to easily download many source trees for ROS packages with one command.
+    > "Up to now you have installed what you need to run the core ROS packages. To create and manage your own ROS workspaces, there are various tools and requirements that are distributed separately. For example, rosinstall is a frequently used command-line tool that enables you to easily download many source trees for ROS packages with one command."
 
         $ sudo apt install python3-rosdep python3-rosinstall python3-rosinstall-generator python3-wstool build-essential
 
 1. Initialize `rosdep`:
 
-    > Before you can use many ROS tools, you will need to initialize rosdep. rosdep enables you to easily install system dependencies for source you want to compile and is required to run some core components in ROS.
+    > "Before you can use many ROS tools, you will need to initialize rosdep. rosdep enables you to easily install system dependencies for source you want to compile and is required to run some core components in ROS."
 
         $ sudo rosdep init
         $ rosdep update
@@ -81,7 +83,7 @@ If you already have Ubuntu 20.04 running on a machine then follow the steps belo
 
             $ source ~/.bashrc
 
-1. Installing the Turtlebot3 packages is based on [the Robotis instructions](https://emanual.robotis.com/docs/en/platform/turtlebot3/quick-start/#install-ros-on-remote-pc):
+1. Install the Turtlebot3 packages, based on [the Robotis instructions](https://emanual.robotis.com/docs/en/platform/turtlebot3/quick-start/#install-ros-on-remote-pc):
 
     1. First, install dependencies:
 
@@ -109,7 +111,18 @@ If you already have Ubuntu 20.04 running on a machine then follow the steps belo
         export ROS_HOSTNAME=localhost
         ```
 
-1. Finally, install the COM2009 ROS packages:
+1. Next, install some other useful Python tools:
+
+    1. Install Pip:
+
+            $ sudo apt install python3-pip
+        
+    1. And use Pip to install [Pandas](https://pandas.pydata.org/docs/index.html):
+
+            $ pip3 install pandas
+
+
+1. Finally, install [the COM2009 ROS packages](https://github.com/tom-howard/COM2009):
 
     1. Navigate to your Catkin Workspace:
 
