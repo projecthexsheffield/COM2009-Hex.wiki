@@ -75,7 +75,7 @@ Next, we define our initialisation operations for the class:
 ```python
 def __init__(self):
     node_name = "simple_subscriber"
-    topic_name = "{BLANK}"
+    topic_name = {BLANK}
 
     rospy.init_node(node_name, anonymous=True)
     self.sub = rospy.Subscriber(topic_name, String, self.callback)
