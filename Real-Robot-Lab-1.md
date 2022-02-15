@@ -4,8 +4,8 @@
 * [Pre-requisites](#prereqs)
 * [Exercise 1: Observing your robot's environment](#ex1)
 * [Exercise 2: Driving your robot around using the keyboard](#ex2)
-* [Exercise 3: Creating a ROS package on the Laptop](#ex3)
-* [Exercise 4: Writing your own ROS Nodes](#ex4)
+* [Exercise 3: Creating a ROS package](#ex3)
+* [Exercise 4: Deploying the `move_circle.py` Node](#ex4)
 * [Exercise 5: Using SLAM to create a map of the environment](#ex5)
 * [Finishing Up](#end)
 
@@ -77,7 +77,7 @@ In simulation you used the `turtlebot3_teleop` package to drive your robot aroun
 
 <a name="ex3" />
 
-## Exercise 3: Creating a ROS package on the Laptop
+## Exercise 3: Creating a ROS package
 
 As you'll know by now, before we can create any of our own ROS nodes we need to create a *ROS package*. Let's do this now on the laptop using `catkin_create_pkg`. As you should also know by now, you need to build ROS packages in the *Catkin Workspace*, which - on the laptop - exists here:
 
@@ -109,7 +109,7 @@ As you'll know by now, before we can create any of our own ROS nodes we need to 
 
 <a name="ex4" />
 
-## Exercise 4: Writing your own ROS Nodes
+## Exercise 4: Deploying the `move_circle.py` Node
 
 Have a go at writing a ROS node (in Python) to control your robot now. Why not try recreating [the `move_circle.py` node that you developed in Week 2](Week-2#ex4)? 
 

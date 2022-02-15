@@ -64,7 +64,10 @@ In the following sections we look at how you can use VS Code on the laptop to wo
 
 ### Accessing the Robot Filesystem using VS Code
 
-TODO
+| |
+| :---: |
+| *This bit isn't quite ready yet, sorry!* |
+| |
 
 <a name="moving_files" />
 
