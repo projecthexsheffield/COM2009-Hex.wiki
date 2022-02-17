@@ -2,7 +2,7 @@
 
 * [Some Handy Bash Aliases](#aliases)
 * [Using `tmux`](#tmux)
-* [Creating and Executing ROS Nodes on the Robot Directly](#running_on_robot)
+* [Creating and Executing ROS Nodes Locally](#running_on_robot)
     * [Accessing the Robot Filesystem using VS Code](#vscode_remote)
     * [Moving files between the Laptop and Robot](#moving_files)
 
@@ -38,9 +38,22 @@ The keyboard commands in `tmux` must be prefixed with `Ctrl+B`, followed by the 
 
 <a name="running_on_robot" />
 
-## Creating and Executing ROS Nodes on the Robot Directly
+## Creating and Executing ROS Nodes Locally
 
-As far as ROS is concerned, it doesn't matter whether you run your nodes on the robot or the laptop, as all the messages on our ROS system are standardised and published to topics that are visible system-wide (as managed by the ROS Master). As a result, any nodes running on the robot or laptop can publish and/or subscribe to any topic message that they need to. For ***reliability***, it may be more effective to run nodes *locally* (i.e. on the robot) rather than *remotely* (from the laptop), but for ***simplicity***, we generally recommend creating your packages and developing your nodes on the laptop. In this section, we discuss how you can actually work directly on the robot instead.
+In certain situations, you might want to try executing nodes directly on the robot (i.e. *"locally"*). Bear in mind though that the robots run a headless operating system and therefore cannot run any graphical applications. You therefore won't be able to execute any nodes on the robot that require RViz, Gazebo or anything rqt-based. Any nodes requiring this sort of functionality should be executed on the *Robot Laptops* instead.
+
+For reliability, it may be more effective to run nodes *locally* (i.e. on the robot) rather than *remotely* (on the laptop), for certain tasks, e.g:
+
+1. A basic velocity control node (such as [the `move_circle.py` node from Week 2](Week-2#ex4)).
+1. An odometry-based, closed-loop velocity control node (such as [the `move_square.py` node from Week 3](Week-3#ex1)).
+1. An object avoidance node that uses LiDAR data as a feedback signal.
+1. On-board object detection that doesn't use any of the `cv2` image display functions (e.g. `cv2.imshow()`)
+
+You'll therefore need to connect to the robot's filesystem and either develop nodes on there, or copy nodes across that you have already created. We can do this using VS Code on the Robot Laptops, which is explained below. 
+
+> **Note:** *If you want to be able to connect to a robot's filesystem from a DIA-CR3 workstation (or other device) then [see here]().*
+
+
 
 You can navigate the filesystem on the robot from a tmux session. There is a Catkin Workspace on the robot, which you can access in exactly the same was as you do on the laptop (and, indeed, in a WSL-ROS instance):
 
@@ -63,6 +76,8 @@ In the following sections we look at how you can use VS Code on the laptop to wo
 <a name="vscode_remote" />
 
 ### Accessing the Robot Filesystem using VS Code
+
+You can follow these steps to access the robot's file system on any device 
 
 | |
 | :---: |
