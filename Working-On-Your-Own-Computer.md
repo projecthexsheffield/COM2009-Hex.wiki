@@ -2,9 +2,9 @@ We have set up the WSL-ROS environment specifically for this COM2009 lab course 
 
 ## Quick Links
 
-1. [Installing ROS and the COM2009 Packages on Ubuntu 20.04](#installing-ros-and-the-com2009-packages-on-ubuntu-2004)
-1. [Installing on Windows using WSL](#installing-on-windows-using-wsl)
-    1. [Running Graphical Applications in WSL on Windows 10](#running-graphical-applications-in-wsl-on-windows-10)
+* [Installing ROS and the COM2009 Packages on Ubuntu 20.04](#installing-ros-and-the-com2009-packages-on-ubuntu-2004)
+* [Installing on Windows using WSL](#installing-on-windows-using-wsl)
+    * [Running Graphical Applications in WSL on Windows 10](#running-graphical-applications-in-wsl-on-windows-10)
 
 ## Installing ROS and the COM2009 Packages on Ubuntu 20.04
 
