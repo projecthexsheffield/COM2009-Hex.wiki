@@ -4,9 +4,6 @@
 
 * [Some Handy Bash Aliases](#aliases)
 * [Using `tmux`](#tmux)
-* [Creating and Executing ROS Nodes Locally](#running_on_robot)
-    * [Accessing the Robot Filesystem using VS Code](#vscode_remote)
-    * [Moving files between the Laptop and Robot](#moving_files)
 
 <a name="aliases" />
 
