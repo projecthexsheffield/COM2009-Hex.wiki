@@ -17,3 +17,4 @@
 * [Lab Exercises for Beginners](Real-Robot-Lab-1)
 * [Lab Exercises for Pros!](Real-Robot-Lab-2)
 * [Creating and Executing ROS Nodes on the Robot](Real-Robot-Local-Deployment)
+* [Tips & Tricks](Real-Robot-Tips)

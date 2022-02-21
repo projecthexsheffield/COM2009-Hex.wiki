@@ -28,10 +28,10 @@ TODO -->
 
 There are two options when working with the real robots:
 
-1. **"Local" Deployment**: The robot has an Up Squared Single Board Computer on-board, which runs Linux and ROS. One option we have, then, is to create ROS packages and nodes directly on the robot's filesystem and execute them on the robot itself, i.e. executing them *'locally'*.  
-1. **"Remote" Deployment**: ROS is network-based and can work over a WiFi connection, so we can very easily add additional *external* devices into our ROS network (e.g. a laptop computer), create ROS packages and Nodes, and execute these on the external device to invoke changes to a robot connected to the same ROS network.
+1. **"Local" Deployment**: The robot has an Up Squared Single Board Computer on-board, which runs Linux and ROS. We can therefore create ROS packages and nodes directly on the robot's filesystem and execute them on the robot itself, i.e. executing them *"locally"*.  
+1. **"Remote" Deployment**: ROS is network-based and can work over a WiFi connection, so we can very easily add additional external (*"remote"*) devices into our ROS network (e.g. a laptop computer), create ROS packages and Nodes, and execute these on the remote device to invoke changes to a robot connected to the same ROS network.
 
-For the most part, these pages assume that you will be deploying your ROS nodes *remotely*, and we have a fleet of pre-configured *Robot Laptops* in the lab that are set up to allow you to do this. In some cases, you might opt to deploy nodes locally instead, and we have put together [some additional pointers on how to do this here](Real-Robot-Tips#creating-and-executing-ros-nodes-on-the-robot-directly).
+For the most part, these pages assume that you will be deploying your ROS nodes *remotely*, and we have a fleet of pre-configured *Robot Laptops* in the lab that are set up to allow you to do this. In some cases, you might opt to deploy nodes locally instead, and we have put together [an additional page explaining how to do this](Real-Robot-Local-Deployment).
 
 In all cases, it is important to remember that ***the ROS Master runs on the robot*** and we will discuss how to launch this shortly... 
 

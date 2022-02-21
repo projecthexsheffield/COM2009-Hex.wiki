@@ -1,3 +1,5 @@
+# Tips & Tricks 
+
 ## Quick Links
 
 * [Some Handy Bash Aliases](#aliases)
