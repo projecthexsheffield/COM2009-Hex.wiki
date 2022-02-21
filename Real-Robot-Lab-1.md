@@ -87,7 +87,7 @@ As you'll know by now, before we can create any of our own ROS nodes we need to 
 
     $ cd ~/catkin_ws/src/
 
-> **Note:** *For simplicity, we recommend that you create and execute ROS nodes on the laptop, but [it is also possible to work directly on the robot too](Real-Robot-Tips#running_on_robot).*
+> **Note:** *For simplicity, we recommend that you create and execute ROS nodes on the laptop, but [it is also possible to work directly on the robot too](Real-Robot-Local-Deployment).*
 
 1. In **TERMINAL 2** navigate to the Catkin Workspace `src` directory:
 
