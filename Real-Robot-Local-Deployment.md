@@ -48,7 +48,7 @@ In any case, to deploy locally you will need to connect to the robot's filesyste
 1. A menu should appear at the top of the screen, select `Connect to Host...`.
 
     <p align="center">
-      <img width=500 src="figures\rr\vscode_rssh1_connect_to_host.png">
+      <img width=500 src="figures/rr/vscode_rssh1_connect_to_host.png">
     </p>
 
 1. Enter the details of the robot that you are trying to connect to, exactly the same way as you would when trying to establish an `ssh` connection from a terminal: `robot@dia-waffleX`
@@ -60,7 +60,7 @@ In any case, to deploy locally you will need to connect to the robot's filesyste
 1. In the new VS Code Instance a message should appear:
 
     <p align="center">
-      <img width=500 src="figures\rr\vscode_rssh2_confirm.png">
+      <img width=500 src="figures/rr/vscode_rssh2_confirm.png">
     </p>
 
     Hit `Enter` or click the `"Continue"` button.
@@ -70,7 +70,7 @@ In any case, to deploy locally you will need to connect to the robot's filesyste
 1. If the connection was successful, the green "Remote" icon in the bottom left-hand corner of the VS Code screen should now look something like this:
 
     <p align="center">
-      <img height=30 src="figures\rr\vscode_rssh3_connected.png">
+      <img height=30 src="figures/rr/vscode_rssh3_connected.png">
     </p>
 
 ### Accessing the Robot's Filesystem
@@ -81,13 +81,13 @@ In any case, to deploy locally you will need to connect to the robot's filesyste
     1. Clicking `"OK"` to select the default `/home/robot/` filesystem location (the *"home"* folder).
 
     <p align="center">
-      <img width=600 src="figures\rr\vscode_rssh4_file_explorer.png">
+      <img width=600 src="figures/rr/vscode_rssh4_file_explorer.png">
     </p>
 
 1. Finally, a trust popup may appear. Click the checkbox to `"Trust the authors of all files in the parent folder 'home'"` and then click the blue `"Yes, I trust the authors"` button. 
 
     <p align="center">
-      <img width=500 src="figures\rr\vscode_rssh5_trust.png">
+      <img width=500 src="figures/rr/vscode_rssh5_trust.png">
     </p>
 
 
