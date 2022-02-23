@@ -230,7 +230,7 @@ In combination, the data from the LiDAR sensor and the robot's odometry (the rob
       <img src="figures/wk03/nav_world.png">
     </p>
 
-1. Now we will launch SLAM to start building as map of this environment. In **TERMINAL 2**, launch SLAM as follows:
+1. Now we will launch SLAM to start building a map of this environment. In **TERMINAL 2**, launch SLAM as follows:
         
         [TERMINAL 2] $ roslaunch turtlebot3_slam turtlebot3_slam.launch
         
@@ -242,7 +242,7 @@ In combination, the data from the LiDAR sensor and the robot's odometry (the rob
       <img src="figures/wk03/window_arrangement.png">
     </p>
 
-1. Drive the robot around the arena slowly, using the `turtlebot3_teleop` node, and observe the map being updated in the RViz window as you do so. Drive the robot around until a map of the full environment has been generated.
+1. Drive the robot around the arena slowly, using the `turtlebot3_teleop` node, and observe the map being updated in the RViz window as you do so. Drive the robot around until a full map of the environment has been generated.
     
     <p align="center">
       <img src="figures/wk03/slam.png">
@@ -280,7 +280,7 @@ In combination, the data from the LiDAR sensor and the robot's odometry (the rob
 
     Replacing `{map name}` with a name of your choosing. 
     
-    This will create two files: a `{map name}.pgm` and a `{map name}.yaml` file, both of which contain data related to the map that you have just created.  The `.pgm` file contains an *Occupancy Grid Map (OGM)*, which is used for *autonomous navigation* in ROS.  Have a look at the map by launching it in an *Image Viewer Application* called *eog*:
+    This will create two files: a `{map name}.pgm` and a `{map name}.yaml` file, both of which contain data related to the map that you have just created.  The `.pgm` file contains an *Occupancy Grid Map (OGM)*, which is used for *autonomous navigation* in ROS.  Have a look at the map by launching it in an *Image Viewer Application* called `eog`:
     
         [TERMINAL 3] $ eog {map name}.pgm
     
