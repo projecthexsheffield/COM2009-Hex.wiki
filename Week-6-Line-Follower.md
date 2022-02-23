@@ -71,7 +71,7 @@ class LineFollower(object):
         
         print(f"Y-error = {y_error:.3f} pixels, ang_vel = {ang_vel:.3f} rad/s")
         self.robot_controller.set_move_cmd(fwd_vel, ang_vel)
-        self.robot_controller.publish()
+        self.robot_controller.{BLANK}    # publish the velocity command
 
     def main(self):
         while not self.ctrl_c:
@@ -84,6 +84,8 @@ if __name__ == '__main__':
     except rospy.ROSInterruptException:
         pass
 ```
+
+> **FILL IN THE {BLANK}!** *There is a method within the `Tb3Move()` class which allows us to publish a velocity command to the `/cmd_vel` topic. What is it? (Have a look at [the `tb3.py` source code](https://github.com/tom-howard/COM2009/blob/main/com2009_examples/src/tb3.py) if you need a reminder).*
 
 <a name="explainer" />
 
@@ -126,11 +128,11 @@ In order to correct for our *position error*, we multiply it by a proportional g
 ang_vel = kp * y_error
 ```
 
-We then simply set these two velocities in our `robot_controller` object and then publish them to the `/cmd_vel` topic:
+We then simply set these two velocities in our `robot_controller` object and then publish them to the `/cmd_vel` topic using methods from the `Tb3Move()` class:
 
 ```python
 self.robot_controller.set_move_cmd(fwd_vel, ang_vel)
-self.robot_controller.publish()
+self.robot_controller.{BLANK}    # publish the velocity command
 ```
 
 We're doing all this inside the camera callback function, so that this process will repeat every time a new image is obtained.  If the proportional gain is set appropriately, this should ensure that our *position error* (`y_error`) is always kept to a minimum, so that the robot follows the line!
