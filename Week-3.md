@@ -463,7 +463,7 @@ As mentioned above, the map that you created in the previous exercise can now be
 
     Notice how the green particle cloud arrows very quickly converge around the robot as it moves around? This is because the robot is becoming more certain of it's pose (its position and orientation) within the environment as it compares the boundaries its LiDAR sensor can actually see with the boundaries marked out in the map that you supplied to it.
 
-1. Have a go at sending more commands by issuing further commands in the terminal (using `rostopic pub`) to make the robot move between each of the four zone markers.
+1. Have a go at requesting more goals by issuing further commands in the terminal (using `rostopic pub`) to make the robot move between each of the four zone markers.
 
 **Summary:**
 
