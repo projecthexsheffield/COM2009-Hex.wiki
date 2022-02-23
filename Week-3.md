@@ -69,7 +69,7 @@ Last week you also learnt about [Robot Odometry](Week-2#odometry), which is publ
         [TERMINAL 2] $ chmod +x move_square.py
 
 1. Use the VS Code File Explorer to navigate to the `move_square.py` file and open it up, ready for editing.
-1. We have put together a template to help you with this exercise.  Copy and paste the code from [here](Week-3-Move-Square-Template) into the new file to get you started.
+1. We have put together [a template to help you with this exercise](Week-3-Move-Square-Template).  Copy and paste the template code into your new `move_square.py` file to get you started.
 1. Run the code as it is to see what happens.
 
     > **FILL IN THE {BLANK}!** *Something not quite working as expected? We may have missed out something very crucial in [the code template](Week-3-Move-Square-Template), can you work out what it is?!*
