@@ -1,7 +1,7 @@
 # Lab Exercises for Beginners
 
 ## Quick Links
-* [Pre-requisites](#prereqs)
+* [Prerequisites](#prereqs)
 * [Exercise 1: Observing your robot's environment](#ex1)
 * [Exercise 2: Driving your robot around using the keyboard](#ex2)
 * [Exercise 3: Creating a ROS package](#ex3)
@@ -11,7 +11,7 @@
 
 <a name="prereqs" />
 
-## Pre-requisites
+## Prerequisites
 
 Before you start, please review the [Getting Started](Real-Robot-Labs) page and make sure that:
 
