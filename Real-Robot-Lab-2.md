@@ -1,7 +1,7 @@
 # Lab Exercises for Pros!
 
 ## Quick Links
-* [Pre-requisites](#prereqs)
+* [Prerequisites](#prerequisites)
 * [Exercise 1: Odometry-based navigation](#ex1)
 * [Exercise 2: Object detection](#ex2)
 * [Finishing Up](#end)
@@ -10,7 +10,7 @@
 
 <a name="prereqs" />
 
-## Pre-requisites
+## Prerequisites
 
 Before you start, please review the [Getting Started](Real-Robot-Labs) page and make sure that:
 
