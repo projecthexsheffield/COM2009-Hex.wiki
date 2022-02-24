@@ -385,7 +385,7 @@ As mentioned above, the map that you created in the previous exercise can now be
 
     <a name="fill-in-the-blank-2" />
 
-        [TERMINAL 2]: $ {BLANK} week2_navigation navigation.launch
+        [TERMINAL 1]: $ {BLANK} week2_navigation navigation.launch
 
     > **FILL IN THE {BLANK}!** Which ROS command do we use to execute launch files?
 
