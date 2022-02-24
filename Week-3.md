@@ -383,7 +383,7 @@ As mentioned above, the map that you created in the previous exercise can now be
 
 1. Once you've made these changes, save the file and then launch it:
 
-    <a name="fillintheblank2" />
+    <a name="fill-in-the-blank-2" />
 
         [TERMINAL 2]: $ {BLANK} week2_navigation navigation.launch
 
