@@ -2,7 +2,7 @@
 
 ## Quick Links
 
-* [Pre-requisites](#pre-requisites)
+* [Prerequisites](#prerequisites)
 * [Overview](#overview)
 * [Working on the Robot using VS Code (from a Robot Laptop)](#working-on-the-robot-using-vs-code-from-a-robot-laptop)
     * [Launching an `ssh` session](#launching-an-ssh-session)
@@ -15,7 +15,7 @@
     * [Copying a file from the Robot to the Laptop](#copying-a-file-from-the-robot-to-the-laptop)
     * [Copying a folder from the Laptop to the Robot](#copying-a-folder-from-the-laptop-to-the-robot)
 
-## Pre-requisites
+## Prerequisites
 
 Before you can execute any of your own nodes on the robot, ROS and the core functionality for the robot must be launched. [We explained how to do this here](Real-Robot-Labs#launching-ros-on-the-robot), but essentially, all you need to do is make sure that you run the following command in a terminal instance (on the robot):
 
