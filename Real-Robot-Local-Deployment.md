@@ -2,6 +2,7 @@
 
 ## Quick Links
 
+* [Pre-requisites](#pre-requisites)
 * [Overview](#overview)
 * [Working on the Robot using VS Code (from a Robot Laptop)](#working-on-the-robot-using-vs-code-from-a-robot-laptop)
     * [Launching an `ssh` session](#launching-an-ssh-session)
