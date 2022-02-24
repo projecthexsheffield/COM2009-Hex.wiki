@@ -14,6 +14,14 @@
     * [Copying a file from the Robot to the Laptop](#copying-a-file-from-the-robot-to-the-laptop)
     * [Copying a folder from the Laptop to the Robot](#copying-a-folder-from-the-laptop-to-the-robot)
 
+## Pre-requisites
+
+Before you can execute any of your own nodes on the robot, ROS and the core functionality for the robot must be launched. [We explained how to do this here](Real-Robot-Labs#launching-ros-on-the-robot), but essentially, all you need to do is make sure that you run the following command in a terminal instance (on the robot):
+
+    [ROBOT TERMINAL] $ roslaunch turtlebot3_bringup turtlebot3_robot.launch
+
+(**Advanced:** *You could also create a launch file (inside your own package) that launches your own ROS nodes **as well as** the `turtlebot3_robot.launch` bringup file at the same time...)*
+
 ## Overview
 
 In certain situations, you might want to try executing nodes directly on the robot (i.e. *"locally"*). Bear in mind though that the robots run a headless operating system and therefore cannot run any graphical applications. You therefore won't be able to execute any nodes on the robot that require RViz, Gazebo or anything rqt-based. Any nodes requiring this sort of functionality should be executed *remotely* on the *Robot Laptops* instead.
