@@ -29,7 +29,7 @@ service_response = service(service_request)
 print(service_response)
 ```
 
-> **FILL IN THE {BLANK}!** Consider the `import` statement for [the service *Server* that we created earlier](Week-4-Move-Server) and fill in the `{BLANK}` above based on the portion of the `SetBool` service message that a service *Client* might need to use instead. (Note: the same `{BLANK}` appears in two places in the code above).
+> **FILL IN THE {BLANK}!** Consider the `import` statement for [the service *Server* that we created earlier](Week-4-Move-Server) and fill in the `{BLANK}` above based on the portion of the `SetBool` service message that a service *Client* might need to use instead. (Note: the same `{BLANK}` appears in two places in the code above, but it's the same answer both times).
 
 <a name="explainer" />
 
