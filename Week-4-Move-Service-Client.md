@@ -13,10 +13,9 @@ import rospy
 from com2009_msgs.srv import SetBool, {BLANK}
 import sys
 
-service_name = "/move_service"
-node_name = "move_service_client"
+service_name = "move_service"
 
-rospy.init_node(node_name)
+rospy.init_node(f"{service_name}_client")
 
 rospy.wait_for_service(service_name)
 
@@ -42,17 +41,16 @@ print(service_response)
 
 Again, the first step when building a Python node is to import the `rospy` library so that Python and ROS can interact. This service client will use the `SetBool` service message from the `com2009_msgs` package, so we then need to import the full definition of the `SetBool` Service Message, as well as the  portion of the message that we will need to use to actually issue a service call. Finally, we import the Python `sys` module for some error handling, which we don't need to worry about too much:
 
-After the imports we define the service that we want to call and assign this to a variable called `service_name` (we do this for convenience, since we will use this a couple of times). We also define the node name too and assign this to the variable `node_name`:
+After the imports we define the service that we want to call and assign this to a variable called `service_name` (we do this for convenience, since we will use this a couple of times). 
 
 ```python
-service_name = "/move_service"
-node_name = "move_service_client"
+service_name = "move_service"
 ```
 
-Then, we initialise this script as a ROS node, with the name that we defined above:
+We also use this to name our node when initialising it:
 
 ```python
-rospy.init_node(node_name)
+rospy.init_node(f"{service_name}_client")
 ```
 
 We use the `rospy.wait_for_service()` method to wait until the service that we want to call is actually running:
@@ -67,7 +65,7 @@ Once it *is* running, we create a connection to it and specify the service messa
 service = rospy.ServiceProxy(service_name, SetBool)
 ```
 
-We then create an instance of the {BLANK} part of the service message, and assign it to a variable called `service_request`. We then populate this with the data that we need to provide to the Server in order to make the service call.
+We then create an instance of the `{BLANK}` part of the service message, and assign it to a variable called `service_request`. We then populate this with the data that we need to provide to the Server in order to make the service call.
 
 ```python
 service_request = {BLANK}()

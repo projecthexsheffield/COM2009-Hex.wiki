@@ -115,14 +115,18 @@ To start with, let's set up a service and learn how to make a call to it from th
 
     You should see the message:
     
-        [INFO] [#####]: the 'move_service_server' is ready to be called...
+        [INFO] [#####]: the 'move_service' Server is ready to be called...
 
 1. Then open up a new terminal window (**TERMINAL 3**)
 1. We can use the `rosservice` command to view all of the services that are *currently active* on our system:
 
         [TERMINAL 3] $ rosservice list
         
-    You should see the `/move_service` service that we defined in the Python code above listed here.
+    You should see the `/move_service` service that we defined in the Python code:
+
+    ```python
+    service_name = "move_service"
+    ```
 
 1. We can find out more about this using the `rosservice info` command:
 
@@ -135,10 +139,10 @@ To start with, let's set up a service and learn how to make a call to it from th
         Type: com2009_msgs/SetBool
         Args: request_signal
 
-    You will notice that the node *name* is as we set in our Python code:
+    You will notice that the node *name* is `/move_service_server`, as set in our Python code when we initialised the node:
     
     ```python
-    node_name = "move_service_server"
+    rospy.init_node(f"{service_name}_server")
     ```
     
     **Type** tells us the *type of message* this service uses and we'll look at this in more detail later.

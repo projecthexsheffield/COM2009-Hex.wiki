@@ -13,7 +13,7 @@ import rospy
 from {BLANK}.msg import Twist
 from com2009_msgs.srv import SetBool, SetBoolResponse
 
-node_name = "move_service_server"
+service_name = "move_service"
 
 pub = rospy.Publisher('/cmd_vel', Twist, queue_size=1)
 vel = Twist()
@@ -23,7 +23,7 @@ def callback_function(service_request):
     service_response = SetBoolResponse()
 
     if service_request.request_signal == True:
-        print(f"The '{node_name}' received a 'true' request and the robot will now move for 5 seconds...")
+        print(f"The '{service_name}' Server received a 'true' request and the robot will now move for 5 seconds...")
 
         StartTime = rospy.get_rostime()
 
@@ -46,9 +46,9 @@ def callback_function(service_request):
         service_response.response_message = "Nothing happened, set request_signal to 'true' next time."
     return service_response
 
-rospy.init_node(node_name)
-my_service = rospy.Service("/move_service", SetBool, callback_function)
-rospy.loginfo(f"the '{node_name}' is ready to be called...")
+rospy.init_node(f"{service_name}_server")
+my_service = rospy.Service(service_name, SetBool, callback_function)
+rospy.loginfo(f"the '{service_name}' Server is ready to be called...")
 rospy.spin()
 ```
 
@@ -74,8 +74,8 @@ from com2009_msgs.srv import SetBool, SetBoolResponse
 
 Here, we import two different things from the `com2009_msgs` package:
 
-1. A definition of the *full service message*: `SetBool`, which we need to use when we create the service later
-1. The ***Response*** portion of the service message: `SetBoolResponse`, which we will use to issue a response to the service caller
+1. A definition of the *full service message*: `SetBool`, which we need to use when we create the service later.
+1. The ***Response*** portion of the service message: `SetBoolResponse`, which we will use to issue a response to the service caller.
 
 Then, we set up a publisher to the `/cmd_vel` topic, so that we can publish velocity commands to the robot (using `Twist` messages). By now you should be familiar with this from the work you have done so far on this course.
 
@@ -93,15 +93,15 @@ def callback_function(service_request):
 We'll come back to this in more detail in a bit and first jump to the part of the code after the `callback_function()`, since this next bit will actually execute *first*:
 
 ```python
-rospy.init_node(node_name)
-my_service = rospy.Service("/move_service", SetBool, callback_function)
-rospy.loginfo(f"the '{node_name}' is ready to be called...")
+rospy.init_node(f"{service_name}_server")
+my_service = rospy.Service(service_name, SetBool, callback_function)
+rospy.loginfo(f"the '{service_name}' Server is ready to be called...")
 rospy.spin()
 ```
 
-Here, we initialise a new ROS Node and call it `move_service_server` (via the `node_name = "move_service_server"` variable assignment earlier in the code). Then, we create a `rospy.Service` instance called `move_service`. Here, we define:
+Here, we initialise a new ROS Node and call it `"move_service_server"` (via the `service_name = "move_service"` variable inside an f-string). Then, we create a `rospy.Service` instance where we define:
 
-1. The *name* of the service that this node will launch (`/move_service`).
+1. The *name* of the service that this node will launch (`service_name = "move_service"` at the beginning of the code).
 1. The full *service message format* that the service will use, in this case: `SetBool`, which we imported earlier.
 1. A *callback function*, in this case called `callback_function`, which will define what we want this service Server to do once the service is called.
 
@@ -135,7 +135,7 @@ If the `service_request.request_signal` value is `True`, then we perform the fol
 1. Print a status message to tell the Service *caller* that a `True` value has been received:
     
     ```python
-    print(f"The '{node_name}' received a 'true' request and the robot will now move for 5 seconds...")
+    print(f"The '{service_name}' Server received a 'true' request and the robot will now move for 5 seconds...")
     ```
     
 1. Get the current ROS time using the `rospy.get_rostime()` function:
