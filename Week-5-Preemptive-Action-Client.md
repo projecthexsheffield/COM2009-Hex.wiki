@@ -13,11 +13,11 @@ Copy **all** of the code below into your `preemptive_action_client.py` file.  Th
 import rospy
 import actionlib
 
-from com2009_msgs.msg import CameraSweepAction, CameraSweepGoal
+from com2009_msgs.msg import CameraSweepAction, CameraSweepGoal, CameraSweepFeedback
 
 class preemptiveActionClient():
    
-    def feedback_callback(self, feedback_data):
+    def feedback_callback(self, feedback_data: CameraSweepFeedback):
         self.captured_images = feedback_data.current_image
         print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. "
             f"Image(s) captured so far: {self.captured_images}...")
@@ -86,7 +86,7 @@ class preemptiveActionClient():
 The *feedback callback function* is exactly the same, except we are now making the `captured_images` variable available across the whole class using the `self` prefix (previously this was achieved using the `global` statement).
 
 ```python
-def feedback_callback(self, feedback_data):
+def feedback_callback(self, feedback_data: CameraSweepFeedback):
     self.captured_images = feedback_data.current_image
     print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. "
         f"Image(s) captured so far: {self.captured_images}...")

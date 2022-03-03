@@ -13,13 +13,13 @@ Copy **all** of the code below into your `action_client.py` file.  Then, review 
 import rospy
 import actionlib
 
-from com2009_msgs.msg import CameraSweepAction, CameraSweepGoal
+from com2009_msgs.msg import CameraSweepAction, CameraSweepGoal, CameraSweepFeedback
 
 node_name = "camera_sweep_action_client"
 action_server_name = "/camera_sweep_action_server"
 
 captured_images = 0
-def feedback_callback(feedback_data):
+def feedback_callback(feedback_data: CameraSweepFeedback):
     global captured_images
     captured_images = feedback_data.current_image
     print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. "
@@ -50,25 +50,34 @@ print(f"RESULT: {captured_images} images saved to {client.get_result()}")
 
 [DFTS, of course](Week-1-Subscriber-Node#dfts)!
 
-As you know by now, in order to develop ROS nodes using Python we need to use the `rospy` library.  If we want to work with ROS Actions, we also need to import `actionlib`.  We already know the type of messages that we need to use to interact with the `/camera_sweep_action_server`, so we import that message type too (from the `com2009_msgs` package where that message type is defined).  We need to import the full message definition: `CameraSweepAction` and well as the `Goal` message (which we use to actually make a call to the server):
+As you know by now, in order to develop ROS nodes using Python we need to use the `rospy` library.  If we want to work with ROS Actions, we also need to import `actionlib`.  We already know the type of messages that we need to use to interact with the `/camera_sweep_action_server`, so we import that message type too (from the `com2009_msgs` package where that message type is defined).  We need to import the full message definition: `CameraSweepAction` as well as the `Goal` message (which we use to actually make a call to the server). In addition to this, we'll also import the `Feedback` portion of the message too, which helps when building the *feedback callback function*:
 
 ```python
 import rospy
 import actionlib
 
-from com2009_msgs.msg import CameraSweepAction, CameraSweepGoal
+from com2009_msgs.msg import CameraSweepAction, CameraSweepGoal, CameraSweepFeedback
 ```
 
-ROS Actions provide ***feedback***, so we need to define a callback function for when we call the server, which will process that feedback data as it is published:
+ROS Actions provide ***feedback***, so we also imported the `Feedback` portion of the `CameraSweepAction` message into our node in the above as well. We then define a callback function for when we call the server, which will process that feedback data as it is published:
 
 ```python
 captured_images = 0
-def feedback_callback(feedback_data):
+def feedback_callback(feedback_data: CameraSweepFeedback):
     global captured_images
     captured_images = feedback_data.current_image
     print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. "
         f"Image(s) captured so far: {captured_images}...")
 ```
+
+Here we are using the ["Typing" feature](https://docs.python.org/3/library/typing.html) within Python:
+
+```python
+def feedback_callback(feedback_data: CameraSweepFeedback):
+    ...
+```
+
+Which informs the interpreter that the `feedback_data` that is received by the `feedback_callback` function will be of the `CameraSweepFeedback` type. All this really does is allow autocomplete functionality to work with in our editor (VS Code), whenever we want to pull an attribute from the `feedback_data` object. So, moving on...
 
 As is standard practice when we construct ROS nodes, we must initialise them with a node name:
 

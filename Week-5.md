@@ -33,7 +33,7 @@ By the end of this session you will be able to:
 
 ## Calling an Action Server
 
-Before we talk about what actions actually are, we're going to dive straight in and see one in *action* (no pun intended).  As you may remember from the Week 3 session, you actually used a ROS Action to make your robot navigate autonomously in [Exercise 4](Week-3#ex4), by calling an action server from the command-line. We will do a similar thing now, in a different application, and this time we'll look at what is going on in a bit more detail.
+Before we talk about what actions actually are, we're going to dive straight in and see one in *action* (excuse the pun).  As you may remember from the Week 3 session, you actually used a ROS Action to make your robot navigate autonomously in [Exercise 4](Week-3#ex4), by calling an action server from the command-line. We will do a similar thing now, in a different application, but this time we'll look at what is going on in a bit more detail.
 
 <a name="ex1" />
 
@@ -92,7 +92,7 @@ We'll play a little game here.  We're going to launch our TurtleBot3 Waffle in a
     Don't worry about this.
 
 1. Do the same in **WT(D)**, but this time to echo the messages being published to the `/result` part of the action server message.
-1. Now, going back to **WT(B)**, run the `rostopic pub` command on the `/camera_sweep_action_server/goal` topic, using the autocomplete functionality of the Linux command-line to help you format the message correctly by entering:
+1. Now, going back to **WT(B)**, run the `rostopic pub` command on the `/camera_sweep_action_server/goal` topic, using the autocomplete functionality in the terminal to help you format the message correctly:
 
         [WT(B)] rostopic pub /camera_sweep_action_server/goal[SPACE][TAB][TAB]
 
