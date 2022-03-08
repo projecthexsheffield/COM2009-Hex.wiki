@@ -316,7 +316,10 @@ Actions are extremely useful for invoking robotic behaviours or processes that m
 1. Have a look at the code [here](Week-5-Preemptive-Action-Client), then copy and paste it into the `preemptive_action_client.py` node that you have just created.
     Here, we have built an action client that will cancel the call to the action server if we enter `Ctrl+C` into the terminal.  This is useful, because otherwise the action server would continue to run, even if we had terminated the client.  A lot of the code is similar to the [previous Action Client code](Week-5-Action-Client), but we have built a class structure around this now for more flexibility.  Have a look at [the explainer](Week-5-Preemptive-Action-Client#explainer) and make sure that you understand how it all works.
 1. Run this using `rosrun`, let the server take a couple of images and then enter `Ctrl+C` to observe the goal cancelling in action.
-1. We can also cancel a goal conditionally, which may also be useful if, say, too much time has elapsed since the call was made, or the caller has been made aware of something else that has happened in the meantime (perhaps we're running out of storage space on the robot and can't save any more images!).  This is all achieved using the `cancel_goal()` method.  Have a go now at introducing an `if` statement into the `while` loop that would cancel the action server once a total of 5 images have been captured.  You should use the `captured_images` data from the ***feedback*** message to trigger this.
+1. We can also cancel a goal conditionally, which may also be useful if, say, too much time has elapsed since the call was made, or the caller has been made aware of something else that has happened in the meantime (perhaps we're running out of storage space on the robot and can't save any more images!).  This is all achieved using the `cancel_goal()` method.
+    * Have a go now at introducing a conditional call to the `cancel_goal()` method once a total of **5 images** have been captured.
+    * You could do this inside the `feedback_callback()` class method.
+    * You could use the `captured_images` attribute from the `CameraSweepFeedback` message to trigger this.
 
 ### A Summary of ROS Actions
 
@@ -432,13 +435,13 @@ In **TERMINAL 1** navigate to the `src` folder of your `week5_actions` package, 
 
 Start by programming your `search_server.py` action server node:
 1. The action server should make the robot move forwards until an obstacle is detected ahead of it.
-1. Similarly to the *Service Server* that you created last week, your *Action Server* here should be configured to accept two ***goal*** parameters:
-    1. The speed (in m/s) at which the robot must move forwards when the action server is called.  Consider doing some error checking on this to make sure a velocity request is less than the maximum speed that the robot's wheel motors can actually achieve (0.26 m/s)!
-    1. The distance (in meters) at which the robot should stop ahead of any objects or boundary walls that it has detected in front of it. To do this you will need to subscribe to the `/scan` topic.  Be aware that an object may not be directly in front of your robot, so you may need to monitor a range of LaserScan data points to make the collision avoidance effective (recall the [LaserScan callback example from last week](Week-4-Scan-Callback-Function) and also have a look at a further class within the `com2009_examples` `tb3.py` module that might help you with this).
+1. Similarly to the *Service* Server that you created last week, your *Action Server* here should be configured to accept two ***goal*** parameters:
+    1. The speed (in m/s) at which the robot should move forwards when the action server is called.  Consider doing some error checking on this to make sure a velocity request is less than the maximum speed that the robot's wheel motors can actually achieve (0.26 m/s)!
+    1. The distance (in meters) at which the robot should stop ahead of any objects or boundary walls that it has detected in front of it. To do this you will need to subscribe to the `/scan` topic.  Be aware that an object won't always be directly in front of your robot, so you may need to monitor a range of LaserScan data points within the `ranges` array to make the collision avoidance effective (recall the [LaserScan callback example from last week](Week-4-Scan-Callback-Function) and also have a look at a further class within the `com2009_examples` `tb3.py` module that might help you with this).
 1. Whilst your server performs its task it should provide the following ***feedback*** to the Action Caller:
     1. The distance travelled (in meters) since the current action was initiated.
 
-        To do this you will need to subscribe to the `/odom` topic. Remember from earlier that [there is a `Tb3Odometry()` class within the `com2009_examples` `tb3.py` module](#tb3_module) that might help you with obtaining this data.
+        To do this you will need to subscribe to the `/odom` topic. Remember from earlier that [there is a `Tb3Odometry()` class within the `com2009_examples/tb3.py` module](#tb3_module) that might help you with obtaining this data.
         
         Remember also that your robot's orientation shouldn't change over the course of a single action call, only its `linear.x` and `linear.y` positions should vary.  Bear in mind however that the robot won't necessarily be moving along the `X` or `Y` axis, so you will need to consider the total distance travelled in the `X-Y` plane.  You should have done this in the [Week 3 `move_square` exercise](Week-3#ex1), so refer to this if you need a reminder.
 
@@ -447,8 +450,9 @@ Start by programming your `search_server.py` action server node:
     1. The distance to the nearest obstacle up ahead, as detected by the LiDAR sensor (this should be the same, or very close to, the distance that was provided by the Action Client in the ***goal***).
     1. The angle at which the nearest obstacle is situated in front of the robot.
 
-1. An action message has been created for you for this exercise, available in the `com2009_msgs` package, called `Search.action`.  Navigate to the `action` folder of the `com2009_msgs` package directory to find out everything you need to know about this action message in order to develop your Action Server (and Client) nodes appropriately.
-1. Use [the Camera Sweep Action Server that you reviewed earlier](#cam_swp_act_srv) to help you build your server node in the right way. To begin with, copy the contents of the `camera_sweep.py` node into your `search_server.py` file then modify it to your own needs by taking a similar approach:
+1. An action message has been created for you for this exercise, available in the `com2009_msgs` package, called `Search.action`.  Navigate to the `action` folder of the `com2009_msgs` package directory to find out everything you need to know about this action message in order to develop your Action Server (and Client) nodes appropriately (or use `rosmsg info ...` in the terminal).
+
+1. Use [the Camera Sweep Action Server that you reviewed earlier](#cam_swp_act_srv) as a template for building your server node. To begin with, copy the contents of the `camera_sweep.py` node into your `search_server.py` file then modify it to your own needs by taking a similar approach:
 
     1. Use the same class structure and the same `actionlib` calls, modified to your own requirements.  
     1. Use the `tb3.py` module from the `com2009_examples` package as discussed above.  To use this, you will need to copy the module across to your own `week5_actions/src` folder though, so that your `search_server.py` node can import it. In **TERMINAL 1** you should already be located in the `src` folder of your `week5_actions` package so, from there, copy the `.py` file as follows:
@@ -476,8 +480,6 @@ Or, for something a bit more challenging, you might want to try this one instead
 Once you have everything in place, have a go at launching the action server and making successive calls to it using your client node. Reorient your robot between successive calls (using the `turtlebot3_teleop` node), to make sure that it is robustly stopping in front of obstacles when approaching them from a range of different angles. 
 
 Make sure that your preemption functionality works correctly too, so that the robot never moves any further that 2 meters during a given action call. 
-
-
 
 <a name="advanced" />
 
