@@ -21,7 +21,7 @@ action_server_name = "/camera_sweep_action_server"
 captured_images = 0
 def feedback_callback(feedback_data: CameraSweepFeedback):
     global captured_images
-    captured_images = feedback_data.current_image
+    captured_images = feedback_data.{BLANK}
     print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. "
         f"Image(s) captured so far: {captured_images}...")
 
@@ -44,6 +44,8 @@ print(f"RESULT: {captured_images} images saved to {client.get_result()}")
 
 ```
 
+> **FILL IN THE {BLANK}!** Which attribute of the `feedback_data` object tells us how many images have been captured over the course of the *Camera Sweep* Action? (We discussed this in the ["What is a ROS Action?"](Week-5#what-is-a-ros-action) Section, but you could also run `rosmsg info com2009_msgs/CameraSweepFeedback` in a terminal to help you with this).
+
 <a name="explainer" />
 
 #### The Code Explained:
@@ -65,12 +67,12 @@ ROS Actions provide ***feedback***, so we also imported the `Feedback` portion o
 captured_images = 0
 def feedback_callback(feedback_data: CameraSweepFeedback):
     global captured_images
-    captured_images = feedback_data.current_image
+    captured_images = feedback_data.{BLANK}
     print(f"FEEDBACK: Current yaw: {feedback_data.current_angle:.1f} degrees. "
         f"Image(s) captured so far: {captured_images}...")
 ```
 
-Here we are using the ["Typing" feature](https://docs.python.org/3/library/typing.html) within Python:
+Here we are using [Python's "Type Annotations"](https://docs.python.org/3/library/typing.html) feature:
 
 ```python
 def feedback_callback(feedback_data: CameraSweepFeedback):
