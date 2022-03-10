@@ -179,6 +179,6 @@ In Ubuntu, you'll need to then add the following lines to your `~/.bashrc`:
 
 ```bash
 export DISPLAY=$(awk '/nameserver / {print $2; exit}' /etc/resolv.conf 2>/dev/null):0
-export LIBGL_ALWAYS_INDIRECT=1
+export LIBGL_ALWAYS_INDIRECT=
 export GAZEBO_IP=127.0.0.1
 ```
