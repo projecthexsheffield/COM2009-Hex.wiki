@@ -1,3 +1,10 @@
+<!-- TODO:
+- Make sure all examples and templates all use the /usr/bin/env python3 shebang, not /usr/bin/python3
+- Add more text to the output of the object_detection.py node to inform the user than they need to close the window down before an image will be saved... 
+- For those working on their own computers, the pathlib methods returns an error if the user is not 'student' (it looks like you can do pathlib.Path.home to get the user home directory instead...) - NOTE: this also applies to some of the Week 5 stuff too!
+ -->
+
+
 # Cameras, Machine Vision & OpenCV
 
 <p align="center"><em>You should be able to complete the exercises on this page within a two-hour lab session.</em></p>
@@ -219,7 +226,7 @@ We're going to modify the `object_detection.py` node now to:
 
 **Step 3**
 
-As discussed above, an image is essentially a series of pixels each with a blue, green and red value associated with it to represent the actual image colours.  From the original image that we have just obtained and cropped, we *then* want to get rig of any colours other than those associated with the pillar that we want the robot to detect.  We therefore need to apply a *filter* to the pixels, which we will ultimately use to discard any pixel data that isn't related to the coloured pillar, whilst retaining data that is.  
+As discussed above, an image is essentially a series of pixels each with a blue, green and red value associated with it to represent the actual image colours.  From the original image that we have just obtained and cropped, we *then* want to get rid of any colours other than those associated with the pillar that we want the robot to detect.  We therefore need to apply a *filter* to the pixels, which we will ultimately use to discard any pixel data that isn't related to the coloured pillar, whilst retaining data that is.  
 
 This process is called *masking* and, to achieve this, we need to set some colour thresholds.  This can be difficult to do in a standard Blue-Green-Red (BGR) or Red-Green-Blue (RGB) colour space, and you can see a good example of this in [this article from RealPython.com](https://realpython.com/python-opencv-color-spaces/).  We will apply some of the steps discussed in this article to convert our cropped image into a [Hue-Saturation-Value (HSV)](https://en.wikipedia.org/wiki/HSL_and_HSV) colour space instead, which makes the process of colour masking a bit easier.
 

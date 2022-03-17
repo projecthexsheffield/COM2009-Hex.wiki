@@ -1,3 +1,12 @@
+<!-- TODO:
+- Change camera_sweep.py so that a result is provided in set_aborted() and set_preempted()!
+- make the tb3.py module importable to other packages, see here:
+https://roboticsbackend.com/ros-import-python-module-from-another-package/
+- provide a template for search_server.py and search_client.py
+
+ -->
+
+
 # ROS Actions
 
 <p align="center"><em>You should be able to complete <strong>most</strong> of the exercises on this page within a two-hour lab session, but you might wish to spend a bit more time on Exercise 4.</em></p>
