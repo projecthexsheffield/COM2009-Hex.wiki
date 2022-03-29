@@ -7,7 +7,7 @@
 Copy **all** of the code below into your `move_client.py` file.  Then, review [the explainer below](#explainer) to understand how this all works.
 
 ```python
-#! /usr/bin/env python3
+#!/usr/bin/env python3
 
 import rospy
 from com2009_msgs.srv import SetBool, {BLANK}
@@ -36,7 +36,7 @@ print(service_response)
 
 ***DFTS!!*** (*Don't forget the shebang!*):
 ```python
-#! /usr/bin/env python3
+#!/usr/bin/env python3
 ```
 
 Again, the first step when building a Python node is to import the `rospy` library so that Python and ROS can interact. This service client will use the `SetBool` service message from the `com2009_msgs` package, so we then need to import the full definition of the `SetBool` Service Message, as well as the  portion of the message that we will need to use to actually issue a service call. Finally, we import the Python `sys` module for some error handling, which we don't need to worry about too much:

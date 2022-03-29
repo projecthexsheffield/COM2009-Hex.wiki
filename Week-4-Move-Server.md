@@ -7,7 +7,7 @@
 Copy **all** of the code below into your `move_server.py` file.  Then, review [the explainer below](#explainer) to understand how this all works.
 
 ```python
-#! /usr/bin/env python3
+#!/usr/bin/env python3
 
 import rospy
 from {BLANK}.msg import Twist
@@ -61,7 +61,7 @@ rospy.spin()
 Firstly, ***don't forget the shebang***:
 
 ```python
-#! /usr/bin/env python3
+#!/usr/bin/env python3
 ```
 
 As you should know by now, in order to develop any ROS node in Python we first need to import the `rospy` library so that we can interact with ROS. We're also going to be issuing velocity commands to the robot, so we need to import the `Twist` message from the correct *message package* as well.
