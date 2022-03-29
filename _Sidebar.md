@@ -12,7 +12,7 @@
 ### Additional Resources
 * [Working on Your Own Computer](Working-On-Your-Own-Computer)
 * [Launching VS Code (in WSL-ROS)](Launching-VS-Code)
-* [Launch Files: Advanced Features](Launch-Files)
+* [Launch Files (Advanced)](Launch-Files)
 ### Working with the Real Robots
 * [Getting Started](Real-Robot-Labs)
 * [Lab Exercises for Beginners](Real-Robot-Lab-1)
