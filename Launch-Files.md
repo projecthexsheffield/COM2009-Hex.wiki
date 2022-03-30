@@ -109,7 +109,7 @@ Within these tags we define two attributes:
 
 ## Building Command-Line Interfaces (CLIs) for Python Nodes
 
-Suppose we have a very simple node, such as [the `publisher.py` node that we created in Week 1](Week-1-Publisher-Node). This node publishes a `std_msgs/String` type message to a topic called `"chatter"`. Let's have a look at an alternative version of that node that takes in command-line arguments and publishes *those* to the `"chatter"` topic instead.
+Suppose we have a very simple node, such as [the `publisher.py` node that we created in Week 1](Week-1-Publisher-Node). This node publishes `std_msgs/String` type messages to a topic called `"chatter"`. Let's have a look at an alternative version of that node that takes in command-line arguments and publishes *those* to the `"chatter"` topic instead.
 
 Take a look at [the `publisher_cli.py` node from the `com2009_examples` package](https://github.com/tom-howard/COM2009/blob/main/com2009_examples/src/publisher_cli.py). Make sure you also have this node installed locally by pulling down the most recent updates to the COM2009 repo:
 
@@ -159,13 +159,15 @@ Run the node as it is (using `rosrun`) and see what happens:
 $ rosrun com2009_examples publisher_cli.py
 ```
 
-Then provide a value for the `number` variable, via the CLI:
+Stop the node (using `Ctrl+C`) and then run it again, but this time providing a value for the `number` variable, via the CLI:
 
 ```bash
 $ rosrun com2009_examples publisher_cli.py -number 1.5
 ```
 
 >  **Note:** We can assign values to *Python* command-line arguments using a space (as above) or the `=` operator (`-number=1.5`). 
+
+Stop the node again (using `Ctrl+C`) and also stop the ROS Master that you enabled in another terminal instance.
 
 ## Passing Command-line Arguments to Python Nodes via `roslaunch` 
 
