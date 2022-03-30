@@ -6,7 +6,7 @@
 * [Launching Other Launch Files](#launching-other-launch-files)
 * [`roslaunch` Command-line Arguments](#roslaunch-command-line-arguments)
 * [Building Command-line Interfaces (CLIs) for Python Nodes](#building-command-line-interfaces-clis-for-python-nodes)
-* [Passing Command-line Arguments to Python Nodes with `roslaunch`](#passing-command-line-arguments-to-python-nodes-with-roslaunch)
+* [Passing Command-line Arguments to Python Nodes via `roslaunch`](#passing-command-line-arguments-to-python-nodes-via-roslaunch)
 * [Using the roslaunch Python API](#using-the-roslaunch-python-api)
 
 ## Overview
@@ -19,7 +19,7 @@ Alternatively though, we also have the option of using `roslaunch`:
 
     roslaunch {package name} {launch file}
 
-... where (as we learnt in [Week 1](Week-1#launch-files)) a `{launch file}` is an `xml` file with a `.launch` file extension. Inside this we can ask ROS to do lots of things at the same time, from one single `roslaunch` command-line call.
+... where (as we learnt in [Week 1](Week-1#launch-files)) a `{launch file}` is an `xml` file with a `.launch` file extension. Inside this we can ask ROS to do a number of different things from one single `roslaunch` command-line call.
 
 `roslaunch` therefore offers a number of advantages over `rosrun`:
 
@@ -76,7 +76,7 @@ Suppose you wanted to save yourself some work and launch both the simulation *an
 
 ## `roslaunch` Command-line Arguments
 
-A lot of the launch files that we have used throughout the lab course actually have command-line arguments that can be (optionally) supplied when making the `roslaunch` call. Consider the `turtlebot3_empty_world.launch` file for instance...
+A lot of the launch files that we have used throughout the lab course actually have *Command-Line Arguments* (CLAs) that can be (optionally) supplied when making the `roslaunch` call. Consider the `turtlebot3_empty_world.launch` file for instance...
 
 Enter the full command and then press the `SPACE` and `TAB` keys on your keyboard like so:
 
@@ -92,7 +92,9 @@ We can therefore *optionally* specify custom values for these parameters in orde
 
 When the Gazebo simulation is launched, the robot will be located at coordinates `(1, 1)` in the X-Y plane, rather than `(0, 0)`, as would usually be the case.
 
-This is made possible by using `<arg>` tags at the start of the launch file (just after the opening `<launch>` tag):
+> **Note:** We assign values to *`roslaunch`* command-line arguments using the `:=` operator. 
+
+This is all made possible through the use of `<arg>` tags at the start of the launch file (just after the opening `<launch>` tag):
 
 ```xml
 <launch>
@@ -101,9 +103,11 @@ This is made possible by using `<arg>` tags at the start of the launch file (jus
   ...
 ```
 
-Here, the command-line arguments are specified by name (`name="x_pos"`, `name="y_pos"` etc...) and a default value of `0.0` is defined (`default="0.0"`). Assigning a default is important, as it makes the command-line arguments *optional* (i.e. *by default*, the robot will be located at coordinates `(0, 0)`, unless we specify otherwise).
+Within these tags we define two attributes:
+* `name`: the *name* we want to give to the CLA (`name="x_pos"`, `name="y_pos"` etc...)
+* `default`: A default value in order to make the CLA *optional* (`name="x_pos" default="0.0"`, `name="y_pos" default="0.0"`, so *by default*, the robot will be located at coordinates `(0, 0)`, unless we specify otherwise).
 
-## Building Command-line Interfaces (CLIs) for Python Nodes
+## Building Command-Line Interfaces (CLIs) for Python Nodes
 
 Suppose we have a very simple node, such as [the `publisher.py` node that we created in Week 1](Week-1-Publisher-Node). This node publishes a `std_msgs/String` type message to a topic called `"chatter"`. Let's have a look at an alternative version of that node that takes in command-line arguments and publishes *those* to the `"chatter"` topic instead.
 
@@ -130,9 +134,9 @@ cli.add_argument(...)
 Arguments that we define with a `-` at the front will be *optional*, i.e. we don't have to provide these every time we run the node. We *do*, however, need to assign a *default value* for each optional argument in cases where no value is supplied, e.g.:
 
 ```python
-cli.add_argument("-a_colour", metavar="COL", type=String,
+cli.add_argument("-colour", metavar="COL", type=String,
     default="Blue", 
-    help="The name of a colour")
+    ...
 ```
 
 The final step is to grab any arguments that *are* passed to this node when it is called. We use the `rospy.myargv()` method here, so that this works regardless of whether we call the node using `rosrun` or `roslaunch`: 
@@ -147,19 +151,23 @@ Having defined the CLI above, `argparse` then automatically generates *help text
 $ rosrun com2009_examples publisher_cli.py -h
 ```
 
+> **Note:** You need to have a *ROS Master* running in order for this to work, so do this in another terminal instance by running the `roscore` command.
+
 Run the node as it is (using `rosrun`) and see what happens:
 
 ```bash
 $ rosrun com2009_examples publisher_cli.py
 ```
 
-Then provide a value for the `a_number` variable, via the CLI:
+Then provide a value for the `number` variable, via the CLI:
 
 ```bash
-$ rosrun com2009_examples publisher_cli.py -a_number 1.5
+$ rosrun com2009_examples publisher_cli.py -number 1.5
 ```
 
-## Passing Command-line Arguments to Python Nodes with `roslaunch` 
+>  **Note:** We can assign values to *Python* command-line arguments using a space (as above) or the `=` operator (`-number=1.5`). 
+
+## Passing Command-line Arguments to Python Nodes via `roslaunch` 
 
 Having built an CLI for our Python Node in the section above, we'll now look at how this all works when we call a node using `roslaunch` instead. 
 
@@ -174,32 +182,32 @@ Having built an CLI for our Python Node in the section above, we'll now look at 
 
     ```xml
     <launch>
-      <arg name="colour" default="Black" />
-      <arg name="number" default="0.9" />
+      <arg name="roslaunch_colour" default="Black" />
+      <arg name="roslaunch_number" default="0.999" />
 
       <node pkg="com2009_examples" type="publisher_cli.py"
         name="publisher_cli_node" output="screen"
-        args="-a_colour $(arg colour) -a_number $(arg number)" />
+        args="-colour $(arg roslaunch_colour) -number $(arg roslaunch_number)" />
     </launch>
     ```
 
     Here, we are specifying command-line arguments for *the launch file* using `<arg>` tags, [as discussed earlier](#roslaunch-command-line-arguments):
 
     ```xml
-    <arg name="colour" default="Black" />
-    <arg name="number" default="0.9" />    
+    <arg name="roslaunch_colour" default="Black" />
+    <arg name="roslaunch_number" default="0.999" />    
     ```
 
     Next, we use a `<node>` tag to launch the `publisher_cli.py` node from the `com2009_examples` package. All of that should be familiar to you from [Week 1](Week-1#package_attributes). What's new here however is the additional `args` attribute:
 
     ```xml
-    args="-a_colour $(arg colour) -a_number $(arg number)"
+    args="-colour $(arg roslaunch_colour) -number $(arg roslaunch_number)"
     ```
 
-    This is how we pass the `roslaunch` command-line arguments to the CLI of our ROS Node:
+    This is how we pass the `roslaunch` command-line arguments to the CLI of our *ROS Node*:
 
-    * `-a_colour` and `-a_number` are the command-line arguments of the **Python Node**
-    * `colour` and `number` are the command-line arguments of the **launch file**
+    * `-colour` and `-number` are the command-line arguments of the **Python Node**
+    * `roslaunch_colour` and `roslaunch_number` are the command-line arguments of the **launch file**
 
 1. Run the launch file without passing any arguments first, and see what happens:
 
@@ -210,9 +218,11 @@ Having built an CLI for our Python Node in the section above, we'll now look at 
 1. Then try again, this time setting alternative values for the available command-line arguments:
 
     ```bash
-    $ roslaunch week1_pubsub publisher_cli.launch number:=4 colour:=purple
+    $ roslaunch week1_pubsub publisher_cli.launch roslaunch_colour:=purple roslaunch_number:=4
     ```
 
 ## Using the roslaunch Python API
 
-*This section will be available soon...*
+*This section ain't quite ready yet!* 
+
+In the meantime, have a look at [the official documentation for the roslaunch API](http://wiki.ros.org/roslaunch/API%20Usage). 
