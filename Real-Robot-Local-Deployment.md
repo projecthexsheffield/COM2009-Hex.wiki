@@ -1,52 +1,90 @@
-# Creating and Executing ROS Nodes Locally
+# 'Local' Deployment
+
+On this page we discuss how to work with ROS *'locally'*, that is: *creating and deploying ROS Packages and Nodes directly on the robot's filesystem*.
 
 ## Quick Links
 
-* [Prerequisites](#prerequisites)
-* [Overview](#overview)
-* [Working on the Robot using VS Code (from a Robot Laptop)](#working-on-the-robot-using-vs-code-from-a-robot-laptop)
+* [Launching ROS](#launching-ros)
+* [Accessing the Robot using VS Code](#accessing-the-robot-using-vs-code)
     * [Launching an `ssh` session](#launching-an-ssh-session)
     * [Accessing the Robot's Filesystem](#accessing-the-robots-filesystem)
     * [Working in the Terminal](#working-in-the-terminal)
-    * [Invoking CMake](#invoking-cmake)
 * [Connecting to the robot from another device](#connecting-to-the-robot-from-another-device)
-* [Moving files between the Laptop and Robot](#moving-files-between-the-laptop-and-robot)
-    * [Copying a file from the Laptop to the Robot](#copying-a-file-from-the-laptop-to-the-robot)
-    * [Copying a file from the Robot to the Laptop](#copying-a-file-from-the-robot-to-the-laptop)
-    * [Copying a folder from the Laptop to the Robot](#copying-a-folder-from-the-laptop-to-the-robot)
+* [Exercises](#exercises)
+    * [Exercise 1: Creating a ROS package on the robot's filesystem](#exercise-1-creating-a-ros-package-on-the-robots-filesystem)
+    * [Exercise 2: Deploying the `move_circle.py` Node](#exercise-2-deploying-the-movecirclepy-node)
+    * [Exercise 3: Odometry-based navigation](#exercise-3-odometry-based-navigation)
+* [Local Deployment Summary](#local-deployment-summary)
 
-## Prerequisites
+## Launching ROS
 
-Before you can execute any of your own nodes on the robot, ROS and the core functionality for the robot must be launched. [We explained how to do this here](Real-Robot-Labs#launching-ros-on-the-robot), but essentially, all you need to do is make sure that you run the following command in a terminal instance (on the robot):
+***The ROS Master always runs on the robot, regardless of whether we are deploying nodes locally or remotely. In either case, the steps in this section are essential, otherwise ROS will not be running, and the robot won't be able to do anything!*** 
 
-    [ROBOT TERMINAL] $ roslaunch turtlebot3_bringup turtlebot3_robot.launch
+There are a number of initial steps that need to be carried out in order to start up the robot and get ROS running.
 
-(**Advanced:** *You could also create a launch file (inside your own package) that launches your own ROS nodes **as well as** the `turtlebot3_robot.launch` bringup file at the same time...)*
+**Step 1:** Identify your robot
 
-## Overview
+Robots are named as follows:
 
-In certain situations, you might want to try executing nodes directly on the robot (i.e. *"locally"*). Bear in mind though that the robots run a headless operating system and therefore cannot run any graphical applications. You therefore won't be able to execute any nodes on the robot that require RViz, Gazebo or anything rqt-based. Any nodes requiring this sort of functionality should be executed *remotely* on the *Robot Laptops* instead.
+    dia-waffleX
 
-For reliability, it may be more effective to run nodes *locally* (i.e. on the robot) rather than *remotely* (on the laptop), for certain tasks. Such tasks might include:
+... where `X` indicates the *'Robot Number'* (a number between 1 and 50). Make sure you know which robot you are working with, or check the label printed on top of it now!
 
-1. A basic velocity control node (such as [the `move_circle.py` node from Week 2](Week-2#ex4)).
-1. An odometry-based, closed-loop velocity control node (such as [the `move_square.py` node from Week 3](Week-3#ex1)).
-1. An object avoidance node that uses LiDAR data as a feedback signal.
-1. On-board object detection that doesn't use any of the `cv2` image display functions (e.g. `cv2.imshow()`)
+**Step 2:** Log in to the robot's single board computer *wirelessly* using `ssh`.
 
-In any case, to deploy locally you will need to connect to the robot's filesystem and either develop nodes on there, or copy nodes across that you have already created. We can do this using VS Code and [the Remote - SSH extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh), which is detailed as follows. 
+***Make sure the laptop is connected to the DIA-LAB WiFi network!***
 
-> **Note:** *For the most part, we assume that you wil be doing this using one of the lab Robot Laptops, but it is possible to also connect to the robot via a DIA-CR3 workstation or your own machine. See [the section below for more details](#connecting-to-the-robot-from-another-device).*
+1. Open up a terminal instance on the laptop, which we will refer to as **LAPTOP 1**. Then, enter the following to establish a connection to your robot via `ssh`:
 
-<a name="vscode_remote" />
+        [LAPTOP 1] $ ssh robot@dia-waffleX
 
-## Working on the Robot using VS Code (from a Robot Laptop)
+    ... replacing `X` with the number of the robot that you are working with. Enter the password when requested (we'll tell you what this is in the lab).
+
+1. The terminal prompt should change as follows:
+
+        robot@dia-waffleX:~$  
+
+    This indicates that you are now logged in to the computer on the robot (`dia-waffleX`) via the local username: `robot`.
+
+    Because this terminal instance is now running on the robot, we'll refer to this as **ROBOT 1** instead.
+
+1. Then, launch `tmux`, which allows us to create multiple terminal instances inside a single `ssh` session:
+
+        [ROBOT 1] $ tmux
+
+    Any text in the terminal should now clear, and a green banner should appear across the bottom of the terminal window:
+    
+    <p align="center" >
+      <img src="figures/f2f/tmux.png">
+    </p>
+
+You can find [a (very quick) guide on how to use `tmux` here](Real-Robot-Tips#tmux).
+
+**Step 2:** Launching ROS
+
+We need to launch the ROS Master and all the core packages on the robot that provide its basic functionality. We can do this using a single launch file located within a convenience package called `turtlebot3_bringup`.
+
+Enter the following in **ROBOT 1**:
+
+    [ROBOT 1] $ roslaunch turtlebot3_bringup turtlebot3_robot.launch
+
+> **Pro Tip:** *Alternatively, you could use one of [our handy bash aliases](Real-Robot-Tips#aliases) for this command instead.*
+
+Once you see a message containing the text:
+        
+    [INFO] [#####] Calibration End  
+
+... then the robot core packages are up and running.
+
+<p align="center"><strong><em>Job done: ROS is now running, and you are ready to work with the robot!</em></strong></p>
+
+>**Note:** *Leave the **ROBOT 1** terminal instance alone now and definitely don't shut down these processes (using `Ctrl+C`), otherwise ROS won't be active any more and your robot will not do anything!*
+
+## Accessing the Robot using VS Code
+
+The instructions that follow assume that you are working on one of our Robot Laptops. See [the section below](#connecting-to-the-robot-from-another-device) for further details.
 
 ### Launching an `ssh` session 
-
-1. First, **make sure that the laptop is connected to the DIA-LAB WiFi network**!
-
-1. Launch VS Code by clicking the icon in the favourites bar on the left-hand-side of the laptop screen, or by typing `code ~` in any terminal.
 
 1. Click the green icon in the bottom left-hand corner of the VS Code screen:
 
@@ -104,91 +142,118 @@ In any case, to deploy locally you will need to connect to the robot's filesyste
 
 You can launch any number of terminal instances on the robot from within VS Code by going to the `"Terminal"` menu at the top of the screen and selecting `"New Terminal"`.
 
-From here you can navigate the robot's filesystem, run commands and launch ROS applications exactly as you have done on the Robot Laptop and within WSL-ROS.
+From here you can navigate the robot's filesystem, run commands and launch ROS applications exactly as you have done within WSL-ROS.
 
-> **Remember:** *Before you try to launch any of your own ROS nodes on the robot, you will need to [make sure ROS and the core robot packages are all up and running](Real-Robot-Labs#launching-ros-on-the-robot)!*
-
-There is a Catkin Workspace on the robot, which you can access in exactly the same was as you do on the laptop (and, indeed, a WSL-ROS instance):
-
-    $ cd ~/catkin_ws/src
-
-From here you can create a package on the robot filesystem using the `catkin_create_pkg` tool, in exactly the same way as you have done many times now throughout this course. 
-
-    $ catkin_create_pkg {package name} rospy {other dependencies}
-
-### Invoking CMake
-
-**There is one key difference when working on the robot!**
-
-So far, we have used `catkin build` to build our ROS packages, but this tool doesn't exist on the robot! Instead, you'll need to use `catkin_make`.
-
-In order for this to work however, **you must be located in the *root* of the Catkin Workspace**:
-
-    $ cd ~/catkin_ws && catkin_make
-
-You can then re-source the environment using the same alias as we have used on the laptop and in WSL-ROS:
-
-    $ src
+> **Remember:** *Before you try to launch any of your own ROS nodes on the robot, you will need to [make sure ROS and the core robot packages are all up and running](#launching-ros)!*
 
 ## Connecting to the robot from another device
 
-It's also possible to do all of the above from another device such as a Diamond Computer Room Workstation, or your own machine, provided:
+It's also possible to do [all the above](#accessing-the-robot-using-vs-code) from another device such as a Diamond Computer Room Workstation, or your own machine, provided:
 
 * The device is connected to the *"eduroam"* WiFi network.
 * VS Code is installed.
 * The [VS Code "Remote - SSH" extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh) is installed.
 
-Follow [the same steps as above](#vscode_remote) to connect to the robot that you are working with.
-
 When establishing the connection, you may be asked to `"Select the platform of the remote host"`, and should select `"Linux"` here.
 
-> **Note:** *When connecting in this way, you will only be able to run ROS applications **locally** (i.e. on the robot directly).* 
+> **Note:** *You won't be able to establish a ROS Network between the robot and any device other than a Robot Laptop (but you can at least interact with the filesystem and run commands on the robot etc.)* 
 
-<a name="moving_files" />
+## Exercises
 
-## Moving files between the Laptop and Robot
+<a name="ex1" />
 
-Moving files between the robot and the laptop can be done via a terminal instance using the `scp` command. The following sections provide a brief overview of how to do this for a few different scenarios.
+### Exercise 1: Creating a ROS package on the robot's filesystem
 
-> **Note:** *The following should all be carried out from a terminal instance running **on the laptop**!*
+As you'll know by now, before we can create any of our own ROS nodes we need to create a *ROS package*, and we must do this inside a *Catkin Workspace*. Fortunately, a Catkin Workspace already exists on the robot's filesystem here:
 
-<a name="laptop_to_robot" />
+    /home/robot/catkin_ws/
 
-### Copying a file from the Laptop to the Robot
+Remember though, that you should create your package in its `src` directory.
 
-1. Open a terminal window **on the laptop** and navigate to the location of the file that you want to transfer:
+1. First off, you'll need to create a new terminal instance *on the robot*, which can be achieved in one of two ways (select whichever you prefer, you don't need to do both!):
 
-        $ cd ~/{file location}
+    1. **Either**, return to the `tmux` instance that you [launched ROS in (on the robot) earlier](#launching-ros) (**ROBOT 1**), and use the `Ctrl+B`, `C` key combination to create a new tmux window ([see here for some tips on using Tmux](Real-Robot-Tips#tmux)).
+    1. **Or**, create a new terminal instance from [an `ssh` session running on the robot from within VS Code](#launching-an-ssh-session). 
 
-1. To transfer this file to the robot filesystem use `scp` as follows:
+    We'll call this new terminal instance **ROBOT 2**. 
 
-        $ scp {file} robot@dia-waffleX:/home/robot/{robot location}/
+1. In **ROBOT 2** navigate to the Catkin Workspace `src` directory on the robot's filesystem:
 
-    Where `{file}` is the name of the file that you want to copy, `dia-waffleX` is the name of the robot that you are working with and `{robot location}` is the path to the directory you want to copy the file to on the robot's filesystem (note that this must exist within the home directory of the robot: `/home/robot/...`).
+        [ROBOT 2] $ cd ~/catkin_ws/src/
 
-1. Then, enter the password for the robot when asked and the transfer process will start.
+1. Use the `catkin_create_pkg` tool (as you have done in simulation) to create a new ROS package on the robot:
 
-<a name="robot_to_laptop" />
+        [ROBOT 2] $ catkin_create_pkg {your package name} rospy
+    
+    ... replacing `{your package name}` as appropriate. 
 
-### Copying a file from the Robot to the Laptop
+    <a name="no-catkin-build" />
 
-The same works the other way, if you want to copy a file *back* from the robot to the laptop (**via a terminal instance running on the laptop**):
+    **What, no `catkin build`?!** *There is one key difference when working on the robot!*
 
-    $ scp robot@dia-waffleX:/home/robot/{robot location}/{file} /home/student/{laptop location}/
+    So far, we've used `catkin build` to build our ROS packages in WSL-ROS, but this tool doesn't exist on the robot! Instead, you'll need to use `catkin_make`.
 
-You may be asked to enter the password (for the *robot user account*) again.
+    In order for this to work however, **you must be located in the *root* of the Catkin Workspace**.
 
-**Remember:**
+1. Enter the following command to run `catkin_make`:
 
-* The user account that you are working with on the laptop is *'student'* hence the home directory on the laptop is `/home/student/`.
-* The user account that we work with on the robot is *'robot'*, and so the home directory on the robot's filesystem is `/home/robot/`.
+        [ROBOT 2] $ cd ~/catkin_ws && catkin_make
 
-<a name="dir_to_robot" />
+1. You can then re-source the environment using [our handy alias](Real-Robot-Tips#some-handy-bash-aliases):
 
-### Copying a folder from the Laptop to the Robot
+        [ROBOT 2] $ src
 
-To copy a folder (directory) from the laptop to the robot, use the `-r` option with `scp`:
+<a name="ex2" />
 
-    $ scp -r {path to directory} robot@dia-waffleX:/home/robot/{directory}/
+### Exercise 2: Deploying the `move_circle.py` Node
 
-The same works the other way around too (similarly to [copying a file from robot to laptop](#robot_to_laptop))
+Have a go at writing a ROS node (in Python) to control your robot now. Why not try recreating [the `move_circle.py` node that you developed in Week 2](Week-2#ex4)? 
+
+1. Make sure that the robot core packages are still running in the **ROBOT 1** `tmux` instance.
+
+1. Navigate to the `src` directory of the package that you created in the previous exercise (if you're not already there):
+
+        [ROBOT 2] $ roscd {your package name}/src
+
+1. Create a new Python file (using `touch`) and make it executable (using `chmod`)
+
+1. Start programming! Remember that [you can do this in VS Code via a Remote - SSH session](#accessing-the-robot-using-vs-code):
+
+1. When you're ready, you can launch your node using the `rosrun` command (remember: `rosrun {your package name} {script name}`). Alternatively, you could create a launch file to launch your node using `roslaunch`...
+
+<a name="ex3" />
+
+### Exercise 3: Odometry-based navigation
+
+[The first exercise in the Week 3 Lab](Week-3#ex1) required you to develop an odometry-based controller for your simulated robot, with the aim of making the robot follow a *square path*. Have a go at implementing this on a real robot now.
+
+1. Create a new Python file on the robot, inside the `src` directory of the package that you created previously.
+
+1. Start programming your node:
+
+    1. Perhaps you already created a good `move_square.py` node in the WSL-ROS environment during the Week 3 lab?
+    
+    1. If not, take a look at [this worked example](https://drive.google.com/file/d/1AWiOUM4zTI3dGIls8BNs9O6ptK2YKfk2/view?usp=sharing) (University of Sheffield only). 
+    
+    1. Tom also demonstrated a waypoint-based approach during COM2009 Lecture 9, have a look at that one too if you want to (COM2009 students only).
+    
+    1. Or, use the [`move_square` template from Week 3](Week-3-Move-Square-Template) and create a new odometry-based controller from scratch!
+
+## Local Deployment Summary
+
+The robots run headless (i.e. without a display!) and therefore cannot run any graphical applications. You therefore can't run any processes that require RViz, Gazebo or anything rqt-based. Any nodes requiring this sort of functionality should be executed *remotely* on the *Robot Laptops* instead, which is discussed in the next section.
+
+For reliability however, it may be more effective to run nodes *locally* (i.e. on the robot) rather than *remotely* (on the laptop) for certain tasks such as:
+
+1. open-loop velocity control (such as [the `move_circle.py` node from Week 2](Week-2#ex4)).
+1. An odometry-based, closed-loop velocity control node (such as [the `move_square.py` node from Week 3](Week-3#ex1)).
+1. An object avoidance node that uses LiDAR data as a feedback signal.
+1. On-board object detection that doesn't use any of the `cv2` image display functions (e.g. `cv2.imshow()`)
+
+On the next page, we'll discuss how to introduce an additional device onto the ROS network (i.e. a laptop) and take advantage of the ROS visualisation tools that allow us to *see what our robot "sees"*!
+
+<p align="center">
+  <strong>Real Robot Lab Instructions:</strong><br />
+  <a href="Real-Robot-Labs">&#8592; <strong>Previous:</strong> Getting Started</a> |
+  <a href="Real-Robot-Remote-Deployment"><strong>Next:</strong> 'Remote' Deployment &#8594;</a>
+</p>
