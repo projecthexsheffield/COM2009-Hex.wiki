@@ -2,11 +2,11 @@
 
 <p align="center"><strong><em>Read this page IN FULL before you do anything else!</em></strong></p>
 
-This section is here to help you apply your simulation-based ROS knowledge to our *Real TurtleBot3 Waffle Robots!*
+This section of the Wiki is here to help you apply your simulation-based ROS knowledge to our *Real TurtleBot3 Waffle Robots!*
 
-## Quick Links
+## Key Info
 
-* []()
+* [Launching ROS on the Robot](Real-Robot-Local-Deployment#launching-ros)
 * []()
 
 ## Handling the Robots
@@ -36,13 +36,13 @@ There are two options when working with the real robots:
 1. **"Local" Deployment**: The robot has an Up Squared Single Board Computer on-board, which runs Linux and ROS. We can therefore create ROS packages and nodes directly on the robot's filesystem and execute them on the robot itself, i.e. executing them *"locally"*. 
 1. **"Remote" Deployment**: ROS is network-based and can work over a WiFi connection, so we can very easily add additional external (*"remote"*) devices into our ROS network (e.g. a laptop computer), create ROS packages and Nodes, and execute these on the remote device to invoke changes to a robot connected to the same ROS network.
 
-To start with, we'll explore how to get the robots working and how to deploy ROS packages and nodes *'locally'*. Read on and we'll get to this shortly.
+To start with, we'll explore how to get the robots working and how to deploy ROS packages and nodes *'locally'*. Read on and we'll get to this part shortly.
 
-Eventually though, you'll want to do some more advanced things, for which you will want to take advantage of the '*ROS visualisation tools*' such as *RViz* and *`rqt_image_view`*. We'll need an external computer (with a display!) to do this though, so we have a fleet of pre-configured *Robot Laptops* in the lab that are set up to allow you to do this...
+Eventually though, you'll want to do some more advanced things, for which you'll want to take advantage of the '*ROS visualisation tools*' such as *RViz* and *`rqt_image_view`*. We'll need an external computer (with a display!) to do this though, so we have a fleet of pre-configured *Robot Laptops* in the lab that are set up to allow you to do this...
 
 ## The *Robot Laptops*
 
-The WSL-ROS environment that you used throughout Weeks 1-6 of this Wiki ran **Ubuntu 20.04** and **ROS Noetic**, and the laptops (and robots) that we have in the robotics lab run exactly the same OS/Software. 
+Much like the WSL-ROS environment, our Robot Laptops (and Robots) run **Ubuntu 20.04** and **ROS Noetic**. 
 
 On the laptops there is a "student" user account that you should use when working in the lab. The laptop should log you into this user account automatically on startup, but we will provide you with the account password as well, during the lab sessions, should you need it.
 
@@ -50,11 +50,11 @@ On the laptops there is a "student" user account that you should use when workin
 
 <a name="dialab" />
 
-The Robots and Laptops connect to a dedicated wireless network running in the Diamond called *'DIA-LAB'*. There are a few things that you shoudk bear in mind:
+The Robots and Laptops connect to a dedicated wireless network running in the Diamond called *'DIA-LAB'*. There are a few things that you need to know about this:
 
-* Laptops must be connected to the DIA-LAB network in order us to establish a ROS network between them and the robots.
+* Laptops must be connected to the DIA-LAB network in order to establish a ROS network between them and the robots.
 * Laptops *do not have internet access* when conected to DIA-LAB.
-* You'll need to connect the laptop to *eduroam* (or use a Computer Room 3 workstations) to access any external resources (such as this Wiki).
+* You'll need to connect the laptop to *eduroam* (or use a Computer Room 3 workstation) to access any external resources (such as this Wiki).
 
 Credentials for DIA-LAB and eduroam have already been set on the laptops, allowing you to connect to either network straight away, but speak to a member of the teaching team if you are having any issues.
 
@@ -66,7 +66,31 @@ Credentials for DIA-LAB and eduroam have already been set on the laptops, allowi
   <img src="figures/rr/vscode_icon.png" >
 </p>
 
-## Shutting Down the Robot
+## Working with the Robots
+
+### No `catkin build`!!
+
+***There is one key difference when working on the robots!***
+
+So far (in WSL-ROS), we've used `catkin build` to build our ROS packages, but this tool isn't installed on the robots! Instead, you'll need to use `catkin_make`.
+
+In order for this to work however, **you must be located in the *root* of the Catkin Workspace**.
+
+You'll therefore need to use the following combo-command to make this work::
+
+```bash
+$ cd ~/catkin_ws && catkin_make
+```
+
+It's always worth re-sourcing the environment after this:
+
+```bash
+$ source ~/.bashrc
+```
+
+(or using [our handy alias](Real-Robot-Tips#some-handy-bash-aliases))
+
+### Safe Shutdown
 
 TODO
 
