@@ -259,6 +259,6 @@ When you're finished working with a robot, ***[remember that it needs to be shut
 
 <p align="center">
   <strong>Real Robot Lab Instructions:</strong><br />
-  <a href="Real-Robot-Labs">&#8592; <strong>Previous:</strong> Getting Started</a> |
-  <a href="Real-Robot-Remote-Deployment"><strong>Next:</strong> 'Remote' Deployment &#8594;</a>
+  <a href="Real-Robot-Labs">&#8592; Getting Started <strong>[Previous]</strong></a> |
+  <a href="Real-Robot-Remote-Deployment"><strong>[Next]</strong> 'Remote' Deployment &#8594;</a>
 </p>

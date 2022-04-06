@@ -356,6 +356,6 @@ Remember, the work you have done in this WSL-ROS environment today **will not be
 
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
-  <a href="Week-3">&#8592; Week 3: Advanced Navigation and SLAM</a> |
-  <a href="Week-5">Week 5: ROS Actions &#8594;</a>
+  <a href="Week-3">&#8592; Week 3: Advanced Navigation and SLAM <strong>[Previous]</strong></a> |
+  <a href="Week-5"><strong>[Next]</strong> Week 5: ROS Actions &#8594;</a>
 </p>

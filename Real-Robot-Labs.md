@@ -109,5 +109,5 @@ The robots run an operating system (Ubuntu 20.04), so it's always good practice 
 
 <p align="center">
   <strong>Real Robot Lab Instructions:</strong><br />
-  <a href="Real-Robot-Local-Deployment"><strong>Next:</strong> Local Deployment &#8594;</a>
+  <a href="Real-Robot-Local-Deployment"><strong>[Next]</strong> 'Local' Deployment &#8594;</a>
 </p>

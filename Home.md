@@ -72,5 +72,5 @@ In addition to the book mentioned above, this course material has been informed 
 
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
-  <a href="Getting-Started">Getting Started &#8594;</a>
+  <a href="Getting-Started"><strong>[Next]</strong> Getting Started &#8594;</a>
 </p>

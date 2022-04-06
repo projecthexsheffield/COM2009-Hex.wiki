@@ -203,6 +203,6 @@ Enter `Y` to use the settings file that we have provided and overwrite whatever 
 
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
-  <a href="Home">&#8592; Welcome</a> |
-  <a href="Week-1">Week 1: ROS and Linux Basics &#8594;</a>
+  <a href="Home">&#8592; Welcome <strong>[Previous]</strong></a> |
+  <a href="Week-1"><strong>[Next]</strong> Week 1: ROS and Linux Basics &#8594;</a>
 </p>

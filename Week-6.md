@@ -423,5 +423,5 @@ Remember to save the work you have done here today by run the `wsl_ros` backup s
 
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
-  <a href="Week-5">&#8592; Week 5: ROS Actions</a>
+  <a href="Week-5">&#8592; Week 5: ROS Actions <strong>[Previous]</strong></a>
 </p>

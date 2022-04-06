@@ -508,6 +508,6 @@ Remember, the work you have done in this WSL-ROS environment today **will not be
 
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
-  <a href="Week-2">&#8592; Week 2: Odometry and Basic Navigation</a> |
-  <a href="Week-4">Week 4: ROS Services &#8594;</a>
+  <a href="Week-2">&#8592; Week 2: Odometry and Basic Navigation <strong>[Previous]</strong></a> |
+  <a href="Week-4"><strong>[Next]</strong> Week 4: ROS Services &#8594;</a>
 </p>

@@ -537,6 +537,6 @@ Remember to save the work you have done here today by running the `wsl_ros` back
 
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
-  <a href="Week-4">&#8592; Week 4: ROS Services</a> |
-  <a href="Week-6">Week 6: Cameras, Machine Vision & OpenCV &#8594;</a>
+  <a href="Week-4">&#8592; Week 4: ROS Services <strong>[Previous]</strong></a> |
+  <a href="Week-6"><strong>[Next]</strong> Week 6: Cameras, Machine Vision & OpenCV &#8594;</a>
 </p>

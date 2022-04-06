@@ -80,5 +80,5 @@ The same works the other way around too (similarly to [copying a file from robot
 
 <p align="center">
   <strong>Real Robot Lab Instructions:</strong><br />
-  <a href="Real-Robot-Remote-Deployment">&#8592; <strong>Previous:</strong> 'Remote' Deployment</a>
+  <a href="Real-Robot-Remote-Deployment">&#8592; 'Remote' Deployment <strong>[Previous]</strong></a>
 </p>

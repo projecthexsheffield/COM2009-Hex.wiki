@@ -457,6 +457,6 @@ This will export your home directory to your University U: Drive, allowing you t
 
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
-  <a href="Getting-Started">&#8592; Getting Started</a> |
-  <a href="Week-2">Week 2: Odometry and Basic Navigation &#8594;</a>
+  <a href="Getting-Started">&#8592; Getting Started <strong>[Previous]</strong></a> |
+  <a href="Week-2"><strong>[Next]</strong> Week 2: Odometry and Basic Navigation &#8594;</a>
 </p>
