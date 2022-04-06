@@ -76,7 +76,7 @@ Here are some exercises for you to have a go at for a taste of what ROS things y
 
 You can use some ROS tools that you will be familiar with from simulation in order to see the *real* world through the eyes of the robot!
 
-1. You'll need to launch the camera packages on the robot first and for that, you'll need access to a new terminal instance *on the robot*. [Much like you did previously](Real-Robot-Local-Deployment#create-robot-terminals), you can do this in one of two ways:
+1. You'll need to launch the camera packages on the robot first and for that, you'll need access to a new terminal instance *on the robot*. [Much like you did previously](Real-Robot-Local-Deployment#exercise-1-creating-a-ros-package-on-the-robots-filesystem), you can do this in one of two ways:
 
     1. **Option 1:** return to the `tmux` instance that you created when [launching ROS on the robot](Real-Robot-Local-Deployment#launching-ros) (**ROBOT 1**), and use the `Ctrl+B`, `C` key combination to create a new tmux window.
     1. **Option 2:** create a new robot terminal instance in VS Code using [the Remote - SSH extension](Real-Robot-Local-Deployment#accessing-the-robot-using-vs-code). 
@@ -121,7 +121,7 @@ Use these tools to keep an eye on your robot's environment whilst performing the
 
 In simulation, you used the `turtlebot3_teleop` package to drive your robot around in an empty world. This works in exactly the same way with a real robot in a real world!
 
-1. Open *yet another new terminal instance* **[REMOTE 5]** and enter exactly the same `roslaunch` command as you used in simulation to launch the `turtlebot3_teleop` node:
+1. Open *yet another new terminal instance* (**REMOTE 5**) and enter exactly the same `roslaunch` command as you used in simulation to launch the `turtlebot3_teleop` node:
 
         [REMOTE 5] $ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
 
@@ -253,6 +253,6 @@ When you're finished working with a robot, ***[remember that it needs to be shut
 
 <p align="center">
   <strong>Real Robot Lab Instructions:</strong><br />
-  <a href="Real-Robot-Local-Deployment">&#8592; <strong>Previous:</strong> Local Deployment</a> |
+  <a href="Real-Robot-Local-Deployment">&#8592; <strong>Previous:</strong> 'Local' Deployment</a> |
   <a href="Real-Robot-Tips"><strong>Next:</strong> Tips & Tricks &#8594;</a>
 </p>

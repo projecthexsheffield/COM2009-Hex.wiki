@@ -45,7 +45,7 @@ Robots are named as follows:
 
         robot@dia-waffleX:~$  
 
-    This indicates that you are now logged in to the robot's operating system (hostname: `dia-waffleX`) via the user: `robot`.
+    This indicates that you are now logged in to the robot's operating system (hostname: `dia-waffleX`, user: `robot`).
 
     Because this terminal instance is now running on the robot, we'll refer to this as **ROBOT 1** instead.
 
@@ -61,7 +61,7 @@ Robots are named as follows:
 
 You can find [a (very quick) guide on how to use `tmux` here](Real-Robot-Tips#tmux).
 
-**Step 2:** Launching ROS
+**Step 3:** Launching ROS
 
 Now, we need to launch the ROS Master and all the core packages on the robot that provide its basic functionality. We can do this using a single launch file located within a ROS package called `turtlebot3_bringup`. To do this, enter the following command in **ROBOT 1**:
 
@@ -170,8 +170,6 @@ As you'll know by now, before we can create any of our own ROS nodes we need to 
     /home/robot/catkin_ws/
 
 Remember though, that you should create your package in its `src` directory.
-
-<a name="create-robot-terminals" />
 
 1. To do all this, you'll first need to create a new terminal instance *on the robot*, which can be achieved in one of two ways (select whichever you prefer, you don't need to do both):
 

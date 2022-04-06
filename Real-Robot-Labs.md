@@ -81,7 +81,7 @@ So far (in WSL-ROS), we've used `catkin build` to build our ROS packages, but th
 
 In order for this to work however, **you must be located in the *root* of the Catkin Workspace**.
 
-You'll therefore need to use the following combo-command to make this work::
+You'll therefore need to use the following combo-command to make this work:
 
 ```bash
 $ cd ~/catkin_ws && catkin_make
@@ -93,7 +93,7 @@ It's always worth re-sourcing the environment after this:
 $ source ~/.bashrc
 ```
 
-(or using [our handy alias](Real-Robot-Tips#some-handy-bash-aliases))
+(or using [our `src` alias](Real-Robot-Tips#some-handy-bash-aliases))
 
 ### Safe Shutdown
 
