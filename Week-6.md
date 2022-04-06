@@ -11,10 +11,18 @@
 
 ### Quick Links
 
+#### Exercises
+
 * [Exercise 1: Using the `rqt_image_view` node whilst changing the robot's viewpoint](#ex1)
 * [Exercise 2: Object Detection](#ex2)
 * [Exercise 3: Locating image features using *Image Moments*](#ex3)
 * [Exercise 4: Line following](#ex4)
+
+#### Additional Resources
+
+* [The Initial Object Detection Code (for Exercise 2)](Week-6-Object-Detection)
+* [A Complete Worked Example of the `object_detection.py` Node](Week-6-Object-Detection-Complete)
+* [A `line_follower` Template (for Exercise 4)](Week-6-Line-Follower)
 
 ## Introduction
 
@@ -340,7 +348,7 @@ In our case, we can't actually change the position of our robot in the z axis, s
 
 #### Exercise 3: Locating image features using *Image Moments*
 
-Inside the `com2009_examples` package there is a node that has been developed to illustrate how all the OpenCV tools that you have explored so far could be used to search an environment and stop a robot when it is looking directly at an object of interest.  All of the tools that are used in this node should be familiar to you by now, and you are now going to make a copy of this node and modify it to enhance its functionality.
+Inside the `com2009_examples` package there is a node that has been developed to illustrate how all the OpenCV tools that you have explored so far could be used to search an environment and stop a robot when it is looking directly at an object of interest.  All the tools that are used in this node should be familiar to you by now, and you are now going to make a copy of this node and modify it to enhance its functionality.
 
 1. The node is called `colour_search.py`, and it is located in the `src` folder of the `com2009_examples` package.  Copy this into the `src` folder of your own `week6_vision` package by first ensuring that you are located in the desired destination folder:
 

@@ -4,10 +4,16 @@
 
 ### Quick Links
 
+#### Exercises
+
 * [Exercise 1: Make your robot follow a *Square* motion path](#ex1)
 * [Exercise 2: Using *RViz* to *Visualise* Robot Data](#ex2)
 * [Exercise 3: Building a map of an environment with SLAM](#ex3)
 * [Exercise 4: Navigating an Environment Autonomously](#ex4)
+
+#### Additional Resources
+
+* [A `move_square` Template (for Exercise 1)](Week-3-Move-Square-Template)
 
 ## Introduction
 

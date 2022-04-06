@@ -4,10 +4,18 @@
 
 ### Quick Links
 
+#### Exercises
+
 * [Exercise 1: Creating a Service *Server* in Python and calling it from the command-line](#ex1)
 * [Exercise 2: Creating a Python Service *Client* Node](#ex2)
 * [Exercise 3: Making and calling your own Service](#ex3)
 * [Exercise 4: Approaching an object using a Service and closed-loop control](#ex4)
+
+#### Additional Resources
+
+* [The Service Server Code (for Exercise 1)](Week-4-Move-Server)
+* [The Service Client Code (for Exercise 2)](Week-4-Move-Service-Client)
+* [Creating a `/scan` Callback Function](Week-4-Scan-Callback-Function)
 
 ## Introduction
 

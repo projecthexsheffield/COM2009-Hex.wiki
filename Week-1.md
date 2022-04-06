@@ -4,6 +4,8 @@
 
 ### Quick Links
 
+#### Exercises
+
 * [Exercise 1: Making a ROS robot move](#ex1)
 * [Exercise 2: Exploring a ROS Package](#ex2)
 * [Exercise 3: Visualising the ROS Network](#ex3)
@@ -12,6 +14,11 @@
 * [Exercise 6: Creating a publisher node](#ex6)
 * [Exercise 7: Creating a subscriber node](#ex7)
 * [Exercise 8: Creating a launch file](#ex8)
+
+#### Additional Resources
+
+* [The Publisher Code (for Exercise 6)](Week-1-Publisher-Node)
+* [The Subscriber Code (for Exercise 7)](Week-1-Subscriber-Node)
 
 ## Introduction
 

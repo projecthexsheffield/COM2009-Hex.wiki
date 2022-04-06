@@ -4,10 +4,17 @@
 
 ### Quick Links
 
+#### Exercises
+
 * [Exercise 1: Exploring Odometry Data](#ex1)
 * [Exercise 2: Creating a Python node to process Odometry data](#ex2)
 * [Exercise 3: Moving a Robot with `rostopic` in the Terminal](#ex3)
 * [Exercise 4: Creating a Python node to make the robot move](#ex4)
+
+#### Additional Resources
+
+* [ROS Odometry Messages Explained](Week-2-Odometry-Explained)
+* [A `Twist` Message Usage Example](Week-2-Twist-Example)
 
 ## Introduction
 

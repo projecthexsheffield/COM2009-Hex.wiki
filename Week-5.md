@@ -13,11 +13,18 @@ https://roboticsbackend.com/ros-import-python-module-from-another-package/
 
 ### Quick Links
 
+#### Exercises
+
 * [Exercise 1: Launching an Action Server and calling it from the command-line](#ex1)
 * [Exercise 2: Building a Python Action Client Node with concurrency](#ex2)
 * [Exercise 3: Building a Preemptive Python Action Client Node](#ex3)
 * [Exercise 4: Developing an "Obstacle Avoidance" behaviour using an Action Server](#ex4)
 * [Advanced (and optional!) exercises](#advanced)
+
+#### Additional Resources
+
+* [The Action Client Code (for Exercise 2)](Week-5-Action-Client)
+* [The Preemptive Action Client Code (for Exercise 3)](Week-5-Preemptive-Action-Client)
 
 ## Introduction
 
