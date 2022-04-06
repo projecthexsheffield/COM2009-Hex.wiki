@@ -15,7 +15,6 @@
 * [Launch Files (Advanced)](Launch-Files)
 ### Working with the Real Robots
 * [Getting Started](Real-Robot-Labs)
-* [Lab Exercises for Beginners](Real-Robot-Lab-1)
-* [Lab Exercises for Pros!](Real-Robot-Lab-2)
-* [Creating and Executing ROS Nodes Locally](Real-Robot-Local-Deployment)
+* [Local Deployment](Real-Robot-Local-Deployment)
+* [Remote Deployment](Real-Robot-Remote-Deployment)
 * [Tips & Tricks](Real-Robot-Tips)

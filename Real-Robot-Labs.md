@@ -1,13 +1,18 @@
 # Working with the *Real* TurtleBot3 Waffles
 
+> **06/04/2022 Update:** We've updated these pages a bit to (hopefully) make the real robot instructions more straight-forward!
+
 <p align="center"><strong><em>Read this page IN FULL before you do anything else!</em></strong></p>
 
 This section of the Wiki is here to help you apply your simulation-based ROS knowledge to our *Real TurtleBot3 Waffle Robots!*
 
-## Key Info
+## Key Links
 
 * [Launching ROS on the Robot](Real-Robot-Local-Deployment#launching-ros)
-* []()
+* [Accessing the Robot through VS Code](Real-Robot-Local-Deployment#accessing-the-robot-using-vs-code)
+* [`catkin build` not installed on the robots!](#no-catkin-build)
+* [Configuring a Robot Laptop for *Remote* Deployment](Real-Robot-Remote-Deployment#configuring-the-laptop)
+* [Shutting Down the Robot Properly](#safe-shutdown)
 
 ## Handling the Robots
 
@@ -53,7 +58,7 @@ On the laptops there is a "student" user account that you should use when workin
 The Robots and Laptops connect to a dedicated wireless network running in the Diamond called *'DIA-LAB'*. There are a few things that you need to know about this:
 
 * Laptops must be connected to the DIA-LAB network in order to establish a ROS network between them and the robots.
-* Laptops *do not have internet access* when conected to DIA-LAB.
+* Laptops *do not have internet access* when connected to DIA-LAB.
 * You'll need to connect the laptop to *eduroam* (or use a Computer Room 3 workstation) to access any external resources (such as this Wiki).
 
 Credentials for DIA-LAB and eduroam have already been set on the laptops, allowing you to connect to either network straight away, but speak to a member of the teaching team if you are having any issues.
@@ -92,73 +97,17 @@ $ source ~/.bashrc
 
 ### Safe Shutdown
 
-TODO
+The robots run an operating system (Ubuntu 20.04), so it's always good practice to shut this down properly when you're done working with the robot, rather than simply pulling the power.
+
+1. First, close down any active processes that are running on the robot by checking through any active **ROBOT** terminals and stopping any processes that are running using `Ctrl+C`.
+
+1. Then, shut down the robot by entering the following command in an `ssh` session running on the robot:
+
+        $ off
+
+    Enter the password when asked then wait for the `"Connection to dia-waffleX closed"` message.
 
 <p align="center">
   <strong>Real Robot Lab Instructions:</strong><br />
   <a href="Real-Robot-Local-Deployment"><strong>Next:</strong> Local Deployment &#8594;</a>
 </p>
-
-
-END
-
-
-## Working with the *Robot Laptops*
-
-The WSL-ROS environment that you used throughout Weeks 1-6 of this Wiki ran **Ubuntu 20.04** and **ROS Noetic**, and the laptops (and robots) that we have in the robotics lab run exactly the same OS/Software. 
-
-On the laptops there is a "student" user account that you should use when working in the lab. The laptop should log you into this user account automatically on startup, but we will provide you with the account password as well, during the lab sessions, should you need it.
-
-
-
-
-
-<a name="robot_bringup" />
-
-## Launching ROS on the Robot
-
-There are a number of initial steps that need to be carried out in order to start up your robot and get ROS running.
-
->**Note:** *As you will have experienced whilst working with ROS in simulation over the last six weeks: you will often need to have several terminal windows running simultaneously. Only close down terminals or shutdown processes (using `Ctrl+C`) when instructed to do so otherwise your robot may not function correctly!*
-
-We will be accessing the robot over the DIA-LAB WiFi network via a *secure shell connection* from the laptop, giving us a Linux terminal running on the robot's single board computer (the [UP Squared board](Home#tb3)). We do this using `ssh`.
-
-***Remember to make sure the laptop is connected to the DIA-LAB WiFi network!***
-
-1. Open up a terminal instance on the laptop, which we will refer to as **TERMINAL 1**. Then, enter the following to establish a connection to your robot via `ssh`:
-
-        [TERMINAL 1] $ ssh robot@dia-waffleX
-
-    ... replacing `X` with the number of the robot that you are working with. Enter the password when requested (we'll tell you what this is in the lab).
-
-1. The terminal prompt should change as follows:
-
-        robot@dia-waffleX:~$  
-
-    This indicates that you are now logged in to the computer on the robot (`dia-waffleX`) via the local username: `robot`.
-
-1. Then, launch a `tmux` session to provide some advanced functionality for the remote session:
-
-        [TERMINAL 1] $ tmux
-
-    Any text in the terminal should now clear and a green banner should appear across the bottom of the terminal window indicating that you are now working within a `tmux` session. [tmux](https://github.com/tmux/tmux/wiki) gives us a more robust connection to the robot and you can find a (very quick) guide for how to work with it [here](Real-Robot-Tips#tmux). We will refer to this terminal window as **TERMINAL 1: TMUX 0** for the remainder of these instructions.
-
-1. We need to launch the ROS Master and all the core packages on the robot that provide its basic functionality. We can do this using a single launch file located within a convenience package called `turtlebot3_bringup`, which is installed locally on the robot. Enter the following in **TERMINAL 1: TMUX 0**:
-
-        [TERMINAL 1: TMUX 0] $ roslaunch turtlebot3_bringup turtlebot3_robot.launch
-
-    > **Pro Tip:** *Alternatively, you could use one of [our handy bash aliases](Real-Robot-Tips#aliases) for this command instead.*
-
-    Once you see a message containing the text:
-        
-        [INFO] [#####] Calibration End  
-
-    then the robot core packages are up and running.
-
-Job done. The ROS Master and the basic functionality on our robot are now up and running, so we can get to work.
-
-## Lab Exercises
-
-Over the next two pages you can find some lab exercises that you can run through to help you to familiarise yourself with the robots and how they work. Some of these may be familiar from Weeks 1-6: and here you will see how, with ROS, working in simulation or on a real robot works pretty much the same. 
-
-To get you started, have a look at the ["Lab Exercises for Beginners"](Real-Robot-Lab-1) page now and, when you are happy with all that, you might like to move on to the ["Lab Exercises for Pros!"](Real-Robot-Lab-2) page.

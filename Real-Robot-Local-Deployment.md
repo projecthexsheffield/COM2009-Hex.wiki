@@ -10,11 +10,12 @@ On this page we discuss how to get started with the robots. To start with, we'll
     * [Accessing the Robot's Filesystem](#accessing-the-robots-filesystem)
     * [Working in the Terminal](#working-in-the-terminal)
 * [Connecting to the robot from another device](#connecting-to-the-robot-from-another-device)
-* [Exercises](#exercises)
-    * [Exercise 1: Creating a ROS package on the robot's filesystem](#exercise-1-creating-a-ros-package-on-the-robots-filesystem)
-    * [Exercise 2: Deploying the `move_circle.py` Node](#exercise-2-deploying-the-movecirclepy-node)
-    * [Exercise 3: Odometry-based navigation](#exercise-3-odometry-based-navigation)
+* [Local Deployment Exercises](#local-deployment-exercises):
+    1. [Creating a ROS package on the robot's filesystem](#ex1)
+    1. [Deploying the `move_circle.py` Node](#ex2)
+    1. [Odometry-based navigation](#ex3)
 * [Local Deployment Summary](#local-deployment-summary)
+* [Wrapping Up](#wrapping-up)
 
 ## Launching ROS
 
@@ -156,7 +157,7 @@ When establishing the connection, you may be asked to `"Select the platform of t
 
 > **Note:** *You won't be able to establish a ROS Network between the robot and any device other than a Robot Laptop (but you can at least interact with the filesystem and run commands on the robot etc.)* 
 
-## Exercises
+## Local Deployment Exercises
 
 Here are some exercises that you could have a go at now, based on some of the things that we have done in simulation through Weeks 1-6 of this Wiki.
 
@@ -169,6 +170,8 @@ As you'll know by now, before we can create any of our own ROS nodes we need to 
     /home/robot/catkin_ws/
 
 Remember though, that you should create your package in its `src` directory.
+
+<a name="create-robot-terminals" />
 
 1. To do all this, you'll first need to create a new terminal instance *on the robot*, which can be achieved in one of two ways (select whichever you prefer, you don't need to do both):
 
@@ -244,7 +247,17 @@ When you can though, it may be more reliable/efficient to run nodes *locally* (i
 
 On the next page, we'll discuss how to introduce an additional device onto the ROS network (i.e. a laptop) and take advantage of the ROS visualisation tools that allow us to *see what our robot "sees"*...
 
-If you are done for now, however then remember to [safely shut down your robot](Real-Robot-Labs#safe-shutdown).
+## Wrapping Up
+
+When you're finished working with a robot, ***[remember that it needs to be shut down properly](Real-Robot-Labs#safe-shutdown)***.
+
+1. First, close down any active processes that are running on the robot by checking through all of your open **ROBOT** terminals and stopping these processes using `Ctrl+C`.
+
+1. Then, shut down the robot by entering the following command in **ROBOT 1**:
+
+        [ROBOT 1] $ off
+
+    Enter the password when asked then wait for the `"Connection to dia-waffleX closed"` message.
 
 <p align="center">
   <strong>Real Robot Lab Instructions:</strong><br />

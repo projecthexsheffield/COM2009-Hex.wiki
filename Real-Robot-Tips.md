@@ -2,12 +2,9 @@
 
 ## Quick Links
 
-* [Some Handy Bash Aliases](#aliases)
-* [Using `tmux`](#tmux)
+* [Some Handy Bash Aliases](#some-handy-bash-aliases)
+* [Using `tmux`](#using-tmux)
 * [Moving files between the Laptop and Robot](#moving-files-between-the-laptop-and-robot)
-    * [Copying a file from the Laptop to the Robot](#copying-a-file-from-the-laptop-to-the-robot)
-    * [Copying a file from the Robot to the Laptop](#copying-a-file-from-the-robot-to-the-laptop)
-    * [Copying a folder from the Laptop to the Robot](#copying-a-folder-from-the-laptop-to-the-robot)
 
 <a name="aliases" />
 
@@ -40,17 +37,11 @@ The keyboard commands in `tmux` must be prefixed with `Ctrl+B`, followed by the 
 * `Ctrl+B`,`&`: Close the current window
 * `Ctrl+B`,`D`: Disconnect from the tmux session
 
-<a name="running_on_robot" />
-
-<a name="moving_files" />
-
 ## Moving files between the Laptop and Robot
 
 Moving files between the robot and the laptop can be done via a terminal instance using the `scp` command. The following sections provide a brief overview of how to do this for a few different scenarios.
 
 > **Note:** *The following should all be carried out from a terminal instance running **on the laptop**!*
-
-<a name="laptop_to_robot" />
 
 ### Copying a file from the Laptop to the Robot
 
@@ -66,8 +57,6 @@ Moving files between the robot and the laptop can be done via a terminal instanc
 
 1. Then, enter the password for the robot when asked and the transfer process will start.
 
-<a name="robot_to_laptop" />
-
 ### Copying a file from the Robot to the Laptop
 
 The same works the other way, if you want to copy a file *back* from the robot to the laptop (**via a terminal instance running on the laptop**):
@@ -81,8 +70,6 @@ You may be asked to enter the password (for the *robot user account*) again.
 * The user account that you are working with on the laptop is *'student'* hence the home directory on the laptop is `/home/student/`.
 * The user account that we work with on the robot is *'robot'*, and so the home directory on the robot's filesystem is `/home/robot/`.
 
-<a name="dir_to_robot" />
-
 ### Copying a folder from the Laptop to the Robot
 
 To copy a folder (directory) from the laptop to the robot, use the `-r` option with `scp`:
@@ -90,3 +77,8 @@ To copy a folder (directory) from the laptop to the robot, use the `-r` option w
     $ scp -r {path to directory} robot@dia-waffleX:/home/robot/{directory}/
 
 The same works the other way around too (similarly to [copying a file from robot to laptop](#robot_to_laptop))
+
+<p align="center">
+  <strong>Real Robot Lab Instructions:</strong><br />
+  <a href="Real-Robot-Remote-Deployment">&#8592; <strong>Previous:</strong> 'Remote' Deployment</a>
+</p>
