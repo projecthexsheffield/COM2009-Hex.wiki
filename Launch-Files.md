@@ -225,6 +225,40 @@ Having built an CLI for our Python Node in the section above, we'll now look at 
 
 ## Using the roslaunch Python API
 
-*This section ain't quite ready yet!* 
+The *roslaunch API* allows you to launch nodes (and other launch files) from inside your own nodes! [The official documentation for the roslaunch API](http://wiki.ros.org/roslaunch/API%20Usage) is the best place to go to find out how to use this, but here's a quick example, if you're short on time. 
 
-In the meantime, have a look at [the official documentation for the roslaunch API](http://wiki.ros.org/roslaunch/API%20Usage). 
+Recall [the SLAM Exercise from Week 3](Week-3#exercise-3-building-a-map-of-an-environment-with-slam). Here we had SLAM running in the background, while we drove our robot around a simulated environment (using the `turtlebot3_teleop` node). Once we'd generated a full map we used a `rosrun` command (in the terminal) to save a copy of this map: 
+
+    $ rosrun map_server map_saver -f {map name}
+
+Suppose we wanted to do this programmatically instead...  
+
+The following is an example of a very simple ROS node that uses the roslaunch API to call the `map_saver` node once every 5 seconds. We could have had something like this running in the background during the Week 3 SLAM Exercise to constantly obtain the latest version of the SLAM-generated map, as we were driving the robot around.
+
+```python
+#!/usr/bin/env python3
+
+import roslaunch
+import rospy
+from pathlib import Path
+
+map_path = Path.home().joinpath("catkin_ws/src/{my package}/maps/my_map")
+
+rospy.init_node("map_getter", anonymous=True)
+rate = rospy.Rate(1/5) # hz
+
+launch = roslaunch.scriptapi.ROSLaunch()
+launch.start()
+
+while not rospy.is_shutdown():
+    print(f"Saving map at time: {rospy.get_time()}...")
+
+    node = roslaunch.core.Node(package="map_server",
+                            node_type="map_saver",
+                            args=f"-f {map_path}")
+    process = launch.launch(node)
+    try:
+        rate.sleep()
+    except rospy.ROSInterruptException:
+        pass
+```

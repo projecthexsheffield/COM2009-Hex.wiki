@@ -1,5 +1,7 @@
 # Working with the *Real* TurtleBot3 Waffles
 
+<!-- Don't store data on the robots or laptops: you may not get it back-->
+
 > **06/04/2022 Update:** We've updated these pages a bit to (hopefully) make the real robot instructions more straight-forward!
 
 <p align="center"><strong><em>Read this page IN FULL before you do anything else!</em></strong></p>
