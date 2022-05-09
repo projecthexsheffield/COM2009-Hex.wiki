@@ -249,6 +249,29 @@ rate = rospy.Rate(1/5) # hz
 launch = roslaunch.scriptapi.ROSLaunch()
 launch.start()
 
+print(f"Saving map at time: {rospy.get_time()}...")
+
+node = roslaunch.core.Node(package="map_server",
+                           node_type="map_saver",
+                           args=f"-f {map_path}")
+process = launch.launch(node)
+
+```
+
+<!-- ```python
+#!/usr/bin/env python3
+
+import roslaunch
+import rospy
+
+map_path = "path/to/my_map"
+
+rospy.init_node("map_getter", anonymous=True)
+rate = rospy.Rate(1/5) # hz
+
+launch = roslaunch.scriptapi.ROSLaunch()
+launch.start()
+
 while not rospy.is_shutdown():
     print(f"Saving map at time: {rospy.get_time()}...")
 
@@ -260,4 +283,4 @@ while not rospy.is_shutdown():
         rate.sleep()
     except rospy.ROSInterruptException:
         pass
-```
+``` -->
