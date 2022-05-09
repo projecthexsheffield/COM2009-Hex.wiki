@@ -244,7 +244,6 @@ import rospy
 map_path = "path/to/my_map"
 
 rospy.init_node("map_getter", anonymous=True)
-rate = rospy.Rate(1/5) # hz
 
 launch = roslaunch.scriptapi.ROSLaunch()
 launch.start()
