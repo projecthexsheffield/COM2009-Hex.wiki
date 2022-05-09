@@ -240,9 +240,8 @@ The following is an example of a very simple ROS node that uses the roslaunch AP
 
 import roslaunch
 import rospy
-from pathlib import Path
 
-map_path = Path.home().joinpath("catkin_ws/src/{my package}/maps/my_map")
+map_path = "path/to/my_map"
 
 rospy.init_node("map_getter", anonymous=True)
 rate = rospy.Rate(1/5) # hz
