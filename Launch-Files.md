@@ -233,7 +233,7 @@ Recall [the SLAM Exercise from Week 3](Week-3#exercise-3-building-a-map-of-an-en
 
 Suppose we wanted to do this programmatically instead...  
 
-The following is an example of a very simple ROS node that uses the roslaunch API to call the `map_saver` node once every 5 seconds. We could have had something like this running in the background during the Week 3 SLAM Exercise to constantly obtain the latest version of the SLAM-generated map, as we were driving the robot around.
+The following is an example of a very simple ROS node that does just that. Once the code below is executed it will launch the `map_saver` node from the `map_server` package in exactly the same way as above (but using the roslaunch API instead). The key difference here is that instead of `{map name}`, we need to define the full file path for the map that we want to generate.
 
 ```python
 #!/usr/bin/env python3
@@ -249,13 +249,14 @@ launch = roslaunch.scriptapi.ROSLaunch()
 launch.start()
 
 print(f"Saving map at time: {rospy.get_time()}...")
-
 node = roslaunch.core.Node(package="map_server",
                            node_type="map_saver",
                            args=f"-f {map_path}")
 process = launch.launch(node)
 
 ```
+
+You could wrap this into one of your own ROS nodes, or even build a standalone node inside your package to call the `map_saver` node when required. Perhaps you could even wrap the last three of the above commands inside a while loop and get the node to update a map file at regular intervals (say 5 seconds?), while your robot explores its environment...
 
 <!-- ```python
 #!/usr/bin/env python3
