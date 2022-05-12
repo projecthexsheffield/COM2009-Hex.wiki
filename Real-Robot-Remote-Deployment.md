@@ -6,6 +6,7 @@ On this page we look at how to introduce the Robot Laptop into the ROS Network. 
 
 * [Prerequisites](#prerequisites)
 * [Configuring the Laptop](#configuring-the-laptop)
+* **[NEW: Synchronising System Clocks](#synchronising-system-clocks)**
 * [Remote Deployment Exercises](#remote-deployment-exercises):
     1. [Observing your robot's environment](#ex1)
     1. [Driving your robot around using the laptop keyboard](#ex2)
@@ -65,6 +66,16 @@ Do as instructed and re-source your environment now:
     $ src
 
 Once you've done all three of these things, it's a good idea to **close down the terminal window.** Don’t worry if you see a pop-up message saying that "`there is a process still running`," just click the "`Close Terminal`" button to proceed. Every new terminal window you open from now on should have the correct settings applied, so you're good to go!
+
+## Synchronising System Clocks
+
+For certain tasks (using the Navigation Stack, for instance) both the robot and laptop system clocks need to be synchronised, otherwise ROS may throw errors. To do this, run the following command on both the laptop *and* the robot.
+
+> **Note:** *On the laptop you'll need to be connected to 'eduroam' for this to work.*
+
+    $ sudo ntpdate ntp.ubuntu.com
+
+You'll be asked to enter the password on each system, then you'll need to wait 10-15 seconds for the process to complete.
 
 ## Remote Deployment Exercises
 
