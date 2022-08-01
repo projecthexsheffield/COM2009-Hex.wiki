@@ -1,6 +1,6 @@
 # Welcome
 
-*Welcome to the COM2009/3009 Wiki!*
+*Welcome to the University of Sheffield Practical ROS Course!*
 
 This Wiki contains the material for a six-week practical lab course designed (primarily) for the University of Sheffield COM2009/3009 Robotics module. If you are a Computer Science Student taking the COM2009/3009 course then "Hello!" These labs will be led by Tom Howard (the author) and I look forward to meeting you. If you are here as part of another University of Sheffield course, or just to learn about ROS independently, then that's great too... "Welcome!" This material is split into a series of week-by-week exercises, designed to be completed *in simulation* over six two-hour lab sessions.
 
