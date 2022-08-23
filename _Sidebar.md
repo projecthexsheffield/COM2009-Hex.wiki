@@ -18,3 +18,8 @@
 * [Local Deployment](Real-Robot-Local-Deployment)
 * [Remote Deployment](Real-Robot-Remote-Deployment)
 * [Tips & Tricks](Real-Robot-Tips)
+### Other Courses
+
+#### AMR31001 Industry 4.0 ROS Labs
+* [Lab 1: Mobile Robotics](AMR31001-Lab-1)
+* Lab 2 (Coming Soon)
