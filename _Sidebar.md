@@ -4,6 +4,7 @@
 * [Getting Started](Getting-Started)
 ### Course Schedule
 * [Week 1: ROS and Linux Basics](Week-1) 
+* [Week 1.5: Python and OpenCV Fundamentals](Week-1.5) 
 * [Week 2: Odometry and Basic Navigation](Week-2) 
 * [Week 3: Advanced Navigation and SLAM](Week-3)  
 * [Week 4: ROS Services](Week-4) 
